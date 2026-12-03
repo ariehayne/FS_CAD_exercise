@@ -1,0 +1,2 @@
+# DXF test files must keep their exact bytes (line endings included) for round-trip tests
+*.dxf -text

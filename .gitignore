@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.log
+.DS_Store
+# uploaded drawings stored by the server at runtime
+apps/server/data/
