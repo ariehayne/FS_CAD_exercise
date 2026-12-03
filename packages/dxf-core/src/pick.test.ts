@@ -4,6 +4,7 @@ import {
   angleInSweep,
   distanceTo,
   distanceToBox,
+  distanceToPolygon,
   keyPoints,
   mtextBox,
   mtextLines,
@@ -42,6 +43,7 @@ const text = (over: Partial<TextEntity>): TextEntity => ({
   valign: 0,
   widthFactor: 1,
   oblique: 0,
+  generation: 0,
   ...over,
 });
 
@@ -203,5 +205,45 @@ describe("pick", () => {
     const t = text({ extrusion: flip });
     expect(distanceTo(t, { x: -1, y: 1 })).toBe(0);
     expect(outline(t)!.every((q) => q.x <= 0)).toBe(true);
+  });
+});
+
+describe("measured text outlines", () => {
+  // A parallelogram, as oblique text is drawn, clockwise as mirrored text is.
+  const drawn = [
+    { x: 0, y: 0 },
+    { x: 1, y: 2 },
+    { x: 11, y: 2 },
+    { x: 10, y: 0 },
+  ];
+
+  it("measures distance to a convex outline in either winding", () => {
+    expect(distanceToPolygon({ x: 5, y: 1 }, drawn)).toBe(0);
+    expect(distanceToPolygon({ x: 5, y: 1 }, [...drawn].reverse())).toBe(0);
+    expect(distanceToPolygon({ x: 5, y: 3 }, drawn)).toBeCloseTo(1);
+    expect(distanceToPolygon({ x: 0, y: 1.5 }, drawn)).toBeGreaterThan(0);
+    // A collapsed outline (text of height 0) contains nothing.
+    const point = Array(4).fill({ x: 1, y: 1 });
+    expect(distanceToPolygon({ x: 5, y: 5 }, point)).toBeCloseTo(Math.hypot(4, 4));
+  });
+
+  it("picks and outlines text by the outline drawn, when there is one", () => {
+    const t = text({ text: "A" }); // estimated box: 1.2 x 2 at the origin
+    const measured = (e: DxfEntity) => (e === t ? drawn : null);
+    expect(pick([t], { x: 9, y: 1 }, 0.1)).toBeNull();
+    expect(pick([t], { x: 9, y: 1 }, 0.1, measured)).toBe(t);
+    expect(distanceTo(t, { x: 9, y: 1 }, () => null)).toBeGreaterThan(0);
+    expect(outline(t, measured)).toBe(drawn);
+    expect(outline(t, () => null)).toEqual(outline(t));
+  });
+});
+
+describe("backward and upside-down text", () => {
+  it("extends the estimated box the other way from the insert point", () => {
+    // "ABCDE" at height 2: 6 wide, 2 high.
+    expect(textBox(text({ generation: 2 })).origin).toEqual({ x: -6, y: 0 });
+    expect(textBox(text({ generation: 4 })).origin).toEqual({ x: 0, y: -2 });
+    expect(textBox(text({ generation: 6 })).origin).toEqual({ x: -6, y: -2 });
+    expect(pick([text({ generation: 2 })], { x: -3, y: 1 }, 0.1)).not.toBeNull();
   });
 });

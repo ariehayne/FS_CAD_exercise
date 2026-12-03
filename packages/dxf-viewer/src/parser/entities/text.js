@@ -29,6 +29,12 @@ EntityParser.prototype.parseEntity = function(scanner, curr) {
         case 50: // Rotation in degrees
             entity.rotation = curr.value
             break
+        case 51: // [cad fork] Obliquing angle in degrees
+            entity.obliqueAngle = curr.value
+            break
+        case 71: // [cad fork] Text generation flags: 2 backward, 4 upside down
+            entity.generationFlags = curr.value
+            break
         case 7: // Text style name
             entity.styleName = curr.value
             break

@@ -2,8 +2,10 @@
 // units; the caller turns its pixel tolerance into drawing units for the
 // current zoom.
 //
-// Lines, circles and arcs are exact. Text has no font metrics here, so its
-// box is estimated (0.6 x height per character), placed by its alignment.
+// Lines, circles and arcs are exact. Text has no font metrics here: the
+// caller may pass the outline the viewer drew it in (see TextOutline);
+// otherwise its box is estimated (0.6 x height per character), placed by its
+// alignment.
 // A dimension is picked by its dimension line and text, not by its whole
 // extent, so it does not hide the geometry it measures.
 
@@ -54,6 +56,32 @@ export function distanceToBox(p: Vec2, box: Box): number {
   return Math.hypot(dx, dy);
 }
 
+/**
+ * The outline a TEXT or MTEXT entity was drawn in (corners, in drawing
+ * coordinates), or null to use the estimated box.
+ */
+export type TextOutline = (e: DxfEntity) => Vec2[] | null;
+
+/** Distance from p to a convex polygon given by its corners in either winding; 0 inside. */
+export function distanceToPolygon(p: Vec2, corners: readonly Vec2[]): number {
+  let sign = 0;
+  let inside = true;
+  for (let i = 0; i < corners.length; i++) {
+    const a = corners[i]!;
+    const b = corners[(i + 1) % corners.length]!;
+    const cross = (b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x);
+    if (cross !== 0) {
+      if (sign !== 0 && Math.sign(cross) !== sign) inside = false;
+      sign = Math.sign(cross);
+    }
+  }
+  // All corners on one line (a text of height 0) contain nothing.
+  if (inside && sign !== 0) return 0;
+  return Math.min(
+    ...corners.map((a, i) => distanceToSegment(p, a, corners[(i + 1) % corners.length]!)),
+  );
+}
+
 /** The four corners of a box, counter-clockwise from its origin. */
 export function boxCorners(box: Box): Vec2[] {
   return [
@@ -85,7 +113,11 @@ export function textBox(e: TextEntity): Box {
   const ax = e.halign === 1 || e.halign === 4 ? width / 2 : e.halign === 2 ? width : 0;
   const ay =
     e.halign === 4 || e.valign === 2 ? h / 2 : e.valign === 3 ? h : e.valign === 1 ? -h * 0.2 : 0;
-  const origin = add(anchor, rotate({ x: -ax, y: -ay }, e.rotation));
+  // Backward and upside-down text is mirrored about the anchor: the box
+  // extends the other way from it.
+  const ox = e.generation & 2 ? ax - width : -ax;
+  const oy = e.generation & 4 ? ay - h : -ay;
+  const origin = add(anchor, rotate({ x: ox, y: oy }, e.rotation));
   return { origin, width, height: h, rotation: e.rotation };
 }
 
@@ -166,7 +198,9 @@ function mirroredX(e: DxfEntity): boolean {
 const mirror = (p: Vec2): Vec2 => ({ x: -p.x, y: p.y });
 
 /** Distance from p to the entity, in drawing units (0 inside a text box). */
-export function distanceTo(e: DxfEntity, p: Vec2): number {
+export function distanceTo(e: DxfEntity, p: Vec2, textOutline?: TextOutline): number {
+  const drawn = textOutline?.(e);
+  if (drawn) return distanceToPolygon(p, drawn);
   return ocsDistance(e, mirroredX(e) ? mirror(p) : p);
 }
 
@@ -200,11 +234,16 @@ function ocsDistance(e: DxfEntity, p: Vec2): number {
  * several are equally near (e.g. p inside two text boxes), the one drawn last
  * wins, as it is the one on top.
  */
-export function pick(entities: readonly DxfEntity[], p: Vec2, tolerance: number): DxfEntity | null {
+export function pick(
+  entities: readonly DxfEntity[],
+  p: Vec2,
+  tolerance: number,
+  textOutline?: TextOutline,
+): DxfEntity | null {
   let best: DxfEntity | null = null;
   let bestDistance = tolerance;
   for (const e of entities) {
-    const d = distanceTo(e, p);
+    const d = distanceTo(e, p, textOutline);
     if (d <= bestDistance) {
       best = e;
       bestDistance = d;
@@ -238,8 +277,10 @@ function ocsKeyPoints(e: DxfEntity): Vec2[] {
   }
 }
 
-/** Outline to draw for a selected entity whose own geometry may not show (text without fonts). */
-export function outline(e: DxfEntity): Vec2[] | null {
+/** Outline to draw around a selected text: as drawn when known, else estimated. */
+export function outline(e: DxfEntity, textOutline?: TextOutline): Vec2[] | null {
+  const drawn = textOutline?.(e);
+  if (drawn) return drawn;
   if (e.type === "TEXT") {
     const corners = boxCorners(textBox(e));
     return mirroredX(e) ? corners.map(mirror) : corners;

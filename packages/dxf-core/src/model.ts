@@ -70,6 +70,8 @@ export interface TextEntity extends EntityBase {
   widthFactor: number;
   /** Code 51, degrees. */
   oblique: number;
+  /** Code 71: 2 backward, 4 upside down (mirrored about the alignment point). */
+  generation: number;
 }
 
 export interface MTextEntity extends EntityBase {

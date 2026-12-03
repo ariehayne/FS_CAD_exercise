@@ -1,9 +1,9 @@
 // Marks on the selected entity, drawn in screen space over the canvas: grips
-// at its key points, and an outline for text (whose glyphs may not show, e.g.
-// while fonts are missing). Follows pan and zoom.
+// at its key points, and an outline around text (as drawn, when the viewer
+// measured it). Follows pan and zoom.
 
 import { useEffect, useReducer } from "react";
-import { keyPoints, outline, type DxfEntity, type Vec2 } from "@cad/dxf-core";
+import { keyPoints, outline, type DxfEntity, type TextOutline, type Vec2 } from "@cad/dxf-core";
 import type { DxfViewer } from "dxf-viewer";
 
 const GRIP = 7;
@@ -14,9 +14,10 @@ interface Props {
   /** Drag offset in drawing units. */
   offset?: Vec2 | null;
   color: string;
+  textOutline?: TextOutline;
 }
 
-export function SelectionMarks({ viewer, entity, offset, color }: Props) {
+export function SelectionMarks({ viewer, entity, offset, color, textOutline }: Props) {
   const [, redraw] = useReducer((n: number) => n + 1, 0);
   useEffect(() => {
     viewer.Subscribe("viewChanged", redraw);
@@ -27,7 +28,7 @@ export function SelectionMarks({ viewer, entity, offset, color }: Props) {
   const dx = (offset?.x ?? 0) - o.x;
   const dy = (offset?.y ?? 0) - o.y;
   const screen = (p: Vec2) => viewer.SceneToCanvasCoord(p.x + dx, p.y + dy);
-  const box = outline(entity)?.map(screen);
+  const box = outline(entity, textOutline)?.map(screen);
 
   return (
     <svg className="viewer-marks" aria-hidden="true">

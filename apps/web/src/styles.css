@@ -197,3 +197,7 @@ button:disabled {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.missing-chars {
+  font-size: 1.2em;
+  letter-spacing: 0.1em;
+}

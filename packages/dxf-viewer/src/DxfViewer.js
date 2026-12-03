@@ -297,6 +297,8 @@ export class DxfViewer {
         this.origin = scene.origin
         this.bounds = scene.bounds
         this.hasMissingChars = scene.hasMissingChars
+        this.missingChars = scene.missingChars ?? []
+        this.textBoxes = TextBoxMap(scene.textBoxes)
 
         for (const layer of scene.layers) {
             this.layers.set(layer.name,
@@ -501,6 +503,10 @@ export class DxfViewer {
         }
         const dxf = this.overlayDxf
         this.overlayFontFetchers ??= this._CreateCachedFontFetchers()
+        /* [cad fork] A copy: the text renderer takes fetchers off the list as it uses them, and
+         * each overlay needs all of them. The fetchers themselves load each font once.
+         */
+        const fontFetchers = [...this.overlayFontFetchers]
         const dxfScene = new DxfScene(this.options)
         /* Same origin as the drawing, so the geometry lines up with it. */
         dxfScene.origin = {x: this.origin.x, y: this.origin.y}
@@ -509,11 +515,13 @@ export class DxfViewer {
             tables: dxf.tables,
             blocks: this._BlocksUsedBy(entities),
             entities
-        }, this.overlayFontFetchers)
+        }, fontFetchers)
         const scene = dxfScene.scene
 
         const group = new three.Group()
         group.renderOrder = renderOrder
+        /* [cad fork] Boxes of the overlay's text entities, by source line; see GetTextBox(). */
+        group.userData.textBoxes = TextBoxMap(scene.textBoxes)
         for (const batch of scene.batches) {
             if (batch.key.blockName !== null &&
                 batch.key.geometryType !== BatchingKey.GeometryType.BLOCK_INSTANCE &&
@@ -537,7 +545,8 @@ export class DxfViewer {
 
     /** Remove a group added by AddEntityOverlay() and free its geometry. */
     RemoveOverlay(group) {
-        if (!group) {
+        /* [cad fork] Destroy() already cleared the scene; UI cleanup may run after it. */
+        if (!group || !this.HasRenderer()) {
             return
         }
         this.scene.remove(group)
@@ -812,6 +821,23 @@ export class DxfViewer {
         return this.camera
     }
 
+    /** [cad fork] Characters of the drawing's texts which none of the fonts has; they are drawn
+     * with the fallback character.
+     * @returns {string[]}
+     */
+    GetMissingChars() {
+        return this.missingChars ?? []
+    }
+
+    /** [cad fork] The box a top-level TEXT or MTEXT entity of the loaded file was drawn in.
+     * @param {number} sourceLine The entity's line in the file.
+     * @returns {?{x: number, y: number}[]} Four corners in drawing coordinates, counter-clockwise
+     *  from the bottom left (the start of the baseline for TEXT); null if it drew no text.
+     */
+    GetTextBox(sourceLine) {
+        return this.textBoxes?.get(sourceLine) ?? null
+    }
+
     /** @returns {three.Vector2} Scene origin in global drawing coordinates. */
     GetOrigin() {
         return this.origin
@@ -848,7 +874,10 @@ export class DxfViewer {
      * @param {function} eventHandler The handler passed to Subscribe().
      */
     Unsubscribe(eventName, eventHandler) {
-        this._EnsureRenderer()
+        /* [cad fork] Nothing to do once destroyed: UI cleanup often runs after Destroy(). */
+        if (!this.HasRenderer()) {
+            return
+        }
         this.canvas.removeEventListener(EVENT_NAME_PREFIX + eventName, eventHandler)
     }
 
@@ -1538,3 +1567,13 @@ class Block {
 
 /** Custom viewer event names are prefixed with this string. */
 const EVENT_NAME_PREFIX = "__dxf_"
+
+/** [cad fork] Serialized scene text boxes to a map of source line -> corners. */
+function TextBoxMap(serialized) {
+    const result = new Map()
+    for (const [line, ...c] of serialized ?? []) {
+        result.set(line, [{x: c[0], y: c[1]}, {x: c[2], y: c[3]}, {x: c[4], y: c[5]},
+                          {x: c[6], y: c[7]}])
+    }
+    return result
+}

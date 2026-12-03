@@ -56,6 +56,33 @@ shows exactly what the fork changed. Each change is listed below.
   across block lines that meet end to end, and ByBlock in a nested block takes
   the outermost INSERT's style (as upstream does for colors).
 
+- Fonts (`TextRenderer.js`, `DxfScene.js`, `DxfViewer.js`): the font
+  pre-scan checks every string instead of stopping at the first character no
+  font has, and keeps those characters (`GetMissingChars()`). Each overlay gets
+  its own copy of the font fetcher list (the renderer empties the list it is
+  given, so overlays built after the first could lack fonts).
+- Right-to-left text (`Bidi.js`, `ArabicShaping.js`, `TextRenderer.js`): the
+  Unicode Bidirectional Algorithm (`bidi-js`) orders the characters of TEXT
+  strings, and of each MTEXT line after line breaking in logical order, with
+  the paragraph's direction and mirrored brackets. Arabic letters are replaced
+  by their presentation forms first (no OpenType shaping here). Justified
+  lines of right-to-left paragraphs lose the extra word spacing.
+- TEXT (`TextRenderer.js`, `parser/entities/text.js`): alignment follows
+  AutoCAD (ink box horizontally, nominal height for TOP and MIDDLE, descender
+  for BOTTOM; FIT and ALIGNED span the ink along their slant). New: obliquing
+  angle (51), backward and upside-down flags (71), and TEXT in a mirrored OCS.
+- MTEXT (`MTextFormatParser.js`, `TextRenderer.js`): `\H`, `\W`, `\Q`, `\T`,
+  `\f`/`\F` bold and italic, and `\c` are read; `\C0`/`\C256` reset the color.
+  The format is scoped by `{}`. Italic is drawn slanted and bold as each glyph
+  drawn twice (no bold or italic fonts). Lines are as high as their largest
+  characters. An unknown code with a `;`-terminated argument is hidden.
+  Underline, overline, strike-through and `\A` are not drawn.
+- Text boxes (`DxfScene.js`, `DxfViewer.js`): the box each top-level TEXT and
+  MTEXT was drawn in is kept (`GetTextBox(line)`; overlay groups carry theirs
+  in `userData.textBoxes`), for picking text by its real extent.
+- Teardown: `Unsubscribe()` and `RemoveOverlay()` do nothing after
+  `Destroy()`, so UI cleanup can run after the viewer is gone.
+
 Known limitation: ATTRIB text after an INSERT is tagged with the ATTRIB's own
 line, not the INSERT's. It matters once INSERTs can be edited (not planned).
 

@@ -5,6 +5,8 @@ import {Matrix3, Vector2} from "three"
 import {MatrixRotateCW, MatrixScale, MatrixTranslate} from "./math/utils.js"
 import {MTextFormatParser} from "./MTextFormatParser.js"
 import {DefaultTextOptions} from "./TextRendererOptions.js"
+import {ShapeArabic} from "./ArabicShaping.js"
+import {HasRtl, ParagraphDirection, ReorderLine, VisualText} from "./Bidi.js"
 
 /** Brings the typedef into scope for the type checker. jsdoc ignores the tag and still
  * renders the type by name.
@@ -146,6 +148,8 @@ export class TextRenderer {
          * character can not be rendered as well.
          */
         this.stubShape = null
+        /* [cad fork] Characters which none of the fonts has, in the order they were met. */
+        this.missingChars = new Set()
     }
 
     /** Fetch necessary fonts to render the provided text. Should be called for each string which
@@ -165,7 +169,8 @@ export class TextRenderer {
             }
         }
         let charMissing = false
-        for (const char of text) {
+        /* [cad fork] Arabic is drawn with its contextual forms, which are other characters. */
+        for (const char of ShapeArabic(text)) {
             if (char.codePointAt(0) < 0x20) {
                 /* Control character. */
                 continue
@@ -194,6 +199,7 @@ export class TextRenderer {
             }
             if (!found) {
                 charMissing = true
+                this.missingChars.add(char)
             }
         }
         return !charMissing
@@ -209,7 +215,7 @@ export class TextRenderer {
      */
     GetLineWidth(text, fontSize) {
         const block = new TextBlock(fontSize)
-        for (const char of text) {
+        for (const char of VisualText(text)) {
             const shape = this._GetCharShape(char)
             if (!shape) {
                 continue
@@ -231,20 +237,28 @@ export class TextRenderer {
      * @param {number} params.color
      * @param {?string} params.layer
      * @param {number} params.fontSize Font size.
+     * @param {?number} params.obliqueAngle [cad fork] Obliquing angle (group 51), deg.
+     * @param {?number} params.generationFlags [cad fork] Group 71: 2 backward, 4 upside down.
+     * @param {?function({x: number, y: number}[])} params.onBox [cad fork] Called with the box
+     *  the text occupies: four corners, counter-clockwise from the start of the baseline.
      * @returns {Generator<Entity>} Rendering entities. Currently just indexed triangles for each
      *  glyph.
      */
     *Render({text, startPos, endPos, rotation = 0, widthFactor = 1, hAlign = 0, vAlign = 0,
-             color, layer = null, fontSize}) {
+             color, layer = null, fontSize, obliqueAngle = 0, generationFlags = 0,
+             onBox = null}) {
         const block = new TextBlock(fontSize)
-        for (const char of text) {
+        /* [cad fork] Right-to-left text is drawn in bidi order. */
+        for (const char of VisualText(text)) {
             const shape = this._GetCharShape(char)
             if (!shape) {
                 continue
             }
             block.PushChar(char, shape)
         }
-        yield* block.Render(startPos, endPos, rotation, widthFactor, hAlign, vAlign, color, layer)
+        yield* block.Render(startPos, endPos, rotation, widthFactor, hAlign, vAlign, color, layer,
+                            {obliqueAngle, backward: (generationFlags & 2) !== 0,
+                             upsideDown: (generationFlags & 4) !== 0, onBox})
     }
 
     /**
@@ -263,18 +277,20 @@ export class TextRenderer {
      *  size).
      * @param {number} params.color
      * @param {?string} params.layer
+     * @param {?function({x: number, y: number}[])} params.onBox [cad fork] Called with the text
+     *  box: four corners, counter-clockwise from the bottom left.
      * @returns {Generator<Entity>} Rendering entities. Currently just indexed triangles for each
      *  glyph.
      */
     *RenderMText({formattedText, position, fontSize, width = null, rotation = 0, direction = null,
-                 attachment, lineSpacing = 1, color, layer = null}) {
+                 attachment, lineSpacing = 1, color, layer = null, onBox = null}) {
         if (!fontSize) {
             fontSize = 1
         }
         const box = new TextBox(fontSize, this._GetCharShape.bind(this))
         box.FeedText(formattedText)
         yield* box.Render(position, width, rotation, direction, attachment, lineSpacing, color,
-                          layer)
+                          layer, onBox)
     }
 
     /** @returns {CharShape} Shape for the specified character.
@@ -407,6 +423,8 @@ class Font {
         //XXX not really clear what is the resulting unit, check, review and comment it later
         // (100px?)
         this.scale = 100 / ((this.data.unitsPerEm || 2048) * 72)
+        /* [cad fork] Descender line at size 1 (negative). */
+        this.descender = (this.data.descender ?? 0) * this.scale
     }
 
     /**
@@ -589,6 +607,18 @@ function IsBreakOpportunity(prev, cur) {
     return !NO_BREAK_AFTER.has(prev) && !NO_BREAK_BEFORE.has(cur)
 }
 
+/** [cad fork] Slant of italic text (\f...|i1), deg: no italic fonts are loaded. */
+const ITALIC_ANGLE = 12
+/** [cad fork] How far apart the two copies of a bold glyph are, relative to the text height. */
+const BOLD_OFFSET = 0.04
+
+/** [cad fork] Whether two MTEXT character formats are the same. */
+function SameStyle(a, b) {
+    return a.color === b.color && a.fontSize === b.fontSize && a.widthFactor === b.widthFactor &&
+        a.oblique === b.oblique && a.tracking === b.tracking && a.bold === b.bold &&
+        a.italic === b.italic
+}
+
 /** Encapsulates layout calculations for a multiline-line text block. */
 class TextBox {
     /**
@@ -607,86 +637,118 @@ class TextBox {
      * @param {MTextFormatEntity[]} formattedText Parsed formatted text.
      */
     FeedText(formattedText) {
-        /* For now advanced formatting is not implemented so scopes are just flattened. */
-        function *FlattenItems(items) {
-            for (const item of items) {
-                if (item.type === MTextFormatParser.EntityType.SCOPE) {
-                    yield *FlattenItems(item.content)
-                } else {
-                    yield item
-                }
-            }
-        }
-
-        /* Null is default alignment which depends on attachment point. */
+        /* Null is default alignment which depends on attachment point. Not scoped: it belongs
+         * to paragraphs.
+         */
         let curAlignment = null
-        /* Null for default color which depends on entity color attributes. */
-        let curColor = null
 
-        for (const item of FlattenItems(formattedText)) {
-            switch (item.type) {
+        /* [cad fork] Character format, which a {} scope keeps to itself: color (null for the
+         * entity's own), height, width factor, obliquing, tracking, bold and italic.
+         */
+        const Feed = (items, style) => {
+            this.curParagraph.SetStyle(style)
+            for (const item of items) {
+                switch (item.type) {
 
-            case MTextFormatParser.EntityType.TEXT:
-                for (const c of item.content) {
-                    if (c === " ") {
-                        this.curParagraph.FeedSpace()
-                    } else {
-                        this.curParagraph.FeedChar(c)
+                case MTextFormatParser.EntityType.SCOPE:
+                    Feed(item.content, {...style})
+                    this.curParagraph.SetStyle(style)
+                    break
+
+                case MTextFormatParser.EntityType.TEXT:
+                    /* [cad fork] Shaped here, as the paragraph is reordered only when rendered. */
+                    for (const c of ShapeArabic(item.content)) {
+                        if (c === " ") {
+                            this.curParagraph.FeedSpace()
+                        } else {
+                            this.curParagraph.FeedChar(c)
+                        }
                     }
+                    break
+
+                case MTextFormatParser.EntityType.PARAGRAPH:
+                    this.curParagraph = new TextBox.Paragraph(this)
+                    this.curParagraph.SetAlignment(curAlignment)
+                    this.curParagraph.SetStyle(style)
+                    this.paragraphs.push(this.curParagraph)
+                    break
+
+                case MTextFormatParser.EntityType.NON_BREAKING_SPACE:
+                    this.curParagraph.FeedChar(" ")
+                    break
+
+                case MTextFormatParser.EntityType.TAB:
+                    this.curParagraph.FeedTab()
+                    break
+
+                case MTextFormatParser.EntityType.PARAGRAPH_ALIGNMENT: {
+                    let a = null
+                    switch (item.alignment) {
+                    case "l":
+                        a = TextBox.Paragraph.Alignment.LEFT
+                        break
+                    case "c":
+                        a = TextBox.Paragraph.Alignment.CENTER
+                        break
+                    case "r":
+                        a = TextBox.Paragraph.Alignment.RIGHT
+                        break
+                    case "d":
+                        a = TextBox.Paragraph.Alignment.JUSTIFY
+                        break
+                    case "j":
+                        a = null
+                        break
+                    }
+                    this.curParagraph.SetAlignment(a)
+                    curAlignment = a
+                    break
                 }
-                break
 
-            case MTextFormatParser.EntityType.PARAGRAPH:
-                this.curParagraph = new TextBox.Paragraph(this)
-                this.curParagraph.SetAlignment(curAlignment)
-                this.curParagraph.SetColor(curColor)
-                this.paragraphs.push(this.curParagraph)
-                break
+                case MTextFormatParser.EntityType.COLOR:
+                    style.color = item.color
+                    this.curParagraph.SetStyle(style)
+                    break
 
-            case MTextFormatParser.EntityType.NON_BREAKING_SPACE:
-                this.curParagraph.FeedChar(" ")
-                break
+                case MTextFormatParser.EntityType.HEIGHT:
+                    style.fontSize = item.relative ? style.fontSize * item.value : item.value
+                    this.curParagraph.SetStyle(style)
+                    break
 
-            case MTextFormatParser.EntityType.TAB:
-                this.curParagraph.FeedTab()
-                break
+                case MTextFormatParser.EntityType.WIDTH:
+                    style.widthFactor = item.relative ? style.widthFactor * item.value : item.value
+                    this.curParagraph.SetStyle(style)
+                    break
 
-            case MTextFormatParser.EntityType.PARAGRAPH_ALIGNMENT:
-                let a = null
-                switch (item.alignment) {
-                case "l":
-                    a = TextBox.Paragraph.Alignment.LEFT
+                case MTextFormatParser.EntityType.TRACKING:
+                    style.tracking = item.relative ? style.tracking * item.value : item.value
+                    this.curParagraph.SetStyle(style)
                     break
-                case "c":
-                    a = TextBox.Paragraph.Alignment.CENTER
+
+                case MTextFormatParser.EntityType.OBLIQUE:
+                    style.oblique = item.value
+                    this.curParagraph.SetStyle(style)
                     break
-                case "r":
-                    a = TextBox.Paragraph.Alignment.RIGHT
+
+                case MTextFormatParser.EntityType.FONT:
+                    style.bold = item.bold
+                    style.italic = item.italic
+                    this.curParagraph.SetStyle(style)
                     break
-                case "d":
-                    a = TextBox.Paragraph.Alignment.JUSTIFY
-                    break
-                case "j":
-                    a = null
+
+                case MTextFormatParser.EntityType.STACK:
+                    this.curParagraph.FeedStack(item.numerator, item.denominator, item.divider)
                     break
                 }
-                this.curParagraph.SetAlignment(a)
-                curAlignment = a
-                break
-
-            case MTextFormatParser.EntityType.COLOR:
-                curColor = item.color
-                this.curParagraph.SetColor(curColor)
-                break
-
-            case MTextFormatParser.EntityType.STACK:
-                this.curParagraph.FeedStack(item.numerator, item.denominator, item.divider)
-                break
             }
         }
+
+        Feed(formattedText, {color: null, fontSize: this.fontSize, widthFactor: 1, oblique: 0,
+                             tracking: 1, bold: false, italic: false})
     }
 
-    *Render(position, width, rotation, direction, attachment, lineSpacing, color, layer) {
+    *Render(position, width, rotation, direction, attachment, lineSpacing, color, layer,
+            onBox = null) {
         for (const p of this.paragraphs) {
             p.BuildLines(width)
         }
@@ -729,18 +791,22 @@ class TextBox {
             rotation = Math.atan2(direction.y, direction.x) * 180 / Math.PI
         }
 
-        const lineHeight = lineSpacing * 5 * this.fontSize / 3
-
-        let height = 0
+        /* [cad fork] Each line is as high as its largest characters (\H codes), and the line
+         * pitch follows: 5/3 of that height, times the spacing factor.
+         */
+        const pitch = lineSpacing * 5 / 3
+        const lineSizes = []
         for (const p of this.paragraphs) {
             if (p.lines === null) {
                 /* Paragraph always occupies at least one line. */
-                height++
+                lineSizes.push(p.style?.fontSize ?? this.fontSize)
             } else {
-                height += p.lines.length
+                for (const line of p.lines) {
+                    lineSizes.push(line.GetFontSize() ?? this.fontSize)
+                }
             }
         }
-        height *= lineHeight
+        const height = lineSizes.reduce((sum, size) => sum + size, 0) * pitch
 
         /* TOP_LEFT is the box origin itself. It is also the default for group 71, so an attachment
          * point which is absent or out of range gets it, as it gets left alignment above. ezdxf
@@ -783,13 +849,32 @@ class TextBox {
         MatrixRotateCW(transform, -rotation * Math.PI / 180)
         MatrixTranslate(transform, position.x, position.y)
 
-        let y = -this.fontSize
+        if (onBox) {
+            /* [cad fork] Box local coordinates have the top-left corner at the origin. */
+            const corners = [[0, -height], [width, -height], [width, 0], [0, 0]]
+            onBox(corners.map(([x, y]) => new Vector2(x, y).applyMatrix3(transform)))
+        }
+
+        let lineIdx = 0
+        let y = -(lineSizes[0] ?? this.fontSize)
+        /* Baseline of the next line. */
+        const NextLine = () => {
+            lineIdx++
+            if (lineIdx < lineSizes.length) {
+                y -= lineSizes[lineIdx] * pitch
+            }
+        }
         for (const p of this.paragraphs) {
             if (p.lines === null) {
-                y -= lineHeight
+                NextLine()
                 continue
             }
             for (const line of p.lines) {
+                if (p.hasRtl) {
+                    yield* p.RenderBidiLine(line, y, transform, rotation, color, layer)
+                    NextLine()
+                    continue
+                }
                 for (let chunkIdx = line.startChunkIdx;
                      chunkIdx < line.startChunkIdx + line.numChunks;
                     chunkIdx++) {
@@ -802,7 +887,7 @@ class TextBox {
                     }
                     yield* chunk.Render(x, y, transform, rotation, color, layer)
                 }
-                y -= lineHeight
+                NextLine()
             }
         }
     }
@@ -817,6 +902,16 @@ TextBox.Paragraph = class {
         this.lines = null
         //XXX for now applied to next chunks until advanced formatting implemented
         this.color = null
+        /* [cad fork] Character format for the next chunks, see TextBox.FeedText(). */
+        this.style = null
+        /* [cad fork] The format changed since the current chunk started, so the next character
+         * starts a new one.
+         */
+        this.styleChanged = false
+        /* [cad fork] Whether it has right-to-left characters, so is laid out in bidi order. */
+        this.hasRtl = false
+        /* [cad fork] "ltr" or "rtl", once known. */
+        this.direction = null
     }
 
     /** Feed character for current chunk. Spaces should be fed by FeedSpace() method. If space
@@ -827,16 +922,40 @@ TextBox.Paragraph = class {
         if (shape === null) {
             return
         }
+        if (HasRtl(c)) {
+            this.hasRtl = true
+        }
         /* A chunk is the unit lines are built from, so a break opportunity inside a run of
          * characters has to start a new one. Scripts written without spaces have no other one.
          */
+        this._ApplyStyleToSpaces()
         if (this.curChunk === null || this.curChunk.stack !== null || this.curChunk.isTab ||
             (this.curChunk.lastChar !== null &&
              IsBreakOpportunity(this.curChunk.lastChar, c))) {
 
             this._AddChunk()
+        } else if (this.styleChanged) {
+            /* [cad fork] A format change inside a word: a new chunk for the new format, which
+             * the line breaking and justification keep with the word.
+             */
+            this._AddChunk(true)
         }
         this.curChunk.PushChar(c, shape)
+    }
+
+    /** [cad fork] A format change right after spaces applies to the chunk those spaces lead:
+     * the spaces stay in front of the next word instead of in a chunk of their own (which
+     * would have no width).
+     */
+    _ApplyStyleToSpaces() {
+        const chunk = this.curChunk
+        if (this.styleChanged && chunk !== null && chunk.lastChar === null &&
+            chunk.stack === null && !chunk.isTab) {
+
+            chunk.fontSize = this.style?.fontSize ?? chunk.fontSize
+            chunk.color = this.color
+            this.styleChanged = false
+        }
     }
 
     FeedSpace() {
@@ -862,8 +981,9 @@ TextBox.Paragraph = class {
      * @param {string} divider One of "^", "/", "#".
      */
     FeedStack(numerator, denominator, divider) {
+        this._ApplyStyleToSpaces()
         if (this.curChunk === null || this.curChunk.lastChar !== null ||
-            this.curChunk.stack !== null || this.curChunk.isTab) {
+            this.curChunk.stack !== null || this.curChunk.isTab || this.styleChanged) {
 
             this._AddChunk()
         }
@@ -875,11 +995,17 @@ TextBox.Paragraph = class {
         this.alignment = alignment
     }
 
-    /** Sets color for next chunks. Actually should do this for spans, but not currently
-     * implemented.
+    /** [cad fork] Sets the character format for the next chunks (color included).
+     * @param {{color: ?number, fontSize: number, widthFactor: number, oblique: number,
+     *  tracking: number, bold: boolean, italic: boolean}} style
      */
-    SetColor(color) {
-        this.color = color
+    SetStyle(style) {
+        if (this.style !== null && SameStyle(this.style, style)) {
+            return
+        }
+        this.style = {...style}
+        this.color = style.color
+        this.styleChanged = true
     }
 
     /** Group chunks into lines.
@@ -927,7 +1053,22 @@ TextBox.Paragraph = class {
                         chunk.leadingSpaces = 0
                         chunkWidth = chunk.GetWidth(curWidth, false)
                     }
-                    if (curWidth !== 0) {
+                    /* [cad fork] A word split by a format change breaks as a whole, before its
+                     * first chunk; one that alone fills the line does not break.
+                     */
+                    let wordStart = curChunkIdx
+                    while (wordStart > startChunkIdx && this.chunks[wordStart].joined) {
+                        wordStart--
+                    }
+                    if (curWidth !== 0 && wordStart < curChunkIdx && wordStart > startChunkIdx) {
+                        curWidth = this.chunks[wordStart].position
+                        curChunkIdx = wordStart
+                        CommitLine()
+                        /* Lay out the word again from the start of the new line. */
+                        curChunkIdx--
+                        continue
+                    }
+                    if (curWidth !== 0 && wordStart > startChunkIdx) {
                         CommitLine()
                         /* The chunk now starts a line, and a line-leading chunk is rendered at
                          * its position with no spacing in front of it. Its width was measured
@@ -940,6 +1081,8 @@ TextBox.Paragraph = class {
                 }
             }
             chunk.position = curWidth
+            /* [cad fork] A tabulator's width is only known here, from where it lands. */
+            chunk.layoutWidth = chunkWidth
             curWidth += chunkWidth
         }
         if (startChunkIdx !== curChunkIdx && curWidth !== 0) {
@@ -968,9 +1111,81 @@ TextBox.Paragraph = class {
         }
     }
 
-    _AddChunk() {
-        this.curChunk = new TextBox.Paragraph.Chunk(this, this.textBox.fontSize, this.color,
+    /** [cad fork] Render a line in bidi order. The line was broken and aligned in logical
+     * order, which gives where it starts and how wide it is; its characters are then drawn from
+     * there in the order the bidi algorithm gives. Justified lines lose the extra spacing
+     * between words.
+     * @param {TextBox.Paragraph.Line} line
+     * @param {number} y Baseline in the text box.
+     * @param {Matrix3} transform Text box transform.
+     * @param {?number} rotation Text box rotation, deg.
+     * @param {number} color
+     * @param {?string} layer
+     * @returns {Generator<Entity>} Rendering entities.
+     */
+    *RenderBidiLine(line, y, transform, rotation, color, layer) {
+        if (this.direction === null) {
+            const text = this._BidiItems(0, this.chunks.length).map(item => item.char).join("")
+            this.direction = ParagraphDirection(text)
+        }
+        const items = this._BidiItems(line.startChunkIdx, line.numChunks)
+        const {order, mirrored} = ReorderLine(items.map(item => item.char), this.direction)
+        let x = this.chunks[line.startChunkIdx]?.position ?? 0
+        for (const idx of order) {
+            const item = items[idx]
+            if (item.render) {
+                yield* item.render(x, y, mirrored.get(idx), transform, rotation, color, layer)
+            }
+            x += item.width
+        }
+    }
+
+    /** [cad fork] The characters of a run of chunks, in logical order, each with its width and
+     * how to draw it at a position. Leading spaces of the line's first chunk are left out, as
+     * the chunk renderer does.
+     */
+    _BidiItems(startChunkIdx, numChunks) {
+        const items = []
+        const provider = this.textBox.charShapeProvider
+        for (let idx = startChunkIdx; idx < startChunkIdx + numChunks; idx++) {
+            const chunk = this.chunks[idx]
+            if ((idx === 0 || idx !== startChunkIdx) && chunk.leadingSpaces > 0) {
+                items.push({char: " ", width: chunk.GetSpacingWidth(), render: null})
+            }
+            if (chunk.isTab) {
+                items.push({char: "\t", width: chunk.layoutWidth ?? 0, render: null})
+            } else if (chunk.stack !== null) {
+                items.push({
+                    char: "\ufffc",
+                    width: chunk.stack.GetWidth(),
+                    render: (x, y, _mirrored, transform, rotation, color, layer) =>
+                        chunk.stack.Render(x, y, transform, rotation, color, layer)
+                })
+            } else if (chunk.block !== null) {
+                const block = chunk.block
+                block.glyphs.forEach((glyph, i) => {
+                    const end = block.glyphs[i + 1]?.x ?? block.GetCurrentPosition()
+                    items.push({
+                        char: glyph.char,
+                        width: end - glyph.x,
+                        render: (x, y, mirroredChar, transform, rotation, color, layer) => {
+                            const shape = (mirroredChar && provider(mirroredChar)) || glyph.shape
+                            return block.RenderGlyph(shape, x, y, transform, color, layer)
+                        }
+                    })
+                })
+            }
+        }
+        return items
+    }
+
+    /** @param {boolean} joined [cad fork] Continues the previous chunk's word. */
+    _AddChunk(joined = false) {
+        this.curChunk = new TextBox.Paragraph.Chunk(this, this.style?.fontSize ??
+                                                    this.textBox.fontSize, this.color,
                                                     this.curChunk)
+        this.curChunk.joined = joined
+        this.styleChanged = false
         this.chunks.push(this.curChunk)
     }
 }
@@ -1003,6 +1218,8 @@ TextBox.Paragraph.Chunk = class {
         this.stack = null
         this.position = null
         this.isTab = false
+        /* [cad fork] Continues the previous chunk's word (split by a format change). */
+        this.joined = false
     }
 
     PushSpace() {
@@ -1050,7 +1267,7 @@ TextBox.Paragraph.Chunk = class {
         }
 
         if (this.block === null) {
-            this.block = new TextBlock(this.fontSize, this.color)
+            this.block = new TextBlock(this.fontSize, this.color, this.paragraph.style)
         }
         this.block.PushChar(char, shape)
 
@@ -1153,20 +1370,39 @@ TextBox.Paragraph.Line = class {
         }
         case TextBox.Paragraph.Alignment.JUSTIFY: {
             const space = boxWidth - this.width
-            if (space <= 0 || this.numChunks === 1) {
+            /* [cad fork] Space goes between words, not between the chunks of a word split by a
+             * format change.
+             */
+            const chunks = []
+            this.ForEachChunk(chunk => chunks.push(chunk))
+            const gaps = chunks.filter((chunk, i) => i > 0 && !chunk.joined).length
+            if (space <= 0 || gaps === 0) {
                 break
             }
-            const step = space / (this.numChunks - 1)
+            const step = space / gaps
             let offset = 0
-            this.ForEachChunk(chunk => {
+            chunks.forEach((chunk, i) => {
+                if (i > 0 && !chunk.joined) {
+                    offset += step
+                }
                 chunk.position += offset
-                offset += step
             })
             break
         }
         default:
             throw new Error("Unhandled alignment: " + this.paragraph.alignment)
         }
+    }
+
+    /** [cad fork] @returns {?number} Height of the line's largest characters, null if none. */
+    GetFontSize() {
+        let size = null
+        this.ForEachChunk(chunk => {
+            if (chunk.block !== null || chunk.stack !== null) {
+                size = Math.max(size ?? 0, chunk.fontSize)
+            }
+        })
+        return size
     }
 
     ForEachChunk(handler) {
@@ -1178,15 +1414,31 @@ TextBox.Paragraph.Line = class {
 
 /** Encapsulates calculations for a single-line text block. */
 class TextBlock {
-    constructor(fontSize, color) {
+    /**
+     * @param {number} fontSize
+     * @param {?number} color
+     * @param {?{widthFactor: number, oblique: number, tracking: number, bold: boolean,
+     *  italic: boolean}} style [cad fork] MTEXT character format.
+     */
+    constructor(fontSize, color, style = null) {
         this.fontSize = fontSize
         this.color = color
+        /* [cad fork] Glyph shape from the MTEXT format. Italic is drawn slanted, as no italic
+         * fonts are loaded, and bold with each glyph drawn twice, a little apart.
+         */
+        this.widthFactor = style?.widthFactor ?? 1
+        this.tracking = style?.tracking ?? 1
+        const slant = (style?.oblique ?? 0) + (style?.italic ? ITALIC_ANGLE : 0)
+        this.shear = Math.tan(slant * Math.PI / 180)
+        this.boldOffset = style?.bold ? BOLD_OFFSET * fontSize : 0
         /* Element is {shape: CharShape, vertices: ?{Vector2}[]} */
         this.glyphs = []
         this.bounds = null
         this.curX = 0
         this.prevChar = null
         this.prevFont = null
+        /* [cad fork] Lowest descender line of the fonts used, for BOTTOM alignment. */
+        this.descender = 0
     }
 
     /**
@@ -1203,12 +1455,17 @@ class TextBlock {
         } else {
             offset = 0
         }
-        const x = this.curX + offset * this.fontSize
-        let vertices
+        const x = this.curX + offset * this.fontSize * this.widthFactor
+        let vertices = null
+        let indices = null
         if (shape.vertices && shape.vertices.length > 0) {
-            vertices = shape.GetVertices({x, y: 0}, this.fontSize)
-            const xMin = x + shape.bounds.xMin * this.fontSize
-            const xMax = x + shape.bounds.xMax * this.fontSize
+            ({vertices, indices} = this._GlyphMesh(shape, x, 0))
+            const size = this.fontSize
+            /* The slant moves the top of the glyph, by the shear times its height. */
+            const xMin = x + shape.bounds.xMin * size * this.widthFactor +
+                Math.min(0, this.shear * shape.bounds.yMin * size)
+            const xMax = x + shape.bounds.xMax * size * this.widthFactor +
+                Math.max(0, this.shear * shape.bounds.yMax * size) + this.boldOffset
             const yMin = shape.bounds.yMin * this.fontSize
             const yMax = shape.bounds.yMax * this.fontSize
             /* Leading/trailing spaces not accounted intentionally now. */
@@ -1228,13 +1485,15 @@ class TextBlock {
                     this.bounds.yMax = yMax
                 }
             }
-        } else {
-            vertices = null
         }
-        this.curX = x + shape.advance * this.fontSize
-        this.glyphs.push({shape, vertices})
+        this.curX = x + shape.advance * this.fontSize * this.widthFactor * this.tracking
+        /* [cad fork] Character and pen position, for drawing the glyph elsewhere in bidi order. */
+        this.glyphs.push({shape, vertices, indices, char, x})
         this.prevChar = char
         this.prevFont = shape.font
+        if (shape.font) {
+            this.descender = Math.min(this.descender, shape.font.descender * this.fontSize)
+        }
     }
 
     GetCurrentPosition() {
@@ -1250,10 +1509,13 @@ class TextBlock {
      * @param {?number} vAlign Vertical text justification type code (group 73).
      * @param {number} color
      * @param {?string} layer
+     * @param {?{obliqueAngle: ?number, backward: ?boolean, upsideDown: ?boolean,
+     *  onBox: ?function}} extra [cad fork] Obliquing angle (group 51, deg), text generation flags
+     *  (group 71), and a callback given the box the text was drawn in.
      * @returns {Generator<Entity>} Rendering entities. Currently just indexed triangles for each
      *  glyph.
      */
-    *Render(startPos, endPos, rotation, widthFactor, hAlign, vAlign, color, layer) {
+    *Render(startPos, endPos, rotation, widthFactor, hAlign, vAlign, color, layer, extra = null) {
 
         if (this.bounds === null) {
             return
@@ -1269,6 +1531,14 @@ class TextBlock {
         hAlign = hAlign ?? HAlign.LEFT
         vAlign = vAlign ?? VAlign.BASELINE
 
+        /* [cad fork] Alignment follows AutoCAD: horizontally on the text's ink, vertically on the
+         * nominal text height, which is the height of capitals (TOP and MIDDLE do not depend on
+         * which letters the text has). BOTTOM is the font's descender line. The vertical
+         * alignment only applies to LEFT, CENTER and RIGHT; ALIGNED and FIT span the text's ink
+         * from the first point to the second, and MIDDLE centers it both ways.
+         */
+        const {xMin, xMax, yMin, yMax} = this.bounds
+        const inkWidth = xMax - xMin
         let origin = new Vector2()
         let scale = new Vector2(widthFactor, 1)
         let insertionPos =
@@ -1277,66 +1547,93 @@ class TextBlock {
             new Vector2(startPos.x, startPos.y) : new Vector2(endPos.x, endPos.y)
 
         const GetFitScale = () => {
-            const width = endPos.x - startPos.x
-            if (width < Number.MIN_VALUE * 2) {
+            const width = Math.hypot(endPos.x - startPos.x, endPos.y - startPos.y)
+            if (width < Number.MIN_VALUE * 2 || !(inkWidth > 0)) {
                 return widthFactor
             }
-            return width / (this.bounds.xMax - this.bounds.xMin)
+            return width / inkWidth
         }
 
         const GetFitRotation = () => {
             return -Math.atan2(endPos.y - startPos.y, endPos.x - startPos.x)
         }
 
+        let useVAlign = true
         switch (hAlign) {
         case HAlign.LEFT:
-            origin.x = this.bounds.xMin
             break
         case HAlign.CENTER:
-            origin.x = (this.bounds.xMax - this.bounds.xMin) / 2
+            origin.x = (xMin + xMax) / 2
             break
         case HAlign.RIGHT:
-            origin.x = this.bounds.xMax
+            origin.x = xMax
             break
         case HAlign.MIDDLE:
-            origin.x = (this.bounds.xMax - this.bounds.xMin) / 2
-            origin.y = (this.bounds.yMax - this.bounds.yMin) / 2
+            origin.x = (xMin + xMax) / 2
+            origin.y = (yMin + yMax) / 2
+            useVAlign = false
             break
         case HAlign.ALIGNED: {
             const f = GetFitScale()
             scale.x = f
             scale.y = f
+            origin.x = xMin
             rotation = GetFitRotation()
+            useVAlign = false
             break
         }
         case HAlign.FIT:
             scale.x = GetFitScale()
+            origin.x = xMin
             rotation = GetFitRotation()
+            useVAlign = false
             break
         default:
             console.warn("Unrecognized hAlign value: " + hAlign)
         }
 
-        switch (vAlign) {
-        case VAlign.BASELINE:
-            break
-        case VAlign.BOTTOM:
-            origin.y = this.bounds.yMin
-            break
-        case VAlign.MIDDLE:
-            origin.y = (this.bounds.yMax - this.bounds.yMin) / 2
-            break
-        case VAlign.TOP:
-            origin.y = this.bounds.yMax
-            break
-        default:
-            console.warn("Unrecognized vAlign value: " + vAlign)
+        if (useVAlign) {
+            switch (vAlign) {
+            case VAlign.BASELINE:
+                break
+            case VAlign.BOTTOM:
+                origin.y = Math.min(this.descender, yMin)
+                break
+            case VAlign.MIDDLE:
+                origin.y = this.fontSize / 2
+                break
+            case VAlign.TOP:
+                origin.y = this.fontSize
+                break
+            default:
+                console.warn("Unrecognized vAlign value: " + vAlign)
+            }
         }
 
-        const transform = new Matrix3().makeTranslation(-origin.x, -origin.y)
-        MatrixScale(transform, scale.x, scale.y)
+        /* [cad fork] Obliquing slants the glyphs about the baseline, before they are aligned,
+         * by the angle as seen: the X scale that follows would multiply the slant, so it is
+         * divided out here.
+         */
+        const transform = new Matrix3()
+        const oblique = extra?.obliqueAngle ? Math.tan(extra.obliqueAngle * Math.PI / 180) : 0
+        if (oblique && scale.x !== 0) {
+            transform.set(1, oblique * scale.y / scale.x, 0, 0, 1, 0, 0, 0, 1)
+        }
+        MatrixTranslate(transform, -origin.x, -origin.y)
+        /* [cad fork] Backward and upside-down text is mirrored about the alignment point. */
+        const mirrorX = extra?.backward ? -1 : 1
+        const mirrorY = extra?.upsideDown ? -1 : 1
+        MatrixScale(transform, scale.x * mirrorX, scale.y * mirrorY)
         MatrixRotateCW(transform, rotation)
         MatrixTranslate(transform, insertionPos.x, insertionPos.y)
+
+        if (extra?.onBox) {
+            /* The box from the baseline to the nominal height, over the ink's width: corners
+             * counter-clockwise from the start of the baseline.
+             */
+            const corners = [[xMin, 0], [xMax, 0], [xMax, this.fontSize], [xMin, this.fontSize]]
+            extra.onBox(corners.map(([x, y]) => new Vector2(x, y).applyMatrix3(transform)))
+        }
 
         yield* this._RenderGlyphs(transform, color, layer)
     }
@@ -1361,6 +1658,51 @@ class TextBlock {
         yield* this._RenderGlyphs(transform, color, layer)
     }
 
+    /** [cad fork] Render one glyph with its pen origin at (x, y) in the text box.
+     * @param {CharShape} shape
+     * @param {number} x
+     * @param {number} y
+     * @param {Matrix3} transform Text box transform.
+     * @param {number} color
+     * @param {?string} layer
+     * @returns {Generator<Entity>} Rendering entities.
+     */
+    *RenderGlyph(shape, x, y, transform, color, layer) {
+        if (!shape.vertices || shape.vertices.length === 0) {
+            return
+        }
+        const {vertices, indices} = this._GlyphMesh(shape, x, y)
+        for (const v of vertices) {
+            v.applyMatrix3(transform)
+        }
+        yield new Entity({
+            type: Entity.Type.TRIANGLES,
+            vertices,
+            indices,
+            layer, color: this.color ?? color
+        })
+    }
+
+    /** [cad fork] A glyph's triangles with its pen origin at (x, y), in this block's format.
+     * @returns {{vertices: Vector2[], indices: number[]}}
+     */
+    _GlyphMesh(shape, x, y) {
+        const size = this.fontSize
+        const wf = this.widthFactor
+        const shear = this.shear
+        const vertices = shape.vertices.map(v =>
+            new Vector2(x + (v.x * wf + v.y * shear) * size, y + v.y * size))
+        if (this.boldOffset === 0) {
+            return {vertices, indices: shape.indices}
+        }
+        const n = vertices.length
+        const offset = this.boldOffset
+        return {
+            vertices: vertices.concat(vertices.map(v => new Vector2(v.x + offset, v.y))),
+            indices: shape.indices.concat(shape.indices.map(i => i + n))
+        }
+    }
+
     /**
      * @param {Matrix3} transform Applied to each glyph vertex.
      * @param {number} color
@@ -1376,7 +1718,7 @@ class TextBlock {
                 yield new Entity({
                    type: Entity.Type.TRIANGLES,
                    vertices: glyph.vertices,
-                   indices: glyph.shape.indices,
+                   indices: glyph.indices,
                    layer, color: this.color ?? color
                 })
             }

@@ -139,6 +139,7 @@ function parseOne(
         valign: r.num(73, 0),
         widthFactor: r.num(41, 1),
         oblique: r.num(51, 0),
+        generation: r.num(71, 0),
       };
       const align = r.optPoint(11);
       if (align) t.alignPoint = align;

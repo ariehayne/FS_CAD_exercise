@@ -31,7 +31,17 @@ export class SceneSync {
   private disposed = false;
   private changed: EditResult = new Map();
 
+  /** Called when an edited entity's overlay has been replaced, e.g. to read its text box again. */
+  onEditDrawn: (() => void) | null = null;
+
   constructor(private readonly viewer: DxfViewer) {}
+
+  /** The box an edited text entity is drawn in, from its overlay; null until that is built. */
+  editedTextBox(handle: string, line: number): Vec2[] | null {
+    const boxes = this.slots.get(`edit:${handle}`)?.group?.userData.textBoxes as
+      Map<number, Vec2[]> | undefined;
+    return boxes?.get(line) ?? null;
+  }
 
   /** Shows the edits: `changed` is the full set of touched entities. */
   setEdited(changed: EditResult, lineOf: (handle: string) => number | undefined): void {
@@ -129,6 +139,7 @@ export class SceneSync {
         }
         this.viewer.RemoveOverlay(slot.group);
         slot.group = group;
+        if (key.startsWith("edit:")) this.onEditDrawn?.();
       })
       .catch((err: unknown) => console.error("Could not draw the edited entity", err));
   }

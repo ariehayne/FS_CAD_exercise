@@ -15,12 +15,12 @@ const State = Object.freeze({
     PARAGRAPH_PROPS: 3,
     /* The character after "q" in that list, which is the alignment. */
     PARAGRAPH_ALIGN: 4,
-    /* Parsing \Cxxx color code. */
-    COLOR: 5,
     /* Parsing \S stacking code user data. */
     STACK: 6,
     /* Parsing the character after "^" in a caret control code. */
-    CARET: 7
+    CARET: 7,
+    /* [cad fork] Collecting the argument of a format code, until ";". */
+    ARGUMENT: 8
 })
 
 const EntityType = Object.freeze({
@@ -41,7 +41,17 @@ const EntityType = Object.freeze({
      */
     STACK: 6,
     /** "^I" tabulator control code, or a literal tab character. Advances to the next tab stop. */
-    TAB: 7
+    TAB: 7,
+    /** [cad fork] \H text height: "value", and "relative" when it is a factor ("\H2x;"). */
+    HEIGHT: 8,
+    /** [cad fork] \W width factor: "value", "relative". */
+    WIDTH: 9,
+    /** [cad fork] \Q obliquing angle: "value" in degrees. */
+    OBLIQUE: 10,
+    /** [cad fork] \T tracking (character spacing factor): "value", "relative". */
+    TRACKING: 11,
+    /** [cad fork] \f or \F font: "family", "bold", "italic". */
+    FONT: 12
     /* Many others are not yet implemented. */
 })
 
@@ -51,8 +61,11 @@ const shortFormats = new Set([
 ])
 
 const longFormats = new Set([
-    "f", "F", "p", "Q", "H", "W", "S", "A", "C", "T"
+    "f", "F", "p", "Q", "H", "W", "S", "A", "C", "c", "T"
 ])
+
+/** [cad fork] Format codes whose argument is collected and acted on. */
+const argumentFormats = new Set(["f", "F", "Q", "H", "W", "T", "C", "c"])
 
 const validEscapes = new Set([
     "\\", "{", "}"
@@ -76,6 +89,8 @@ export class MTextFormatParser {
         let scopeStack = []
         let curEntities = this.entities
         let curPos = 0
+        /* [cad fork] Format code whose argument State.ARGUMENT collects. */
+        let argumentCode = null
         const _this = this
 
         function EmitText() {
@@ -93,17 +108,62 @@ export class MTextFormatParser {
             curEntities.push({type: type})
         }
 
-        function EmitColor() {
-            const s = text.slice(textStart, curPos)
-            const colorIndex = parseInt(s)
-            if (isNaN(colorIndex)) {
+        /** [cad fork] Act on the argument of a format code; malformed ones are dropped. */
+        function EmitArgument(code, arg) {
+            const num = parseFloat(arg)
+            const relative = /x\s*$/i.test(arg)
+            switch (code) {
+            case "C": {
+                const colorIndex = parseInt(arg)
+                if (isNaN(colorIndex) || colorIndex < 0 || colorIndex > 256) {
+                    return
+                }
+                /* 0 (ByBlock) and 256 (ByLayer) go back to the entity's own color. */
+                const color = colorIndex === 0 || colorIndex === 256 ? null : colorTable[colorIndex]
+                curEntities.push({type: EntityType.COLOR, color})
                 return
             }
-            if (colorIndex < 1 || colorIndex > 255) {
+            case "c": {
+                /* True color, as a 24-bit integer. */
+                const rgb = parseInt(arg)
+                if (!isNaN(rgb)) {
+                    curEntities.push({type: EntityType.COLOR, color: rgb & 0xffffff})
+                }
                 return
             }
-            /* We actually allow whole color table indices for better compatibility. */
-            curEntities.push({type: EntityType.COLOR, color: colorTable[colorIndex]})
+            case "H":
+                if (num > 0) {
+                    curEntities.push({type: EntityType.HEIGHT, value: num, relative})
+                }
+                return
+            case "W":
+                if (num > 0) {
+                    curEntities.push({type: EntityType.WIDTH, value: num, relative})
+                }
+                return
+            case "T":
+                if (num > 0) {
+                    curEntities.push({type: EntityType.TRACKING, value: num, relative})
+                }
+                return
+            case "Q":
+                if (!isNaN(num)) {
+                    curEntities.push({type: EntityType.OBLIQUE, value: num})
+                }
+                return
+            case "f":
+            case "F": {
+                /* "\fArial|b1|i0|c0|p34;": family, then flags. \F names an SHX font. */
+                const [family, ...flags] = arg.split("|")
+                curEntities.push({
+                    type: EntityType.FONT,
+                    family,
+                    bold: flags.includes("b1"),
+                    italic: flags.includes("i1")
+                })
+                return
+            }
+            }
         }
 
         /** Consume a \S stacking code user data, which spans from the character after "S" to the
@@ -234,16 +294,31 @@ export class MTextFormatParser {
                     case "p":
                         state = State.PARAGRAPH_PROPS
                         continue
-                    case "C":
-                        state = State.COLOR
-                        textStart = curPos + 1
-                        continue
                     case "S":
                         state = State.STACK
                         continue
                     }
+                    if (argumentFormats.has(c)) {
+                        argumentCode = c
+                        textStart = curPos + 1
+                        state = State.ARGUMENT
+                        continue
+                    }
                     state = State.SKIP_FORMAT
                     continue
+                }
+                /* [cad fork] A letter which is no format code, followed by an argument: hidden,
+                 * like the codes that are not implemented. Without an argument (no ";" before
+                 * the next space, backslash or brace) it stays text, as below.
+                 */
+                if (/[a-zA-Z]/.test(c)) {
+                    const m = /^[^;\s\\{}]*;/.exec(text.slice(curPos + 1))
+                    if (m) {
+                        curPos += m[0].length
+                        textStart = curPos + 1
+                        state = State.TEXT
+                        continue
+                    }
                 }
                 /* Include current character into a next text chunk. Backslash is also included if
                  * character is not among allowed ones (that is how Autodesk viewer behaves).
@@ -338,9 +413,9 @@ export class MTextFormatParser {
                 continue
             }
 
-            case State.COLOR:
+            case State.ARGUMENT:
                 if (c === ";") {
-                    EmitColor()
+                    EmitArgument(argumentCode, text.slice(textStart, curPos))
                     textStart = curPos + 1
                     state = State.TEXT
                 }

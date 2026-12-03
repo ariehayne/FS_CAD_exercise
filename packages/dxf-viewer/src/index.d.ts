@@ -84,6 +84,13 @@ export declare class DxfViewer {
     /** The parsed document, retained only when the `retainParsedDxf` option is set. */
     GetDxf(): ParsedDxf
     GetLayers(nonEmptyOnly?: boolean): Iterable<LayerInfo>
+    /** [cad fork] Characters of the drawing's texts which none of the fonts has. */
+    GetMissingChars(): string[]
+    /** [cad fork] The box a top-level TEXT or MTEXT of the loaded file was drawn in: four
+     * corners in drawing coordinates, counter-clockwise from the bottom left. An overlay group
+     * from AddEntityOverlay() has the same for its entities in `userData.textBoxes`.
+     */
+    GetTextBox(sourceLine: number): {x: number, y: number}[] | null
     GetOrigin(): THREE.Vector2
     GetBounds(): {maxX: number, maxY: number, minX: number, minY: number} | null
     GetRenderer(): THREE.WebGLRenderer | null

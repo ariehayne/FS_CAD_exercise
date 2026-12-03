@@ -3,19 +3,22 @@
 // edited. A selected entity can be dragged to move it. Every edit is a
 // command in the history, so it can be undone.
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import {
   distanceTo,
   EditError,
   lineStyle,
   pick,
   type DxfDocumentJson,
+  type DxfEntity,
   type EditCommand,
   type Vec2,
 } from "@cad/dxf-core";
 import type { DxfViewer } from "dxf-viewer";
 import { fileUrl, getDocument, getDrawing, saveDrawing, type DrawingMeta } from "./api";
 import { edited, emptyHistory, push, redo, undo, visibleEntities, type History } from "./edits";
+import { FONT_NAME } from "./fonts";
+import { fontReport, type FontUse } from "./fontReport";
 import { PropertiesPanel } from "./PropertiesPanel";
 import { SceneSync, SELECT_COLOR } from "./sceneSync";
 import { SelectionMarks } from "./SelectionMarks";
@@ -31,6 +34,8 @@ export function DrawingPage({ id, onClose }: { id: string; onClose: () => void }
   const viewerRef = useRef<ViewerHandle>(null);
   const [lineWeights, setLineWeights] = useState(true);
   const [lineTypes, setLineTypes] = useState(true);
+  const [missingChars, setMissingChars] = useState<string[]>([]);
+  const fonts = useMemo(() => (doc ? fontReport(doc) : []), [doc]);
 
   useEffect(() => {
     Promise.all([getDrawing(id), getDocument(id)])
@@ -87,6 +92,7 @@ export function DrawingPage({ id, onClose }: { id: string; onClose: () => void }
           viewerRef={viewerRef}
           lineWeights={lineWeights}
           lineTypes={lineTypes}
+          onMissingChars={setMissingChars}
         />
       )}
       {doc && doc.warnings.length > 0 && (
@@ -102,7 +108,54 @@ export function DrawingPage({ id, onClose }: { id: string; onClose: () => void }
           </ul>
         </details>
       )}
+      <FontsDetails fonts={fonts} missing={missingChars} />
     </div>
+  );
+}
+
+/** The fonts the drawing names, all drawn with the bundled ones, and characters none has. */
+function FontsDetails({ fonts, missing }: { fonts: FontUse[]; missing: string[] }) {
+  const used = fonts.filter((f) => f.used);
+  const unused = fonts.filter((f) => !f.used);
+  if (used.length === 0 && missing.length === 0) return null;
+  const parts = [];
+  if (used.length > 0) {
+    parts.push(
+      `${used.length === 1 ? "1 font" : `${used.length} fonts`} of the drawing drawn with ${FONT_NAME}`,
+    );
+  }
+  if (missing.length > 0) {
+    parts.push(
+      `${missing.length === 1 ? "1 character" : `${missing.length} characters`} in no font`,
+    );
+  }
+  return (
+    <details className="warnings">
+      <summary>Fonts: {parts.join(" · ")}</summary>
+      <p className="muted">
+        The drawing&apos;s fonts are not available in the browser; its text is drawn with{" "}
+        {FONT_NAME} (Latin, Greek, Cyrillic, Hebrew, Arabic), so widths can differ.
+      </p>
+      <ul>
+        {used.map((f) => (
+          <li key={f.font}>
+            <bdi>{f.font}</bdi>
+            {f.styles.length > 0 && <span className="muted"> · style {f.styles.join(", ")}</span>}
+          </li>
+        ))}
+      </ul>
+      {unused.length > 0 && (
+        <p className="muted">
+          In styles no text uses: <bdi>{unused.map((f) => f.font).join(", ")}</bdi>
+        </p>
+      )}
+      {missing.length > 0 && (
+        <p>
+          In no font, drawn as a placeholder:{" "}
+          <bdi className="missing-chars">{missing.join(" ")}</bdi>
+        </p>
+      )}
+    </details>
   );
 }
 
@@ -113,9 +166,11 @@ interface EditorProps {
   viewerRef: React.Ref<ViewerHandle>;
   lineWeights: boolean;
   lineTypes: boolean;
+  /** Characters of the drawing's texts which no font has, once it is drawn. */
+  onMissingChars(chars: string[]): void;
 }
 
-function Editor({ id, name, doc, viewerRef, lineWeights, lineTypes }: EditorProps) {
+function Editor({ id, name, doc, viewerRef, lineWeights, lineTypes, onMissingChars }: EditorProps) {
   const [viewer, setViewer] = useState<DxfViewer | null>(null);
   const [history, setHistory] = useState<History>(emptyHistory);
   const [message, setMessage] = useState<string | null>(null);
@@ -145,6 +200,8 @@ function Editor({ id, name, doc, viewerRef, lineWeights, lineTypes }: EditorProp
     [doc, selectedEntity],
   );
 
+  useEffect(() => onMissingChars(viewer?.GetMissingChars() ?? []), [viewer, onMissingChars]);
+
   const sync = useMemo(() => (viewer ? new SceneSync(viewer) : null), [viewer]);
   useEffect(() => () => sync?.dispose(), [sync]);
   useEffect(() => sync?.setEdited(now.changed, lineOf), [sync, now, lineOf]);
@@ -153,6 +210,26 @@ function Editor({ id, name, doc, viewerRef, lineWeights, lineTypes }: EditorProp
     [sync, hoveredEntity, selectedEntity],
   );
   useEffect(() => sync?.setHighlight("select", selectedEntity), [sync, selectedEntity]);
+
+  // Text is picked and outlined by the box the viewer drew it in: the file's
+  // own, or for an edited entity its overlay's, once built.
+  const [editsDrawn, editDrawn] = useReducer((n: number) => n + 1, 0);
+  useEffect(() => {
+    if (!sync) return;
+    sync.onEditDrawn = editDrawn;
+    return () => {
+      sync.onEditDrawn = null;
+    };
+  }, [sync]);
+  const textOutline = useCallback(
+    (e: DxfEntity) => {
+      if (!viewer || (e.type !== "TEXT" && e.type !== "MTEXT")) return null;
+      if (!now.changed.has(e.handle)) return viewer.GetTextBox(e.line);
+      return sync?.editedTextBox(e.handle, e.line) ?? null;
+    },
+    // editsDrawn: a new function when an overlay is drawn, so the marks read its box.
+    [viewer, sync, now, editsDrawn],
+  );
 
   // The latest history, also between a change and the next render, so that
   // commands are checked against it synchronously.
@@ -196,11 +273,13 @@ function Editor({ id, name, doc, viewerRef, lineWeights, lineTypes }: EditorProp
   }, [selected, run]);
 
   useCanvasPointer(viewer, {
-    pick: (p, tolerance) => pick(pickable, p, tolerance),
+    pick: (p, tolerance) => pick(pickable, p, tolerance, textOutline),
     hover: (e) => setHovered(e?.handle ?? null),
     click: (e) => setSelected(e?.handle ?? null),
     dragTarget: (p, tolerance) =>
-      selectedEntity && distanceTo(selectedEntity, p) <= tolerance ? selectedEntity : null,
+      selectedEntity && distanceTo(selectedEntity, p, textOutline) <= tolerance
+        ? selectedEntity
+        : null,
     drag: (e, d) => {
       sync?.dragTo(e, d);
       setDragOffset(d);
@@ -258,6 +337,7 @@ function Editor({ id, name, doc, viewerRef, lineWeights, lineTypes }: EditorProp
             entity={selectedEntity}
             offset={dragOffset}
             color={cssColor(SELECT_COLOR)}
+            textOutline={textOutline}
           />
         )}
       </Viewer>

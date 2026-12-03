@@ -218,6 +218,10 @@ export class DxfScene {
 
         this.textRenderer = new TextRenderer(fontFetchers, this.options.textOptions)
         this.hasMissingChars = false
+        /* [cad fork] Source line of a top-level TEXT or MTEXT -> the box its text was drawn in,
+         * four corners as 8 numbers, in drawing coordinates.
+         */
+        this.textBoxes = new Map()
         await this._FetchFonts(dxf)
 
         /* Scan all entities to analyze block usage statistics. */
@@ -334,32 +338,24 @@ export class DxfScene {
             for (const text of texts) {
                 if (!await this.textRenderer.FetchFonts(text)) {
                     this.hasMissingChars = true
-                    return false
                 }
             }
             return true
         }
 
+        /* [cad fork] Every string is checked, also after a character turns out missing: once all
+         * fonts are loaded that is only a lookup per character, and it lists all missing ones.
+         */
         for (const entity of dxf.entities) {
             if (IsTextEntity(entity)) {
-                if (!await ProcessEntity(entity)) {
-                    /* Failing to resolve some character means that all fonts have been loaded and
-                     * checked. No mean to check the rest strings. However until it is encountered,
-                     * all strings should be checked, even if all fonts already loaded. This needed
-                     * to properly set `hasMissingChars` which allows displaying some warning in a
-                     * viewer.
-                     */
-                    return
-                }
+                await ProcessEntity(entity)
             }
         }
         for (const block of this.blocks.values()) {
             if (block.data.hasOwnProperty("entities")) {
                 for (const entity of block.data.entities) {
                     if (IsTextEntity(entity)) {
-                        if (!await ProcessEntity(entity)) {
-                            return
-                        }
+                        await ProcessEntity(entity)
                     }
                 }
             }
@@ -1102,7 +1098,11 @@ export class DxfScene {
         const color = this._GetEntityColor(entity, blockCtx)
         const style = this._GetEntityTextStyle(entity)
         const fixedHeight = style?.fixedTextHeight === 0 ? null : style?.fixedTextHeight
-        yield* this.textRenderer.Render({
+        /* [cad fork] TEXT points are in its OCS. Laid out there, then projected onto WCS XY: for
+         * the common extrusion (0, 0, -1) that mirrors the text in X, as AutoCAD shows it.
+         */
+        const basis = OcsBasis(entity.extrusionDirection)
+        const renderEntities = this.textRenderer.Render({
             text: ParseSpecialChars(entity.text),
             fontSize: entity.textHeight ?? (fixedHeight ?? 1),
             startPos: entity.startPoint,
@@ -1111,8 +1111,46 @@ export class DxfScene {
             hAlign: entity.halign,
             vAlign: entity.valign,
             widthFactor: entity.xScale,
-            color, layer
+            obliqueAngle: entity.obliqueAngle,
+            generationFlags: entity.generationFlags,
+            color, layer,
+            onBox: corners => this._RecordTextBox(entity, blockCtx, corners, basis && {
+                Apply: v => v.set(basis.ax.x * v.x + basis.ay.x * v.y,
+                                  basis.ax.y * v.x + basis.ay.y * v.y)
+            })
         })
+        if (!basis) {
+            yield* renderEntities
+            return
+        }
+        const transform = new Matrix3().set(basis.ax.x, basis.ay.x, 0,
+                                            basis.ax.y, basis.ay.y, 0,
+                                            0, 0, 1)
+        for (const renderEntity of renderEntities) {
+            renderEntity.vertices = TransformVertices(renderEntity.vertices, transform)
+            yield renderEntity
+        }
+    }
+
+    /** [cad fork] Keep the box a top-level text entity was drawn in, for picking it.
+     * @param {?{Apply: function(Vector2)}} projection From the text's plane to WCS XY, if any.
+     */
+    _RecordTextBox(entity, blockCtx, corners, projection) {
+        if (blockCtx || entity.sourceLine === undefined) {
+            return
+        }
+        const box = []
+        for (const c of corners) {
+            const v = new Vector2(c.x, c.y)
+            projection?.Apply(v)
+            box.push(v.x, v.y)
+        }
+        /* A box with no area (text of height 0) would be no use for picking. */
+        const area = (box[4] - box[0]) * (box[7] - box[3]) - (box[5] - box[1]) * (box[6] - box[2])
+        if (!(Math.abs(area) > 0)) {
+            return
+        }
+        this.textBoxes.set(entity.sourceLine, box)
     }
 
     *_DecomposeMText(entity, blockCtx) {
@@ -1163,7 +1201,10 @@ export class DxfScene {
             attachment: entity.attachmentPoint,
             lineSpacing: entity.lineSpacing,
             width: entity.width,
-            color, layer
+            color, layer,
+            onBox: corners => this._RecordTextBox(entity, blockCtx, corners, transform && {
+                Apply: v => v.applyMatrix3(transform)
+            })
         })
         if (!transform) {
             yield* renderEntities
@@ -2739,6 +2780,10 @@ export class DxfScene {
             origin: this.origin,
             bounds: this.bounds,
             hasMissingChars: this.hasMissingChars,
+            /* [cad fork] */
+            missingChars: Array.from(this.textRenderer?.missingChars ?? []),
+            /* [cad fork] [line, x0, y0, ... x3, y3] per top-level text entity. */
+            textBoxes: Array.from(this.textBoxes, ([line, box]) => [line, ...box]),
             numEntitiesSkipped: this.numEntitiesSkipped,
             /* [cad fork] Indexed by a batch key's lineType. */
             lineStyles: this._SerializeLineStyles()

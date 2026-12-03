@@ -45,6 +45,11 @@ declare module "dxf-viewer/src/DxfScene.js" {
       origin: { x: number; y: number } | null;
       /** [cad fork] Indexed by a batch key's lineType. */
       lineStyles: SerializedLineStyle[];
+      hasMissingChars: boolean;
+      /** [cad fork] Characters of the texts which none of the fonts has. */
+      missingChars: string[];
+      /** [cad fork] [line, x0, y0, ... x3, y3] per top-level text entity. */
+      textBoxes: number[][];
     };
   }
 }
@@ -64,4 +69,45 @@ declare module "dxf-viewer/src/StyledLines.js" {
     patternCount: { value: number };
     patternLength: { value: number };
   };
+}
+
+declare module "opentype.js" {
+  const opentype: { parse(buffer: ArrayBuffer): unknown };
+  export default opentype;
+}
+
+declare module "dxf-viewer/src/Bidi.js" {
+  export function HasRtl(text: string): boolean;
+  export function ParagraphDirection(text: string): "ltr" | "rtl";
+  export function VisualText(text: string): string;
+  export function ReorderLine(
+    items: string[],
+    direction: "ltr" | "rtl",
+  ): { order: number[]; mirrored: Map<number, string> };
+}
+
+declare module "dxf-viewer/src/ArabicShaping.js" {
+  export function ShapeArabic(text: string): string;
+}
+
+declare module "dxf-viewer/src/MTextFormatParser.js" {
+  export class MTextFormatParser {
+    Parse(text: string): void;
+    GetContent(): unknown[];
+  }
+}
+
+declare module "dxf-viewer/src/TextRenderer.js" {
+  export interface RenderedEntity {
+    vertices: { x: number; y: number }[];
+    indices: number[];
+  }
+  export class TextRenderer {
+    constructor(fontFetchers: (() => Promise<unknown>)[], options?: object | null);
+    FetchFonts(text: string): Promise<boolean>;
+    missingChars: Set<string>;
+    _GetCharShape(char: string): { indices: number[] } | null;
+    Render(params: object): Iterable<RenderedEntity>;
+    RenderMText(params: object): Iterable<RenderedEntity>;
+  }
 }

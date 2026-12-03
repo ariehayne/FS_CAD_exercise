@@ -12,6 +12,7 @@ import {
 } from "react";
 import { Color } from "three";
 import { DxfViewer } from "dxf-viewer";
+import { FONT_URLS } from "./fonts";
 
 export interface ViewerHandle {
   /** Zoom to show the whole drawing. */
@@ -82,6 +83,7 @@ export const Viewer = forwardRef<ViewerHandle, Props>(function Viewer(
     setProgress("Loading…");
     v.Load({
       url,
+      fonts: FONT_URLS,
       workerFactory: createWorker,
       progressCbk: (phase, size, total) =>
         setProgress(

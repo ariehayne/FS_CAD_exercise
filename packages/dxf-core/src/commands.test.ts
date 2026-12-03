@@ -17,6 +17,7 @@ const text = (over: Partial<TextEntity>): TextEntity => ({
   valign: 0,
   widthFactor: 1,
   oblique: 0,
+  generation: 0,
   ...over,
 });
 
