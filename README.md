@@ -30,6 +30,19 @@ npm run setup:py   # once: Python venv with ezdxf, to reopen saved files
 npm run check
 ```
 
+What the tests check:
+
+- **Reading:** every fixture (LF/CRLF, R12–R2018, code pages, broken
+  files) parses with warnings, not crashes, and matches what ezdxf reads.
+- **Saving:** an unedited save is byte-identical; after edits, untouched
+  bytes stay in order, output is deterministic, and ezdxf audits it clean.
+- **Edits:** every command, undo/redo, server history, refused bad edits,
+  and dimensions following what they measure.
+- **Geometry:** dimension values and layout, picking, snapping, box selection.
+- **Viewer and app:** matching handles, Hebrew/Arabic text, MTEXT codes,
+  line styles, the API, the drawing tools, 100,000 lines, and a drawing
+  10,000,000 mm from the origin.
+
 ## Design choices
 
 - **Save splices bytes.** The tokenizer records where each value sits in
