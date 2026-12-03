@@ -2,7 +2,8 @@
 // fork's single-entity API:
 //  - an edited entity's original geometry is hidden and the entity is drawn
 //    again, as it is now, in an overlay; a deleted one is only hidden;
-//  - the hovered and the selected entity are drawn again on top, in one color;
+//  - the hovered and the selected entity (or entities) are drawn again on
+//    top, in one color;
 //  - while dragging, those overlays are shifted instead of rebuilt.
 //
 // Overlays are built asynchronously (fonts may load), so each slot keeps a
@@ -52,39 +53,49 @@ export class SceneSync {
   /** Shows the edits: `changed` is the full set of touched entities. */
   setEdited(changed: EditResult, lineOf: (handle: string) => number | undefined): void {
     this.changed = changed;
+    // Hidden and shown in one call each: thousands may change at once (a box deleted).
+    const show: number[] = [];
+    const hide: number[] = [];
     for (const [handle, line] of this.hidden) {
       if (!changed.has(handle) && this.drag?.handle !== handle) {
-        this.viewer.SetEntityHidden(line, false);
+        show.push(line);
         this.hidden.delete(handle);
       }
     }
     for (const key of this.slots.keys()) {
       const handle = key.slice("edit:".length);
-      if (key.startsWith("edit:") && !changed.get(handle)) this.setSlot(key, null, null);
+      if (key.startsWith("edit:") && !changed.get(handle)) this.setSlot(key, [], null);
     }
     for (const [handle, e] of changed) {
       const line = lineOf(handle);
       // An added entity: nothing in the file to hide.
       if (line === undefined) {
-        this.setSlot(`edit:${handle}`, e, null);
+        this.setSlot(`edit:${handle}`, e ? [e] : [], null);
         continue;
       }
       if (!this.hidden.has(handle)) {
-        this.viewer.SetEntityHidden(line, true);
+        hide.push(line);
         this.hidden.set(handle, line);
       }
-      this.setSlot(`edit:${handle}`, e, null);
+      this.setSlot(`edit:${handle}`, e ? [e] : [], null);
     }
+    if (show.length > 0) this.viewer.SetEntitiesHidden(show, false);
+    if (hide.length > 0) this.viewer.SetEntitiesHidden(hide, true);
   }
 
   /** Draws a dimension being added (or nothing), as it will be drawn. */
   setPreview(e: DxfEntity | null): void {
-    this.setSlot("preview", e, null);
+    this.setSlot("preview", e ? [e] : [], null);
   }
 
   /** Draws `e` (or nothing) in the hover or selection color. */
   setHighlight(kind: "hover" | "select", e: DxfEntity | null): void {
-    this.setSlot(kind, e, kind === "hover" ? HOVER_COLOR : SELECT_COLOR);
+    this.setSlot(kind, e ? [e] : [], kind === "hover" ? HOVER_COLOR : SELECT_COLOR);
+  }
+
+  /** Draws the entities of a selection of several (or none) in the selection color. */
+  setSelection(es: readonly DxfEntity[]): void {
+    this.setSlot("selection", es, SELECT_COLOR);
   }
 
   /** Shifts an entity's overlays by `d` while it is dragged; its original is hidden meanwhile. */
@@ -131,21 +142,25 @@ export class SceneSync {
     this.slots.clear();
   }
 
-  private setSlot(key: string, e: DxfEntity | null, color: number | null): void {
+  private setSlot(key: string, es: readonly DxfEntity[], color: number | null): void {
+    // Nothing to draw where nothing is drawn (a deleted entity): no slot needed.
+    if (es.length === 0 && !this.slots.has(key)) return;
     const slot = this.slots.get(key) ?? { key: "", generation: 0, group: null };
     this.slots.set(key, slot);
-    const edited = e !== null && (key.startsWith("edit:") || this.changed.has(e.handle));
-    const items = e ? this.draw(e, edited) : null;
-    const want = e && items ? JSON.stringify([e, edited]) : "";
+    const isEdited = (e: DxfEntity) => key.startsWith("edit:") || this.changed.has(e.handle);
+    // What the slot shows: unedited entities are what the file has, so their handle says it.
+    const want = JSON.stringify(es.map((e) => (isEdited(e) ? e : e.handle)));
     if (want === slot.key) return;
-    slot.key = want;
+    const items = es.flatMap((e) => this.draw(e, isEdited(e)) ?? []);
+    slot.key = items.length > 0 ? want : "";
     const generation = ++slot.generation;
-    if (!e || !items) {
+    if (items.length === 0) {
       this.viewer.RemoveOverlay(slot.group);
       slot.group = null;
       return;
     }
-    const renderOrder = key === "select" ? 3 : key === "hover" || key === "preview" ? 2 : 1;
+    const renderOrder =
+      key === "select" || key === "selection" ? 3 : key === "hover" || key === "preview" ? 2 : 1;
     this.viewer
       .AddEntityOverlay(items, { color, renderOrder })
       .then((group) => {

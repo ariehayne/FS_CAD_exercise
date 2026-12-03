@@ -10,7 +10,10 @@ import {
   dimensionText,
   dimStyleOf,
   distanceTo,
+  entitiesInBox,
+  entityIndex,
   isLaidOut,
+  keyPoints,
   measuredText,
   nearestSnap,
   plainText,
@@ -27,8 +30,29 @@ import {
   type Vec2,
 } from "@cad/dxf-core";
 import type { DxfViewer } from "dxf-viewer";
-import { fileUrl, getDocument, getDrawing, saveDrawing, type DrawingMeta } from "./api";
-import { edited, emptyHistory, push, redo, undo, visibleEntities, type History } from "./edits";
+import {
+  fileUrl,
+  getDocument,
+  getDrawing,
+  getHistory,
+  putHistory,
+  saveDrawing,
+  type DrawingMeta,
+  type StoredHistory,
+} from "./api";
+import { HistorySync, settled, trackSync, type SyncStatus } from "./historySync";
+import {
+  allCommands,
+  commandsOf,
+  edited,
+  emptyHistory,
+  push,
+  redo,
+  undo,
+  visibleEntities,
+  type History,
+  type Step,
+} from "./edits";
 import { FONT_NAME } from "./fonts";
 import { fontReport, type FontUse } from "./fontReport";
 import { PropertiesPanel, type DimensionInfo } from "./PropertiesPanel";
@@ -43,7 +67,7 @@ import {
   type ToolKind,
   type ToolState,
 } from "./dimensionTool";
-import { useCanvasPointer } from "./useCanvasPointer";
+import { useCanvasPointer, type DragAt, type SelectBox } from "./useCanvasPointer";
 import { drawWith } from "./viewerEntity";
 import { Viewer, type ViewerHandle } from "./Viewer";
 
@@ -52,6 +76,8 @@ const cssColor = (rgb: number) => `#${rgb.toString(16).padStart(6, "0")}`;
 export function DrawingPage({ id, onClose }: { id: string; onClose: () => void }) {
   const [meta, setMeta] = useState<DrawingMeta | null>(null);
   const [doc, setDoc] = useState<DxfDocumentJson | null>(null);
+  // The history the server kept; null when it could not be read (undefined: loading).
+  const [stored, setStored] = useState<StoredHistory | null | undefined>(undefined);
   const [error, setError] = useState<string | null>(null);
   const viewerRef = useRef<ViewerHandle>(null);
   const [lineWeights, setLineWeights] = useState(true);
@@ -61,9 +87,12 @@ export function DrawingPage({ id, onClose }: { id: string; onClose: () => void }
   const fonts = useMemo(() => (doc ? fontReport(doc) : []), [doc]);
 
   useEffect(() => {
-    Promise.all([getDrawing(id), getDocument(id)])
-      .then(([m, d]) => {
+    // A page that just closed may still be writing this drawing's history: read it after.
+    const history = settled(id).then(() => getHistory(id).catch(() => null));
+    Promise.all([getDrawing(id), getDocument(id), history])
+      .then(([m, d, h]) => {
         setMeta(m);
+        setStored(h);
         setDoc(d);
       })
       .catch((e: Error) => setError(e.message));
@@ -122,9 +151,10 @@ export function DrawingPage({ id, onClose }: { id: string; onClose: () => void }
         )}
       </header>
       {error && <p className="error">{error}</p>}
-      {doc && (
+      {doc && stored !== undefined && (
         <Editor
           id={id}
+          stored={stored}
           name={meta?.name ?? "drawing.dxf"}
           doc={doc}
           viewerRef={viewerRef}
@@ -201,6 +231,8 @@ function FontsDetails({ fonts, missing }: { fonts: FontUse[]; missing: string[] 
 
 interface EditorProps {
   id: string;
+  /** The history the server kept, to continue from; null when it could not be read. */
+  stored: StoredHistory | null;
   name: string;
   doc: DxfDocumentJson;
   viewerRef: React.Ref<ViewerHandle>;
@@ -215,6 +247,7 @@ interface EditorProps {
 
 function Editor({
   id,
+  stored,
   name,
   doc,
   viewerRef,
@@ -225,10 +258,67 @@ function Editor({
   onToolKind,
 }: EditorProps) {
   const [viewer, setViewer] = useState<DxfViewer | null>(null);
-  const [history, setHistory] = useState<History>(emptyHistory);
+  // Where the editor starts: the kept history, or nothing when it cannot be used,
+  // and then the kept one is left as it is on the server (not overwritten).
+  const [start] = useState((): { history: History; problem: string | null } => {
+    if (!stored) {
+      return {
+        history: emptyHistory,
+        problem: "The edits kept on the server could not be read; edits made here are not kept.",
+      };
+    }
+    // Checked on the server when written, but the drawing's reading may have changed since.
+    try {
+      applyCommands(doc.entities, allCommands(stored), doc);
+      return { history: { done: stored.done, undone: stored.undone }, problem: null };
+    } catch {
+      return {
+        history: emptyHistory,
+        problem:
+          "The edits kept on the server no longer apply to this drawing, so it opened without " +
+          "them; edits made here are not kept, so as not to replace them.",
+      };
+    }
+  });
+  const [history, setHistory] = useState<History>(start.history);
+  const [syncStatus, setSyncStatus] = useState<SyncStatus>(
+    start.problem ? { kind: "conflict", message: start.problem } : { kind: "kept" },
+  );
+  const syncRef = useRef<HistorySync | null>(null);
+  useEffect(() => {
+    if (!stored || start.problem) return;
+    const sync = new HistorySync(stored.revision, (body) => putHistory(id, body), setSyncStatus);
+    syncRef.current = sync;
+    trackSync(id, sync);
+    // Leaving with edits not yet on the server: ask first.
+    const onLeave = (ev: BeforeUnloadEvent) => {
+      if (sync.busy()) ev.preventDefault();
+    };
+    window.addEventListener("beforeunload", onLeave);
+    return () => {
+      window.removeEventListener("beforeunload", onLeave);
+      // What is queued is still sent; the next page of this drawing waits for it.
+      sync.close();
+      syncRef.current = null;
+    };
+  }, [id, stored, start]);
+  // Each change to the history is sent; the one it started with is already there.
+  const startHistory = useRef(history);
+  useEffect(() => {
+    if (history !== startHistory.current) syncRef.current?.push(history);
+  }, [history]);
   const [message, setMessage] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
+  // A selection of several entities (selected is null then).
+  const [many, setMany] = useState<readonly string[]>([]);
+  /** Selects these handles: one goes to `selected`, several to `many`. */
+  const select = useCallback((handles: readonly string[]) => {
+    setSelected(handles.length === 1 ? handles[0]! : null);
+    setMany(handles.length > 1 ? handles : []);
+  }, []);
+  const selectOnly = useCallback((h: string | null) => select(h ? [h] : []), [select]);
+  const [selectBox, setSelectBox] = useState<SelectBox | null>(null);
   // A drag in progress: the command it would make, shown before it is made.
   // `offset` is set when the dragged entity is shifted rather than redrawn.
   const [drag, setDrag] = useState<{
@@ -243,7 +333,7 @@ function Editor({
   useEffect(() => {
     setTool(toolKind ? startTool(toolKind) : null);
     setCursor(null);
-    if (toolKind) setSelected(null);
+    if (toolKind) selectOnly(null);
   }, [toolKind]);
   const dragging = useRef(false);
   dragging.current = drag !== null;
@@ -255,7 +345,7 @@ function Editor({
     if (!drag) return now.changed;
     let preview: EditResult;
     try {
-      preview = applyCommands(doc.entities, [...history.done, drag.cmd], doc);
+      preview = applyCommands(doc.entities, [...commandsOf(history.done), drag.cmd], doc);
     } catch {
       return now.changed;
     }
@@ -269,6 +359,9 @@ function Editor({
   }, [doc, history, now, drag]);
   const byHandle = useMemo(() => new Map(now.entities.map((e) => [e.handle, e])), [now]);
   const pickable = useMemo(() => visibleEntities(doc, now.entities), [doc, now]);
+  // Picking and snapping look only at the entities near the cursor.
+  const index = useMemo(() => entityIndex(pickable), [pickable]);
+  const near = (p: Vec2, radius: number) => index.near(p, radius);
   const lineOf = useMemo(() => {
     const lines = new Map(doc.entities.map((e) => [e.handle, e.line]));
     return (handle: string) => lines.get(handle);
@@ -276,6 +369,16 @@ function Editor({
   const layers = useMemo(() => doc.layers.map((l) => l.name), [doc]);
   const hoveredEntity = (hovered && byHandle.get(hovered)) || null;
   const selectedEntity = (selected && byHandle.get(selected)) || null;
+  // Those still there: an undo may have taken some away.
+  const manyEntities = useMemo(
+    () => many.map((h) => byHandle.get(h)).filter((e): e is DxfEntity => e !== undefined),
+    [many, byHandle],
+  );
+  // Gone ones leave the selection for good (a redo does not bring them back into it),
+  // and one left over is an ordinary selection.
+  useEffect(() => {
+    if (manyEntities.length !== many.length) select(manyEntities.map((e) => e.handle));
+  }, [many, manyEntities, select]);
   // A dimension whose text is being dragged is shown as it would be.
   const selectedShown =
     (drag && !drag.offset && drag.handle === selected && shown.get(drag.handle)) || selectedEntity;
@@ -306,6 +409,7 @@ function Editor({
     [sync, hoveredEntity, selectedEntity],
   );
   useEffect(() => sync?.setHighlight("select", selectedShown), [sync, selectedShown]);
+  useEffect(() => sync?.setSelection(manyEntities), [sync, manyEntities]);
   const previewDim = useMemo(() => {
     const dimension = tool && cursor ? preview(tool, cursor.at) : null;
     if (!dimension) return null;
@@ -352,9 +456,9 @@ function Editor({
     setMessage(null);
   }, []);
 
-  /** Adds a command; shows why when it cannot apply. Returns whether it applied. */
+  /** Adds a step; shows why when it cannot apply. Returns whether it applied. */
   const run = useCallback(
-    (cmd: EditCommand): boolean => {
+    (cmd: Step): boolean => {
       try {
         update(push(historyRef.current, doc.entities, cmd, doc));
         return true;
@@ -371,7 +475,7 @@ function Editor({
   const doSave = useCallback(async () => {
     setSaving(true);
     try {
-      const file = await saveDrawing(id, historyRef.current.done);
+      const file = await saveDrawing(id, commandsOf(historyRef.current.done));
       download(file.blob, file.name ?? name.replace(/(\.dxf)?$/i, "-edited.dxf"));
       setMessage(null);
     } catch (e) {
@@ -381,8 +485,29 @@ function Editor({
     }
   }, [id, name]);
   const doDelete = useCallback(() => {
-    if (selected && run({ kind: "delete", handle: selected })) setSelected(null);
-  }, [selected, run]);
+    if (manyEntities.length > 1) {
+      // One step, so one undo brings them all back.
+      if (run(manyEntities.map((e) => ({ kind: "delete", handle: e.handle })))) select([]);
+    } else if (selected && run({ kind: "delete", handle: selected })) selectOnly(null);
+  }, [selected, manyEntities, run, select, selectOnly]);
+
+  // While an entity is dragged: the point it snaps to, if any.
+  const [dragSnap, setDragSnap] = useState<Snap | null>(null);
+  /**
+   * The move of a drag, snapped: when it was pressed near one of the
+   * entity's own snap points, that point goes onto a snap point of another
+   * entity near the cursor.
+   */
+  const snapMove = (e: DxfEntity, at: DragAt): { d: Vec2; snap: Snap | null } => {
+    const raw = { x: at.to.x - at.from.x, y: at.to.y - at.from.y };
+    const base = nearestSnap([e], at.from, 2 * at.tolerance);
+    if (!base) return { d: raw, snap: null };
+    const moved = { x: base.point.x + raw.x, y: base.point.y + raw.y };
+    const others = near(moved, 2 * at.tolerance).filter((x) => x.handle !== e.handle);
+    const snap = nearestSnap(others, moved, 2 * at.tolerance);
+    if (!snap) return { d: raw, snap: null };
+    return { d: { x: snap.point.x - base.point.x, y: snap.point.y - base.point.y }, snap };
+  };
 
   /** A handle for a dimension being added: one no entity has. */
   const newHandle = () => {
@@ -397,44 +522,63 @@ function Editor({
     tool: tool && {
       move: (p, tolerance) => {
         // Points snap; a circle is found by picking.
-        const snap = takesPoints(tool) ? nearestSnap(pickable, p, 2 * tolerance) : null;
+        const snap = takesPoints(tool)
+          ? nearestSnap(near(p, 2 * tolerance), p, 2 * tolerance)
+          : null;
         setCursor({ at: snap?.point ?? p, snap });
         setHovered(
           !takesPoints(tool) && !tool.circle
-            ? (pickCircle(pickable, p, tolerance)?.handle ?? null)
+            ? (pickCircle(near(p, tolerance), p, tolerance)?.handle ?? null)
             : null,
         );
       },
       click: (p, tolerance) => {
-        const snap = takesPoints(tool) ? nearestSnap(pickable, p, 2 * tolerance) : null;
-        const next = click(tool, snap?.point ?? p, pickCircle(pickable, p, tolerance));
+        const snap = takesPoints(tool)
+          ? nearestSnap(near(p, 2 * tolerance), p, 2 * tolerance)
+          : null;
+        const next = click(tool, snap?.point ?? p, pickCircle(near(p, tolerance), p, tolerance));
         setTool(next.state);
         setHovered(null);
         if (next.add) {
           const handle = newHandle();
           if (run({ kind: "addDimension", handle, dimension: next.add })) {
             onToolKind(null);
-            setSelected(handle);
+            selectOnly(handle);
           }
         }
       },
     },
-    pick: (p, tolerance) => pick(pickable, p, tolerance, textOutline),
+    pick: (p, tolerance) => pick(near(p, tolerance), p, tolerance, textOutline),
     hover: (e) => setHovered(e?.handle ?? null),
-    click: (e) => setSelected(e?.handle ?? null),
+    click: (e, toggle) => {
+      // Shift and a click on nothing leaves the selection as it is.
+      if (toggle && !e) return;
+      if (!toggle || !e) return selectOnly(e?.handle ?? null);
+      const current = many.length > 0 ? many : selected ? [selected] : [];
+      select(
+        current.includes(e.handle) ? current.filter((h) => h !== e.handle) : [...current, e.handle],
+      );
+    },
+    boxing: setSelectBox,
+    box: (a, b, crossing) =>
+      select(entitiesInBox(pickable, a, b, crossing, textOutline).map((e) => e.handle)),
     dragTarget: (p, tolerance) =>
       selectedEntity &&
       // A dimension's drag moves its text, for those this tool can lay out again.
       (selectedEntity.type !== "DIMENSION" || dimensionInfo(doc, selectedEntity).editable) &&
-      distanceTo(selectedEntity, p, textOutline) <= tolerance
+      // On the entity, or on one of its grips (a circle's center).
+      (distanceTo(selectedEntity, p, textOutline) <= tolerance ||
+        keyPoints(selectedEntity).some((q) => Math.hypot(q.x - p.x, q.y - p.y) <= tolerance))
         ? selectedEntity
         : null,
-    drag: (e, d) => {
+    drag: (e, raw, at) => {
       if (e.type === "DIMENSION") {
-        const cmd = moveTextBy(doc, e, d);
+        const cmd = moveTextBy(doc, e, raw);
         if (cmd) setDrag({ handle: e.handle, cmd, offset: null });
         return;
       }
+      const { d, snap } = snapMove(e, at);
+      setDragSnap(snap);
       sync?.dragTo(e, d);
       setDrag({
         handle: e.handle,
@@ -442,7 +586,9 @@ function Editor({
         offset: d,
       });
     },
-    drop: (e, d) => {
+    drop: (e, raw, at) => {
+      setDragSnap(null);
+      const d = raw && e.type !== "DIMENSION" ? snapMove(e, at).d : raw;
       // Dragged back to where it started: nothing to record.
       const moved = d && (d.x !== 0 || d.y !== 0);
       if (e.type === "DIMENSION") {
@@ -476,7 +622,7 @@ function Editor({
       if (dragging.current) return;
       if (ev.key === "Escape") {
         if (toolKind) onToolKind(null);
-        else setSelected(null);
+        else selectOnly(null);
       } else if (ev.key === "Delete" || ev.key === "Backspace") doDelete();
       else if (mod && key === "z" && !ev.shiftKey) doUndo();
       else if (mod && ((key === "z" && ev.shiftKey) || key === "y")) doRedo();
@@ -508,6 +654,20 @@ function Editor({
             <p className="tool-prompt">{prompt(tool)} · Esc to stop</p>
           </>
         )}
+        {selectBox && (
+          <div
+            className={selectBox.crossing ? "select-box crossing" : "select-box"}
+            style={{
+              left: selectBox.x,
+              top: selectBox.y,
+              width: selectBox.width,
+              height: selectBox.height,
+            }}
+          />
+        )}
+        {viewer && dragSnap && (
+          <ToolMarks viewer={viewer} points={[]} snap={dragSnap} color={cssColor(SELECT_COLOR)} />
+        )}
         {viewer && selectedShown && (
           <SelectionMarks
             viewer={viewer}
@@ -520,6 +680,7 @@ function Editor({
       </Viewer>
       <PropertiesPanel
         entity={selectedEntity}
+        many={manyEntities}
         dimension={selectedDimension}
         lineStyle={selectedStyle}
         layers={layers}
@@ -527,17 +688,36 @@ function Editor({
         canUndo={history.done.length > 0}
         canRedo={history.undone.length > 0}
         message={message}
+        syncNote={syncNote(syncStatus, history.done.length)}
         saving={saving}
         onSave={() => void doSave()}
         onUndo={doUndo}
         onRedo={doRedo}
         onDelete={doDelete}
         onSet={(prop, value) =>
-          selected !== null && run({ kind: "setProp", handle: selected, prop, value })
+          manyEntities.length > 1
+            ? run(manyEntities.map((e) => ({ kind: "setProp", handle: e.handle, prop, value })))
+            : selected !== null && run({ kind: "setProp", handle: selected, prop, value })
         }
       />
     </div>
   );
+}
+
+/** What the panel says about the edits being kept on the server. */
+function syncNote(s: SyncStatus, edits: number): { text: string; error: boolean } | null {
+  switch (s.kind) {
+    case "kept":
+      return edits > 0
+        ? { text: "Edits kept on the server; a reload keeps them.", error: false }
+        : null;
+    case "sending":
+      return { text: "Keeping edits on the server…", error: false };
+    case "failed":
+      return { text: `Edits not kept on the server: ${s.message}`, error: true };
+    case "conflict":
+      return { text: s.message, error: true };
+  }
 }
 
 const TOOLS: [ToolKind, string, string][] = [

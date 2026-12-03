@@ -26,6 +26,8 @@ shows exactly what the fork changed. Each change is listed below.
 - Single-entity API (`DxfViewer.js`, `index.d.ts`), by source line:
   `GetParsedEntity(line)`, `SetEntityHidden(line, hidden)` (collapses the
   entity's ranges in the GPU buffers and restores them exactly),
+  `SetEntitiesHidden(lines, hidden)` (the same for many, each buffer uploaded
+  and the scene drawn once),
   `AddEntityOverlay(entities, {color, renderOrder})` (builds the entities with
   the same scene code, origin, tables, blocks and fonts on the main thread;
   `color` overrides their colors, for highlights) / `RemoveOverlay(group)`, and

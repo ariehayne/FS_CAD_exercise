@@ -1,6 +1,8 @@
-// The editor's state: the commands done so far and those undone (for redo).
-// Everything shown is derived from the original entities and `done`, so undo
-// is just dropping the last command, and the same list is sent on save.
+// The editor's state: the steps done so far and those undone (for redo). A
+// step is one command, or a group of them that is undone at once (deleting
+// a box of entities). Everything shown is derived from the original entities
+// and `done`, so undo is just dropping the last step, and the same commands
+// are sent on save.
 
 import {
   applyCommands,
@@ -11,22 +13,36 @@ import {
   type NewDimensionContext,
 } from "@cad/dxf-core";
 
+export type Step = EditCommand | readonly EditCommand[];
+
 export interface History {
-  done: readonly EditCommand[];
-  undone: readonly EditCommand[];
+  done: readonly Step[];
+  undone: readonly Step[];
+}
+
+const isGroup = (s: Step): s is readonly EditCommand[] => Array.isArray(s);
+
+/** The commands of the steps, in order. */
+export function commandsOf(steps: readonly Step[]): EditCommand[] {
+  return steps.flatMap((s) => (isGroup(s) ? [...s] : [s]));
+}
+
+/** All commands of a history, the undone ones in the order redo would apply them. */
+export function allCommands(h: History): EditCommand[] {
+  return [...commandsOf(h.done), ...commandsOf([...h.undone].reverse())];
 }
 
 export const emptyHistory: History = { done: [], undone: [] };
 
-/** Adds a command. Throws EditError when it cannot apply, leaving the history as it was. */
+/** Adds a step. Throws EditError when it cannot apply, leaving the history as it was. */
 export function push(
   h: History,
   original: readonly DxfEntity[],
-  cmd: EditCommand,
+  step: Step,
   ctx?: NewDimensionContext,
 ): History {
-  const done = [...h.done, cmd];
-  applyCommands(original, done, ctx);
+  const done = [...h.done, step];
+  applyCommands(original, commandsOf(done), ctx);
   return { done, undone: [] };
 }
 
@@ -49,10 +65,10 @@ export interface Edited {
 
 export function edited(
   original: readonly DxfEntity[],
-  done: readonly EditCommand[],
+  done: readonly Step[],
   ctx?: NewDimensionContext,
 ): Edited {
-  const changed = applyCommands(original, done, ctx);
+  const changed = applyCommands(original, commandsOf(done), ctx);
   const entities: DxfEntity[] = [];
   const handles = new Set<string>();
   for (const e of original) {

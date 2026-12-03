@@ -17,9 +17,14 @@ class SceneSync extends Sync {
 function fakeViewer() {
   const hidden = new Set<number>();
   const overlays = new Set<object>();
+  let hideCalls = 0;
+  const setHidden = (line: number, h: boolean) => void (h ? hidden.add(line) : hidden.delete(line));
   const viewer = {
-    SetEntityHidden: (line: number, h: boolean) =>
-      void (h ? hidden.add(line) : hidden.delete(line)),
+    SetEntityHidden: setHidden,
+    SetEntitiesHidden: (lines: number[], h: boolean) => {
+      hideCalls++;
+      for (const l of lines) setHidden(l, h);
+    },
     GetParsedEntity: (line: number) => ({ type: "LINE", sourceLine: line, vertices: [] }),
     AddEntityOverlay: async () => {
       const group = { position: { set() {} } };
@@ -29,7 +34,7 @@ function fakeViewer() {
     RemoveOverlay: (g: object | null) => void (g && overlays.delete(g)),
     Render() {},
   };
-  return { viewer: viewer as unknown as DxfViewer, hidden, overlays };
+  return { viewer: viewer as unknown as DxfViewer, hidden, overlays, hideCalls: () => hideCalls };
 }
 
 const line: DxfEntity = {
@@ -63,6 +68,21 @@ describe("SceneSync", () => {
     new SceneSync(viewer).setEdited(new Map([["A", null]]) as EditResult, lineOf);
     await settle();
     expect([...hidden]).toEqual([10]);
+    expect(overlays.size).toBe(0);
+  });
+
+  it("hides and shows many deleted entities with one call each", async () => {
+    const { viewer, hidden, overlays, hideCalls } = fakeViewer();
+    const sync = new SceneSync(viewer);
+    const many = new Map(Array.from({ length: 1000 }, (_, i) => [`H${i}`, null])) as EditResult;
+    const lines = (h: string) => Number(h.slice(1)) + 100;
+    sync.setEdited(many, lines);
+    expect(hidden.size).toBe(1000);
+    expect(hideCalls()).toBe(1);
+    sync.setEdited(new Map(), lines);
+    expect(hidden.size).toBe(0);
+    expect(hideCalls()).toBe(2);
+    await settle();
     expect(overlays.size).toBe(0);
   });
 

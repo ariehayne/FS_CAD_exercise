@@ -149,6 +149,26 @@ function badDimension(dim: NewDimension | undefined): string | null {
   return null;
 }
 
+interface Lookup {
+  original: Map<string, DxfEntity>;
+  dimensionHandles: string[];
+}
+// The editor applies its commands to the same entities on every change (and
+// every drag move): their lookup is built once per array.
+const lookups = new WeakMap<readonly DxfEntity[], Lookup>();
+
+function lookup(entities: readonly DxfEntity[]): Lookup {
+  let l = lookups.get(entities);
+  if (!l) {
+    l = {
+      original: new Map(entities.map((e) => [e.handle, e])),
+      dimensionHandles: entities.filter((e) => e.type === "DIMENSION").map((e) => e.handle),
+    };
+    lookups.set(entities, l);
+  }
+  return l;
+}
+
 /**
  * Applies commands in order to the parsed entities. Returns only the entities
  * the commands touched, added ones last. Throws EditError for a command that
@@ -160,9 +180,10 @@ export function applyCommands(
   commands: readonly EditCommand[],
   ctx?: NewDimensionContext,
 ): EditResult {
-  const original = new Map(entities.map((e) => [e.handle, e]));
+  const { original, dimensionHandles } = lookup(entities);
   const result: EditResult = new Map();
-  const dimensions = entities.filter((e) => e.type === "DIMENSION").map((e) => e.handle);
+  // Added dimensions join these, so a copy.
+  const dimensions = [...dimensionHandles];
   const state = (handle: string) =>
     result.has(handle) ? result.get(handle) : original.get(handle);
 

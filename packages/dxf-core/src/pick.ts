@@ -292,3 +292,113 @@ export function outline(e: DxfEntity, textOutline?: TextOutline): Vec2[] | null 
   if (e.type === "MTEXT") return boxCorners(mtextBox(e));
   return null;
 }
+
+// Box selection, as in AutoCAD: a window takes the entities wholly inside
+// the box, a crossing box also those it touches.
+
+/** An entity's drawn shape: polylines (closed ones for text boxes), in drawing coordinates. */
+function shapeOf(e: DxfEntity, segments: number, textOutline?: TextOutline): Vec2[][] {
+  const drawn = textOutline?.(e);
+  const shapes: Vec2[][] = [];
+  if (drawn) shapes.push([...drawn, drawn[0]!]);
+  const m = mirroredX(e) ? mirror : (p: Vec2) => p;
+  switch (e.type) {
+    case "LINE":
+      shapes.push([e.start, e.end].map(m));
+      break;
+    case "CIRCLE":
+    case "ARC": {
+      const start = e.type === "ARC" ? e.startAngle : 0;
+      let sweep = e.type === "ARC" ? (((e.endAngle - start) % 360) + 360) % 360 : 360;
+      if (sweep === 0) sweep = 360;
+      // The angles where the curve is furthest along an axis, so the extents are exact.
+      const angles = [start, start + sweep];
+      for (let a = Math.ceil(start / 90) * 90; a < start + sweep; a += 90) angles.push(a);
+      const n = Math.max(2, Math.ceil((segments * sweep) / 360));
+      for (let i = 1; i < n; i++) angles.push(start + (sweep * i) / n);
+      angles.sort((a, b) => a - b);
+      shapes.push(angles.map((a) => m(add(e.center, rotate({ x: e.radius, y: 0 }, a)))));
+      break;
+    }
+    case "TEXT":
+    case "MTEXT":
+      if (!drawn) {
+        const corners = outline(e)!;
+        shapes.push([...corners, corners[0]!]);
+      }
+      break;
+    case "DIMENSION":
+      for (const [a, b] of dimensionSegments(e)) shapes.push([a, b].map(m));
+      break;
+  }
+  return shapes;
+}
+
+/** Whether segment ab touches the axis-aligned box lo..hi. */
+function segmentTouchesBox(a: Vec2, b: Vec2, lo: Vec2, hi: Vec2): boolean {
+  // Liang–Barsky clipping: some part of the segment lies inside.
+  let t0 = 0;
+  let t1 = 1;
+  const d = sub(b, a);
+  const edges: [number, number][] = [
+    [-d.x, a.x - lo.x],
+    [d.x, hi.x - a.x],
+    [-d.y, a.y - lo.y],
+    [d.y, hi.y - a.y],
+  ];
+  for (const [p, q] of edges) {
+    if (p === 0) {
+      if (q < 0) return false;
+    } else {
+      const t = q / p;
+      if (p < 0) t0 = Math.max(t0, t);
+      else t1 = Math.min(t1, t);
+      if (t0 > t1) return false;
+    }
+  }
+  return true;
+}
+
+/** Whether p is inside the closed polygon. */
+function insidePolygon(p: Vec2, poly: readonly Vec2[]): boolean {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const a = poly[i]!;
+    const b = poly[j]!;
+    if (a.y > p.y !== b.y > p.y && p.x < ((b.x - a.x) * (p.y - a.y)) / (b.y - a.y) + a.x) {
+      inside = !inside;
+    }
+  }
+  return inside;
+}
+
+/**
+ * The entities a selection box from corner a to corner b takes: with
+ * `crossing` false (a window), those wholly inside it; with `crossing`, also
+ * those it touches, a text whose box it lies in included.
+ */
+export function entitiesInBox(
+  entities: readonly DxfEntity[],
+  a: Vec2,
+  b: Vec2,
+  crossing: boolean,
+  textOutline?: TextOutline,
+): DxfEntity[] {
+  const lo = { x: Math.min(a.x, b.x), y: Math.min(a.y, b.y) };
+  const hi = { x: Math.max(a.x, b.x), y: Math.max(a.y, b.y) };
+  const inBox = (p: Vec2) => p.x >= lo.x && p.x <= hi.x && p.y >= lo.y && p.y <= hi.y;
+  return entities.filter((e) => {
+    // A window needs only the extents (exact); a crossing needs the curve itself, finely.
+    const shapes = shapeOf(e, crossing ? 128 : 4, textOutline);
+    if (shapes.length === 0) return false;
+    if (!crossing) return shapes.every((s) => s.every(inBox));
+    return shapes.some((s) => {
+      if (s.length === 1) return inBox(s[0]!);
+      for (let i = 1; i < s.length; i++)
+        if (segmentTouchesBox(s[i - 1]!, s[i]!, lo, hi)) return true;
+      // The box inside a text box.
+      const closed = s.length > 3 && s[0] === s.at(-1);
+      return closed && insidePolygon(lo, s);
+    });
+  });
+}

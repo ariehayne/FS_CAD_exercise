@@ -1,12 +1,23 @@
 // Uploaded drawings on disk. Each drawing is a folder named by its id:
 //   <dataDir>/<id>/original.dxf   the uploaded bytes, never changed (read-only)
 //   <dataDir>/<id>/meta.json      name, size, sha256, upload time
-// Saving never writes here: an edited file is built from the original and the
-// edit commands on every save, so the original is always the base.
+//   <dataDir>/<id>/history.json   the edit history (done and undone commands)
+// Saving never writes a DXF here: an edited file is built from the original
+// and the edit commands on every save, so the original is always the base.
 
 import { createHash, randomUUID } from "node:crypto";
-import { mkdir, readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
+import { mkdir, open, readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
 import { basename, join } from "node:path";
+
+/** The editor's history, kept so a reload (or another browser) continues where it was. */
+export interface StoredHistory {
+  /** Goes up by one with every write; a write names the revision it is based on. */
+  revision: number;
+  done: unknown[];
+  undone: unknown[];
+}
+
+export const EMPTY_HISTORY: StoredHistory = { revision: 0, done: [], undone: [] };
 
 export interface DrawingMeta {
   id: string;
@@ -69,6 +80,44 @@ export class DrawingStore {
   async original(id: string): Promise<Uint8Array | undefined> {
     if (!(await this.meta(id))) return undefined;
     return new Uint8Array(await readFile(join(this.dir, id, "original.dxf")));
+  }
+
+  /** The drawing's edit history (empty until one is written), or undefined when there is no such drawing. */
+  async history(id: string): Promise<StoredHistory | undefined> {
+    if (!(await this.meta(id))) return undefined;
+    let text: string;
+    try {
+      text = await readFile(join(this.dir, id, "history.json"), "utf8");
+    } catch (err) {
+      if ((err as NodeJS.ErrnoException).code === "ENOENT") return EMPTY_HISTORY;
+      throw err;
+    }
+    try {
+      return JSON.parse(text) as StoredHistory;
+    } catch {
+      // Unreadable (written by hand, or a disk fault): the drawing still opens, without it.
+      return EMPTY_HISTORY;
+    }
+  }
+
+  /** Replaces the history; written to a temporary file and renamed, so it is never half written. */
+  async setHistory(id: string, history: StoredHistory): Promise<void> {
+    const file = join(this.dir, id, "history.json");
+    const tmp = `${file}.tmp-${randomUUID()}`;
+    try {
+      // On disk before the rename, so a crash leaves the old file or the new one, whole.
+      const handle = await open(tmp, "w");
+      try {
+        await handle.writeFile(JSON.stringify(history));
+        await handle.sync();
+      } finally {
+        await handle.close();
+      }
+      await rename(tmp, file);
+    } catch (err) {
+      await rm(tmp, { force: true });
+      throw err;
+    }
   }
 
   /** All drawings, newest first. */

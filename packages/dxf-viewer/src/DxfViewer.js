@@ -460,9 +460,32 @@ export class DxfViewer {
      * @param {boolean} hidden
      */
     SetEntityHidden(line, hidden) {
+        this.SetEntitiesHidden([line], hidden)
+    }
+
+    /** SetEntityHidden for many entities at once, drawn once (hiding thousands one by one
+     * would draw the scene thousands of times).
+     * @param {number[]} lines
+     * @param {boolean} hidden
+     */
+    SetEntitiesHidden(lines, hidden) {
+        const updated = new Set()
+        for (const line of lines) {
+            this._SetHidden(line, hidden, updated)
+        }
+        for (const updater of updated) {
+            updater.MarkUpdated()
+        }
+        if (updated.size > 0) {
+            this.Render()
+        }
+    }
+
+    /** Hides or shows one entity's ranges; the places changed go into `updated`. */
+    _SetHidden(line, hidden, updated) {
         const places = this.sourceIndex.get(line)
         if (!places || hidden === this.hiddenEntities.has(line)) {
-            return
+            return false
         }
         if (hidden) {
             this.hiddenEntities.set(line, places.map(p => p.array.slice(p.start, p.end)))
@@ -476,17 +499,17 @@ export class DxfViewer {
                 } else {
                     p.array.fill(FAR_AWAY, p.start, p.end)
                 }
-                p.MarkUpdated()
+                updated.add(p.updater)
             }
         } else {
             const saved = this.hiddenEntities.get(line)
             this.hiddenEntities.delete(line)
             places.forEach((p, i) => {
                 p.array.set(saved[i], p.start)
-                p.MarkUpdated()
+                updated.add(p.updater)
             })
         }
-        this.Render()
+        return true
     }
 
     /** Draw entities on top of the loaded drawing, built the same way the drawing was (same
@@ -567,17 +590,23 @@ export class DxfViewer {
                 list.push(place(ranges[i + 1], ranges[i + 2]))
             }
         }
-        const attrPlace = (kind, attrs, scale) => (start, end) => ({
-            kind,
-            array: attrs[0].array,
-            start: start * scale,
-            end: end * scale,
-            MarkUpdated() {
-                for (const a of attrs) {
-                    a.needsUpdate = true
+        const attrPlace = (kind, attrs, scale) => {
+            /* One per buffer, shared by its places, so a change to many is uploaded once. */
+            const updater = {
+                MarkUpdated() {
+                    for (const a of attrs) {
+                        a.needsUpdate = true
+                    }
                 }
             }
-        })
+            return (start, end) => ({
+                kind,
+                array: attrs[0].array,
+                start: start * scale,
+                end: end * scale,
+                updater
+            })
+        }
         if (rawBatch.chunks) {
             rawBatch.chunks.forEach((rawChunk, i) => {
                 const chunk = batchObj.chunks[i]

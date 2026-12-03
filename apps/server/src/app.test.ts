@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
@@ -255,6 +255,102 @@ describe("POST /drawings/:id/save", () => {
   it("answers 404 for an unknown drawing", async () => {
     const res = await save("00000000-0000-4000-8000-000000000000", { commands: [] });
     expect(res.statusCode).toBe(404);
+  });
+});
+
+describe("the edit history", () => {
+  const bracket = () => readFixture("external/qcad/bracket.dxf");
+  async function setup(a = app) {
+    const meta = (await upload(a, bracket())).json<DrawingMeta>();
+    const handles = parseDxf(new Uint8Array(bracket())).document.entities.map((e) => e.handle);
+    return { id: meta.id, handles };
+  }
+  const put = (id: string, body: object, a = app) =>
+    a.inject({ method: "PUT", url: `/drawings/${id}/history`, payload: body });
+
+  it("starts empty, and keeps what is written, also after a restart", async () => {
+    const { id, handles } = await setup();
+    const first = await app.inject({ url: `/drawings/${id}/history` });
+    expect(first.json()).toEqual({ revision: 0, done: [], undone: [] });
+
+    const done: EditCommand[] = [{ kind: "move", handle: handles[0]!, dx: 1, dy: 2 }];
+    const undone: EditCommand[] = [{ kind: "delete", handle: handles[1]! }];
+    const res = await put(id, { revision: 0, done, undone });
+    expect(res.statusCode).toBe(200);
+    expect(res.json()).toEqual({ revision: 1 });
+
+    const again = buildApp({ dataDir: dir });
+    const back = await again.inject({ url: `/drawings/${id}/history` });
+    expect(back.json()).toEqual({ revision: 1, done, undone });
+    await again.close();
+  });
+
+  it("refuses a write based on an old revision, saying which is current", async () => {
+    const { id, handles } = await setup();
+    const done = [{ kind: "delete", handle: handles[0]! }];
+    expect((await put(id, { revision: 0, done, undone: [] })).statusCode).toBe(200);
+    const stale = await put(id, { revision: 0, done: [], undone: [] });
+    expect(stale.statusCode).toBe(409);
+    expect(stale.json()).toMatchObject({ revision: 1 });
+    expect((await app.inject({ url: `/drawings/${id}/history` })).json().done).toEqual(done);
+  });
+
+  it("accepts the same write again, as when its answer was lost", async () => {
+    const { id, handles } = await setup();
+    const body = { revision: 0, done: [{ kind: "delete", handle: handles[0]! }], undone: [] };
+    expect((await put(id, body)).json()).toEqual({ revision: 1 });
+    const again = await put(id, body);
+    expect(again.statusCode).toBe(200);
+    expect(again.json()).toEqual({ revision: 1 });
+    // A different write on the old revision is still a conflict.
+    expect((await put(id, { ...body, done: [] })).statusCode).toBe(409);
+  });
+
+  it("opens a drawing whose history file cannot be read, as without edits", async () => {
+    const { id } = await setup();
+    writeFileSync(join(dir, id, "history.json"), "{ not json");
+    const res = await app.inject({ url: `/drawings/${id}/history` });
+    expect(res.statusCode).toBe(200);
+    expect(res.json()).toEqual({ revision: 0, done: [], undone: [] });
+    expect((await put(id, { revision: 0, done: [], undone: [] })).statusCode).toBe(200);
+  });
+
+  it("lets only one of two writes on the same revision through", async () => {
+    const { id, handles } = await setup();
+    const results = await Promise.all([
+      put(id, { revision: 0, done: [], undone: [] }),
+      put(id, { revision: 0, done: [{ kind: "delete", handle: handles[0]! }], undone: [] }),
+    ]);
+    expect(results.map((r) => r.statusCode).sort()).toEqual([200, 409]);
+  });
+
+  it("keeps grouped steps, and checks the commands in them", async () => {
+    const { id, handles } = await setup();
+    const group = [
+      { kind: "delete", handle: handles[0]! },
+      { kind: "delete", handle: handles[1]! },
+    ];
+    expect((await put(id, { revision: 0, done: [group], undone: [] })).statusCode).toBe(200);
+    expect((await app.inject({ url: `/drawings/${id}/history` })).json().done).toEqual([group]);
+    const twice = [group[0], group[0]];
+    expect((await put(id, { revision: 1, done: [twice], undone: [] })).statusCode).toBe(422);
+  });
+
+  it("answers 422 when the commands, redone ones too, do not apply", async () => {
+    const { id, handles } = await setup();
+    const del = { kind: "delete", handle: handles[0]! };
+    expect((await put(id, { revision: 0, done: [del, del], undone: [] })).statusCode).toBe(422);
+    // Redone after the done ones: deleting the same entity again cannot apply.
+    expect((await put(id, { revision: 0, done: [del], undone: [del] })).statusCode).toBe(422);
+    expect((await put(id, { revision: 0, done: [], undone: [{ kind: "x" }] })).statusCode).toBe(
+      400,
+    );
+  });
+
+  it("answers 404 for an unknown drawing", async () => {
+    const id = "00000000-0000-4000-8000-000000000000";
+    expect((await app.inject({ url: `/drawings/${id}/history` })).statusCode).toBe(404);
+    expect((await put(id, { revision: 0, done: [], undone: [] })).statusCode).toBe(404);
   });
 });
 

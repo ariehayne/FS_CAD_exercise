@@ -114,6 +114,8 @@ export declare class DxfViewer {
     GetControls(): {enabled: boolean} | null
     /** Hide or show the loaded geometry of one entity (restored exactly when shown). */
     SetEntityHidden(line: number, hidden: boolean): void
+    /** SetEntityHidden for many entities, drawn once. */
+    SetEntitiesHidden(lines: number[], hidden: boolean): void
     /** [cad fork] Lineweights and/or linetypes on or off (both off: plain one-pixel lines). */
     SetLineStyles(show: {weights?: boolean, types?: boolean}): void
     GetLineStyles(): {weights: boolean, types: boolean}

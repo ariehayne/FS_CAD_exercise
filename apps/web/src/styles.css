@@ -221,3 +221,15 @@ button:disabled {
   background: #ffb300;
   color: #000;
 }
+
+/* Selection box: a window (left to right) is solid blue, a crossing box dashed green. */
+.select-box {
+  position: absolute;
+  pointer-events: none;
+  border: 1px solid #4fc3f7;
+  background: rgba(79, 195, 247, 0.12);
+}
+.select-box.crossing {
+  border: 1px dashed #66bb6a;
+  background: rgba(102, 187, 106, 0.12);
+}

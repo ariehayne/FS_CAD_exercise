@@ -6,6 +6,13 @@
 //   GET  /drawings/:id/file           -> the original bytes (the viewer loads these)
 //   GET  /drawings/:id/entities       -> DxfDocumentJson: supported entities, layers,
 //                                        styles, warnings, counts of skipped types
+//   GET  /drawings/:id/history        -> { revision, done, undone }: the editor's
+//                                        history, so a reload keeps unsaved edits
+//   PUT  /drawings/:id/history        body: { revision, done, undone }, revision
+//                                     being the one the client last saw
+//                                     -> { revision }: the new one (409 when another
+//                                        client wrote in between; 422 if the commands
+//                                        do not apply)
 //   POST /drawings/:id/save           body: { commands: EditCommand[] }
 //                                     -> the edited DXF as a download; the stored
 //                                        original is not changed (422 if a command
@@ -15,13 +22,14 @@
 
 import Fastify, { type FastifyReply } from "fastify";
 import {
+  applyCommands,
   EditError,
   parseDxf,
   saveDxf,
   type DxfDocumentJson,
   type EditCommand,
 } from "@cad/dxf-core";
-import { DrawingStore } from "./store.js";
+import { DrawingStore, type StoredHistory } from "./store.js";
 
 export interface AppOptions {
   /** Where drawings are stored. */
@@ -48,24 +56,47 @@ export function attachment(name: string): string {
 export const editedName = (name: string) => name.replace(/(\.dxf)?$/i, "") + "-edited.dxf";
 
 /** Shape check only; applyCommands checks the values and says what is wrong. */
+const commandSchema = {
+  type: "object",
+  required: ["kind", "handle"],
+  properties: {
+    kind: { enum: ["move", "delete", "setProp", "moveDimText", "addDimension"] },
+    handle: { type: "string" },
+  },
+} as const;
+
+const commandsSchema = { type: "array", maxItems: 100_000, items: commandSchema } as const;
+
+/** History steps: a command, or a group of them undone together. */
+const stepsSchema = {
+  type: "array",
+  maxItems: 100_000,
+  items: {
+    anyOf: [commandSchema, { type: "array", maxItems: 100_000, items: commandSchema }],
+  },
+} as const;
+
+type Step = EditCommand | EditCommand[];
+const commandsOf = (steps: Step[]) => steps.flatMap((s) => (Array.isArray(s) ? s : [s]));
+
 const saveSchema = {
   body: {
     type: "object",
     required: ["commands"],
     additionalProperties: false,
+    properties: { commands: commandsSchema },
+  },
+} as const;
+
+const historySchema = {
+  body: {
+    type: "object",
+    required: ["revision", "done", "undone"],
+    additionalProperties: false,
     properties: {
-      commands: {
-        type: "array",
-        maxItems: 100_000,
-        items: {
-          type: "object",
-          required: ["kind", "handle"],
-          properties: {
-            kind: { enum: ["move", "delete", "setProp", "moveDimText", "addDimension"] },
-            handle: { type: "string" },
-          },
-        },
-      },
+      revision: { type: "integer", minimum: 0 },
+      done: stepsSchema,
+      undone: stepsSchema,
     },
   },
 } as const;
@@ -160,18 +191,79 @@ export function buildApp(options: AppOptions) {
     return reply.type("application/dxf").send(Buffer.from(bytes));
   });
 
-  app.get<{ Params: { id: string } }>("/drawings/:id/entities", async (req, reply) => {
-    const cached = documents.get(req.params.id);
+  /** The parsed original, or undefined when there is no such drawing. */
+  const documentOf = async (id: string): Promise<DxfDocumentJson | undefined> => {
+    const cached = documents.get(id);
     if (cached) {
-      remember(req.params.id, cached); // most recently used goes last
+      remember(id, cached); // most recently used goes last
       return cached;
     }
-    const bytes = await store.original(req.params.id);
-    if (!bytes) return notFound(reply);
+    const bytes = await store.original(id);
+    if (!bytes) return undefined;
     const doc = parseDxf(bytes).document;
-    remember(req.params.id, doc);
+    remember(id, doc);
     return doc;
+  };
+
+  app.get<{ Params: { id: string } }>("/drawings/:id/entities", async (req, reply) => {
+    return (await documentOf(req.params.id)) ?? notFound(reply);
   });
+
+  app.get<{ Params: { id: string } }>("/drawings/:id/history", async (req, reply) => {
+    return (await store.history(req.params.id)) ?? notFound(reply);
+  });
+
+  // Writes to one drawing's history run one at a time, so the revision check
+  // and the write cannot interleave with another request's.
+  const writing = new Map<string, Promise<unknown>>();
+  const oneAtATime = <T>(id: string, work: () => Promise<T>): Promise<T> => {
+    const run = (writing.get(id) ?? Promise.resolve()).catch(() => undefined).then(work);
+    writing.set(id, run);
+    void run.finally(() => writing.get(id) === run && writing.delete(id)).catch(() => undefined);
+    return run;
+  };
+
+  app.put<{
+    Params: { id: string };
+    Body: { revision: number; done: Step[]; undone: Step[] };
+  }>(
+    "/drawings/:id/history",
+    { schema: historySchema, bodyLimit: 10 * 1024 * 1024 },
+    async (req, reply) => {
+      const { id } = req.params;
+      const doc = await documentOf(id);
+      if (!doc) return notFound(reply);
+      const { revision, done, undone } = req.body;
+      try {
+        // Redo applies the undone commands last-first, after the done ones.
+        applyCommands(
+          doc.entities,
+          [...commandsOf(done), ...commandsOf([...undone].reverse())],
+          doc,
+        );
+      } catch (err) {
+        if (err instanceof EditError) return reply.code(422).send({ error: err.message });
+        throw err;
+      }
+      return oneAtATime(id, async () => {
+        const current = (await store.history(id))!;
+        // This same write again (its answer was lost): it is done already.
+        const same =
+          current.revision === revision + 1 &&
+          JSON.stringify([current.done, current.undone]) === JSON.stringify([done, undone]);
+        if (same) return { revision: current.revision };
+        if (current.revision !== revision) {
+          return reply.code(409).send({
+            error: "The edits were changed elsewhere (another tab?) since this page loaded them",
+            revision: current.revision,
+          });
+        }
+        const next: StoredHistory = { revision: revision + 1, done, undone };
+        await store.setHistory(id, next);
+        return { revision: next.revision };
+      });
+    },
+  );
 
   app.post<{ Params: { id: string }; Body: { commands: EditCommand[] } }>(
     "/drawings/:id/save",

@@ -95,6 +95,11 @@ export function ToolMarks({
         <g stroke={color} strokeWidth={2} fill="none">
           {snap.kind === "end" && <rect x={s.x - r} y={s.y - r} width={2 * r} height={2 * r} />}
           {snap.kind === "center" && <circle cx={s.x} cy={s.y} r={r} />}
+          {snap.kind === "intersection" && (
+            <path
+              d={`M${s.x - r},${s.y - r}L${s.x + r},${s.y + r}M${s.x - r},${s.y + r}L${s.x + r},${s.y - r}`}
+            />
+          )}
           {snap.kind === "mid" && (
             <polygon points={`${s.x},${s.y - r} ${s.x + r},${s.y + r} ${s.x - r},${s.y + r}`} />
           )}

@@ -13,7 +13,15 @@ export { saveDxf } from "./save";
 export type * from "./model";
 export { SUPPORTED_TYPES } from "./model";
 export type { DxfWarning } from "./tokenizer";
-export { distanceTo, distanceToPolygon, keyPoints, outline, pick, type TextOutline } from "./pick";
+export {
+  distanceTo,
+  distanceToPolygon,
+  entitiesInBox,
+  keyPoints,
+  outline,
+  pick,
+  type TextOutline,
+} from "./pick";
 export { lineStyle, mmPerUnit, LW_BYBLOCK, LW_BYLAYER, LW_DEFAULT, type LineStyle } from "./styles";
 export {
   defaultTextMidpoint,
@@ -30,3 +38,4 @@ export {
   type DimText,
 } from "./dimensions";
 export { nearestSnap, type Snap, type SnapKind } from "./snap";
+export { entityIndex, type EntityIndex } from "./spatial";

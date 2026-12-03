@@ -2,6 +2,8 @@
 // to the server, so there is no CORS setup.
 
 import type { DxfDocumentJson, EditCommand } from "@cad/dxf-core";
+import type { Step } from "./edits";
+import { ConflictError } from "./historySync";
 
 export interface DrawingMeta {
   id: string;
@@ -46,6 +48,39 @@ export async function getDrawing(id: string): Promise<DrawingMeta> {
 
 export async function getDocument(id: string): Promise<DxfDocumentJson> {
   return (await check(await fetch(`${API}/drawings/${id}/entities`))).json();
+}
+
+export interface StoredHistory {
+  revision: number;
+  done: Step[];
+  undone: Step[];
+}
+
+/** The edit history the server keeps for the drawing. */
+export async function getHistory(id: string): Promise<StoredHistory> {
+  return (await check(await fetch(`${API}/drawings/${id}/history`))).json();
+}
+
+/** Replaces the server's history; throws ConflictError when another client wrote since `revision`. */
+export async function putHistory(
+  id: string,
+  body: { revision: number; done: readonly Step[]; undone: readonly Step[] },
+): Promise<{ revision: number }> {
+  const json = JSON.stringify(body);
+  const res = await fetch(`${API}/drawings/${id}/history`, {
+    method: "PUT",
+    headers: { "content-type": "application/json" },
+    body: json,
+    // Finishes even if the page is reloaded meanwhile (browsers allow this up to 64 KB).
+    keepalive: json.length < 60_000,
+  });
+  if (res.status === 409) {
+    throw new ConflictError(
+      "These edits were changed in another tab or browser; reload to continue from there. " +
+        "Edits made here are no longer kept.",
+    );
+  }
+  return (await check(res)).json();
 }
 
 /** The original file, for the viewer to load. */

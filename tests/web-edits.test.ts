@@ -2,8 +2,17 @@
 // original entities with the done commands applied.
 
 import { describe, expect, it } from "vitest";
-import { EditError, type DxfDocumentJson, type DxfEntity } from "@cad/dxf-core";
-import { edited, emptyHistory, push, redo, undo, visibleEntities } from "../apps/web/src/edits";
+import { EditError, type DxfDocumentJson, type DxfEntity, type EditCommand } from "@cad/dxf-core";
+import {
+  allCommands,
+  commandsOf,
+  edited,
+  emptyHistory,
+  push,
+  redo,
+  undo,
+  visibleEntities,
+} from "../apps/web/src/edits";
 
 const base = { line: 1, layer: "0" };
 const a: DxfEntity = {
@@ -33,6 +42,31 @@ describe("editor history", () => {
     h = redo(h);
     expect(edited(original, h.done).entities).toHaveLength(1);
     expect(undo(undo(undo(h)))).toEqual({ done: [], undone: h.done.slice().reverse() });
+  });
+
+  it("undoes and redoes a group of commands as one step", () => {
+    const both: EditCommand[] = [
+      { kind: "delete", handle: "A" },
+      { kind: "delete", handle: "B" },
+    ];
+    let h = push(emptyHistory, original, both);
+    expect(edited(original, h.done).entities).toEqual([]);
+    expect(commandsOf(h.done)).toEqual(both);
+    h = undo(h);
+    expect(edited(original, h.done).entities).toHaveLength(2);
+    expect(redo(h).done).toEqual([both]);
+    // A group that cannot apply as a whole is refused.
+    expect(() =>
+      push(emptyHistory, original, [
+        { kind: "delete", handle: "A" },
+        { kind: "delete", handle: "A" },
+      ]),
+    ).toThrow(EditError);
+    // Undone steps in the order redo applies them.
+    const later = undo(
+      undo(push(push(emptyHistory, original, both.slice(0, 1)), original, both.slice(1))),
+    );
+    expect(allCommands(later)).toEqual(both);
   });
 
   it("a new command clears redo", () => {

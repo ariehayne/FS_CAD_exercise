@@ -35,6 +35,8 @@ export interface DimensionInfo {
 
 interface Props {
   entity: DxfEntity | null;
+  /** A selection of several entities (box or Shift+click); entity is null then. */
+  many: readonly DxfEntity[];
   dimension: DimensionInfo | null;
   /** The selected entity's resolved lineweight and linetype. */
   lineStyle: LineStyle | null;
@@ -43,6 +45,8 @@ interface Props {
   canUndo: boolean;
   canRedo: boolean;
   message: string | null;
+  /** Whether the edits are kept on the server. */
+  syncNote: { text: string; error: boolean } | null;
   saving: boolean;
   onSave(): void;
   onUndo(): void;
@@ -77,14 +81,63 @@ export function PropertiesPanel(props: Props) {
         </button>
       </div>
       {message && <p className="error">{message}</p>}
+      {props.syncNote && (
+        <p className={props.syncNote.error ? "error" : "muted sync-note"}>{props.syncNote.text}</p>
+      )}
       {entity ? (
         <EntityProps key={entity.handle} {...props} entity={entity} />
+      ) : props.many.length > 1 ? (
+        <ManyProps {...props} />
       ) : (
         <p className="muted">
-          Click an entity to select it. Drag a selected entity to move it; Delete removes it.
+          Click an entity to select it. Drag a selected entity to move it; Delete removes it. Shift
+          and drag to select with a box: left to right takes what is wholly inside, right to left
+          also what it touches. Shift and click adds or removes one.
         </p>
       )}
     </aside>
+  );
+}
+
+/** Several selected entities: how many of each type, their layer, Delete. */
+function ManyProps({ many, layers, onSet, onDelete }: Props) {
+  const counts = new Map<string, number>();
+  for (const e of many) counts.set(e.type, (counts.get(e.type) ?? 0) + 1);
+  const layersOf = new Set(many.map((e) => e.layer));
+  const one = layersOf.size === 1 ? [...layersOf][0]! : "";
+  return (
+    <>
+      <div className="panel-title">
+        <h2>{many.length} selected</h2>
+        <button type="button" onClick={onDelete} title="Delete them all (one undo step)">
+          Delete
+        </button>
+      </div>
+      <dl>
+        <dt>Types</dt>
+        <dd>
+          {[...counts]
+            .sort((a, b) => b[1] - a[1])
+            .map(([type, n]) => `${n} ${type}`)
+            .join(", ")}
+        </dd>
+        <dt>Layer</dt>
+        <dd>
+          <select value={one} onChange={(e) => onSet("layer", e.target.value)}>
+            {one === "" && (
+              <option value="" disabled>
+                (several)
+              </option>
+            )}
+            {(one === "" || layers.includes(one) ? layers : [one, ...layers]).map((l) => (
+              <option key={l} value={l}>
+                {l}
+              </option>
+            ))}
+          </select>
+        </dd>
+      </dl>
+    </>
   );
 }
 
