@@ -1,4 +1,7 @@
-// HTTP API. All routes are relative; the web app reaches them through /api.
+// HTTP API. The web app reaches it through /api: Vite's proxy strips that
+// prefix in development, and the server itself strips it otherwise (it also
+// answers without it). With `webDir` (the built web app, as in Docker) it
+// serves the app too, on the same port.
 //
 //   POST /drawings?name=plan.dxf      body: the DXF bytes  -> 201 DrawingMeta
 //   GET  /drawings                    -> DrawingMeta[] (newest first)
@@ -20,6 +23,8 @@
 //
 // Errors are { error: string } with a 4xx status.
 
+import { readFile } from "node:fs/promises";
+import { extname, resolve, sep } from "node:path";
 import Fastify, { type FastifyReply } from "fastify";
 import {
   applyCommands,
@@ -37,7 +42,23 @@ export interface AppOptions {
   logger?: boolean;
   /** Largest upload in bytes. */
   maxUploadBytes?: number;
+  /** The built web app (apps/web/dist), to serve at / and /assets/. */
+  webDir?: string;
 }
+
+const CONTENT_TYPES: Record<string, string> = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".json": "application/json",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".ico": "image/x-icon",
+  ".woff": "font/woff",
+  ".woff2": "font/woff2",
+  ".ttf": "font/ttf",
+  ".map": "application/json",
+};
 
 /**
  * Content-Disposition for a download. Header values are Latin-1, so a Hebrew
@@ -102,12 +123,15 @@ const historySchema = {
 } as const;
 
 const notFound = (reply: FastifyReply) => reply.code(404).send({ error: "No such drawing" });
+const noFile = (reply: FastifyReply) => reply.code(404).send({ error: "No such file" });
 
 export function buildApp(options: AppOptions) {
   const app = Fastify({
     logger: options.logger ?? false,
     // Parsing is synchronous and holds the whole file in memory, so keep this modest.
     bodyLimit: options.maxUploadBytes ?? 30 * 1024 * 1024,
+    // /api/drawings is /drawings: the prefix the web app uses.
+    rewriteUrl: (req) => (/^\/api(\/|$)/.test(req.url ?? "") ? req.url!.slice(4) || "/" : req.url!),
   });
   const store = new DrawingStore(options.dataDir);
 
@@ -151,6 +175,32 @@ export function buildApp(options: AppOptions) {
   );
 
   app.get("/health", async () => ({ ok: true }));
+
+  const { webDir } = options;
+  if (webDir) {
+    const root = resolve(webDir);
+    const sendFile = async (reply: FastifyReply, dir: string, rel: string, cache: string) => {
+      const base = resolve(root, dir);
+      const file = resolve(base, rel);
+      // Nothing outside its folder, whatever the path says.
+      if (!file.startsWith(base + sep)) return noFile(reply);
+      let bytes: Buffer;
+      try {
+        bytes = await readFile(file);
+      } catch {
+        return noFile(reply);
+      }
+      return reply
+        .type(CONTENT_TYPES[extname(file)] ?? "application/octet-stream")
+        .header("cache-control", cache)
+        .send(bytes);
+    };
+    // The page itself is checked every time; assets have hashed names, so they never change.
+    app.get("/", (_req, reply) => sendFile(reply, ".", "index.html", "no-cache"));
+    app.get<{ Params: { "*": string } }>("/assets/*", (req, reply) =>
+      sendFile(reply, "assets", req.params["*"], "public, max-age=31536000, immutable"),
+    );
+  }
 
   const uploadSchema = {
     querystring: {

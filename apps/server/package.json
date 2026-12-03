@@ -9,11 +9,11 @@
     "typecheck": "tsc -p ."
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
-    "tsx": "^4.23.15"
+    "@types/node": "^26.6.11"
   },
   "dependencies": {
     "@cad/dxf-core": "*",
-    "fastify": "^5.12.8"
+    "fastify": "^5.12.8",
+    "tsx": "^4.23.15"
   }
 }

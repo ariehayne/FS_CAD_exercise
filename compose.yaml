@@ -1,0 +1,14 @@
+# docker compose up --build, then open http://localhost:8080
+# (another port: PORT=9000 docker compose up --build)
+services:
+  cad:
+    build: .
+    ports:
+      - "${PORT:-8080}:8080"
+    volumes:
+      # Uploaded drawings and their edit histories, kept across restarts.
+      - drawings:/data
+    restart: unless-stopped
+
+volumes:
+  drawings:

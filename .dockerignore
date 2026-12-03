@@ -1,0 +1,13 @@
+**/node_modules
+**/dist
+.git
+.venv
+.claude
+apps/server/data
+fixtures
+tests
+scripts
+docs
+**/*.test.ts
+*.log
+.DS_Store

@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
@@ -351,6 +351,51 @@ describe("the edit history", () => {
     const id = "00000000-0000-4000-8000-000000000000";
     expect((await app.inject({ url: `/drawings/${id}/history` })).statusCode).toBe(404);
     expect((await put(id, { revision: 0, done: [], undone: [] })).statusCode).toBe(404);
+  });
+});
+
+describe("serving the web app (as in Docker)", () => {
+  it("answers the API under /api as well", async () => {
+    const meta = (await upload(app, readFixture("external/qcad/bracket.dxf"))).json<DrawingMeta>();
+    const res = await app.inject({ url: `/api/drawings/${meta.id}` });
+    expect(res.json()).toEqual(meta);
+    expect((await app.inject({ url: "/api/health" })).json()).toEqual({ ok: true });
+  });
+
+  it("serves the page and its assets, and nothing outside its folder", async () => {
+    const web = mkdtempSync(join(tmpdir(), "cad-web-"));
+    mkdirSync(join(web, "assets"));
+    writeFileSync(join(web, "index.html"), "<!doctype html><title>x</title>");
+    writeFileSync(join(web, "assets", "app-1234.js"), "console.log(1)");
+    writeFileSync(join(web, "secret.txt"), "no");
+    const a = buildApp({ dataDir: dir, webDir: web });
+    try {
+      const page = await a.inject({ url: "/" });
+      expect(page.headers["content-type"]).toBe("text/html; charset=utf-8");
+      expect(page.body).toContain("<title>x</title>");
+      const js = await a.inject({ url: "/assets/app-1234.js" });
+      expect(js.statusCode).toBe(200);
+      expect(js.headers["content-type"]).toBe("text/javascript; charset=utf-8");
+      expect(js.headers["cache-control"]).toContain("immutable");
+      const missing = await a.inject({ url: "/assets/missing.js" });
+      expect(missing.statusCode).toBe(404);
+      expect(missing.json()).toEqual({ error: "No such file" });
+      for (const url of [
+        "/assets/..%2Fsecret.txt",
+        "/assets/%2E%2E/secret.txt",
+        "/assets/..%2F..%2F..%2Fetc%2Fpasswd",
+        "/secret.txt",
+      ]) {
+        expect((await a.inject({ url })).statusCode, url).toBe(404);
+      }
+    } finally {
+      await a.close();
+      rmSync(web, { recursive: true, force: true });
+    }
+  });
+
+  it("serves no page without webDir", async () => {
+    expect((await app.inject({ url: "/" })).statusCode).toBe(404);
   });
 });
 

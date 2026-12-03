@@ -20,7 +20,7 @@
     "check": "npm run typecheck && npm run lint && npm test"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.12"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
