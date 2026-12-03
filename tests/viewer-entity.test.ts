@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { applyCommands, parseDxf, type DxfEntity, type EditCommand } from "@cad/dxf-core";
 import DxfParser, { type ParsedEntity } from "dxf-viewer/src/parser/DxfParser.js";
 import { DxfScene } from "dxf-viewer/src/DxfScene.js";
-import { toViewerEntity } from "../apps/web/src/viewerEntity";
+import { newViewerEntity, toViewerEntities, toViewerEntity } from "../apps/web/src/viewerEntity";
 import { readFixture } from "./helpers/fixtures";
 
 const quiet = async <T>(f: () => Promise<T>) => {
@@ -130,5 +130,56 @@ describe("toViewerEntity", () => {
       expect(pos).toMatchObject({ x: moved.insert.x, y: moved.insert.y });
       expect(JSON.stringify(parsed)).toBe(before);
     }
+  });
+});
+
+describe("an entity added in the editor", () => {
+  const { core, dxf } = load("external/qcad/bracket.dxf");
+  const added = applyCommands(
+    core.entities,
+    [
+      {
+        kind: "addEntity",
+        handle: "new1",
+        entity: { type: "LINE", start: { x: 1, y: 2 }, end: { x: 40, y: -5 } },
+      },
+      {
+        kind: "addEntity",
+        handle: "new2",
+        entity: { type: "CIRCLE", center: { x: 10, y: 20 }, radius: 3 },
+      },
+      {
+        kind: "addEntity",
+        handle: "new3",
+        entity: { type: "TEXT", insert: { x: 5, y: 6 }, text: "שלום 3", height: 2, rotation: 30 },
+      },
+    ],
+    core,
+  );
+  const get = (h: string) => added.get(h) as DxfEntity;
+
+  it("is drawn from dxf-core's entity alone: the file has nothing to copy", async () => {
+    // Line 0: never in the file, so there is no parsed entity.
+    expect(toViewerEntities(null, get("new1"), core, true)).toHaveLength(1);
+    const line = await draw(dxf, newViewerEntity(get("new1"))!);
+    expect(line).toEqual([
+      { x: 1, y: 2 },
+      { x: 40, y: -5 },
+    ]);
+    const circle = await draw(dxf, newViewerEntity(get("new2"))!);
+    expect(circle.length).toBeGreaterThan(8);
+    for (const p of circle) expect(Math.hypot(p.x - 10, p.y - 20)).toBeCloseTo(3, 3);
+  });
+
+  it("gives text its position, height, rotation, style and text", () => {
+    expect(newViewerEntity(get("new3"))).toEqual({
+      type: "TEXT",
+      layer: get("new3").layer,
+      startPoint: { x: 5, y: 6, z: 0 },
+      textHeight: 2,
+      rotation: 30,
+      styleName: (get("new3") as { style: string }).style,
+      text: "שלום 3",
+    });
   });
 });

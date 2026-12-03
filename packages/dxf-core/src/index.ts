@@ -5,8 +5,10 @@ export {
   EDITABLE,
   EditError,
   type EditCommand,
+  type EditContext,
   type EditResult,
   type NewDimension,
+  type NewEntity,
 } from "./commands";
 export { type NewDimensionContext } from "./dimensionEdits";
 export { saveDxf } from "./save";

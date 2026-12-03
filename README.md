@@ -23,9 +23,10 @@ test files are in `fixtures/`; their sources are listed in
   adds new ones at the end of their section. Everything else is copied, so
   it cannot change. A test saves every fixture unedited and compares bytes.
 - **Edits are one list of commands** (`move`, `delete`, `setProp`,
-  `moveDimText`, `addDimension`). The view, undo/redo, the history kept on
-  the server, and save all come from it, so the same edits give the same
-  file.
+  `moveDimText`, `addDimension`, `addEntity`). The view, undo/redo, the
+  history kept on the server, and save all come from it, so the same edits
+  give the same file. Added entities and dimensions are written at the end
+  of their section, with handles from `$HANDSEED`.
 - **One handle rule.** The handle is code 5. Without one, or if it is a
   duplicate, the handle is `L<line>`, and it is never written to a file.
   The fork tags what it draws with each entity's source line, so the viewer
@@ -54,7 +55,6 @@ unchanged upstream import is its own commit.
 
 These bonus items were not built:
 
-- creating a LINE, CIRCLE or TEXT by clicking;
 - editing inside a block;
 - a drawing 10,000,000 units from the origin;
 - loading a 100 MB file with cancel.

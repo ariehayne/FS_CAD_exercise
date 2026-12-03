@@ -53,8 +53,15 @@ export function parseDxf(bytes: Uint8Array): ParsedDxf {
   if (version) document.version = version;
   const dimStyle = header("$DIMSTYLE");
   if (dimStyle) document.dimStyle = dimStyle;
+  // Names in tables ignore case; spelled as the table does, so lookups by name find them.
+  const spelled = (name: string, names: { name: string }[]) =>
+    names.find((n) => n.name.toLowerCase() === name.toLowerCase())?.name ?? name;
   const layer = header("$CLAYER");
-  if (layer) document.currentLayer = layer;
+  if (layer) document.currentLayer = spelled(layer, layers);
+  const textStyle = header("$TEXTSTYLE");
+  if (textStyle) document.textStyle = spelled(textStyle, styles);
+  const textSize = number("$TEXTSIZE", 0);
+  if (textSize > 0) document.textSize = textSize;
   if (Number.isInteger(units)) document.units = units;
   return { document, structure, sources };
 }

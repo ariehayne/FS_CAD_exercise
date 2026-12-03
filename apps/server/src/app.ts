@@ -81,7 +81,7 @@ const commandSchema = {
   type: "object",
   required: ["kind", "handle"],
   properties: {
-    kind: { enum: ["move", "delete", "setProp", "moveDimText", "addDimension"] },
+    kind: { enum: ["move", "delete", "setProp", "moveDimText", "addDimension", "addEntity"] },
     handle: { type: "string" },
   },
 } as const;

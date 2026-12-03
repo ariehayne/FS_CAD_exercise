@@ -4,7 +4,8 @@
 // The viewer's parser and dxf-core read the same file; this copies the
 // viewer's parsed entity and sets the properties the editor can change from
 // dxf-core's edited entity. Everything else (style, alignment, color, ...) is
-// left as the viewer parsed it.
+// left as the viewer parsed it. An entity added in the editor has nothing in
+// the file to copy, so it is made from dxf-core's entity alone.
 
 import {
   dimensionLayout,
@@ -61,6 +62,28 @@ export function toViewerEntity(parsed: ParsedDxfEntity, e: DxfEntity): ParsedDxf
   return v;
 }
 
+/** An added LINE, CIRCLE or TEXT in the viewer's format: ByLayer, as it is saved. */
+export function newViewerEntity(e: DxfEntity): ParsedDxfEntity | null {
+  switch (e.type) {
+    case "LINE":
+      return { type: "LINE", layer: e.layer, vertices: [at(e.start), at(e.end)] };
+    case "CIRCLE":
+      return { type: "CIRCLE", layer: e.layer, center: at(e.center), radius: e.radius };
+    case "TEXT":
+      return {
+        type: "TEXT",
+        layer: e.layer,
+        startPoint: at(e.insert),
+        textHeight: e.height,
+        rotation: e.rotation,
+        styleName: e.style,
+        text: e.text,
+      };
+    default:
+      return null;
+  }
+}
+
 /** What drawing an edited dimension needs from the document. */
 export interface DrawContext extends DimContext {
   /** $ACADVER: R12 files get TEXT where later ones get MTEXT, as when saving. */
@@ -82,7 +105,9 @@ export function toViewerEntities(
   if (e.type === "DIMENSION" && (edited || !parsed) && isLaidOut(e) && !e.extrusion) {
     return dimensionEntities(parsed, e, ctx);
   }
-  return parsed ? [toViewerEntity(parsed, e)] : null;
+  if (parsed) return [toViewerEntity(parsed, e)];
+  const added = newViewerEntity(e);
+  return added ? [added] : null;
 }
 
 /** SceneSync's draw function for a viewer: the file's parsed entity, edited as `e` is. */

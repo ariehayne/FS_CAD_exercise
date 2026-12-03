@@ -12,6 +12,7 @@ import {
   type NewDimension,
   type NewDimensionContext,
 } from "./dimensionEdits";
+import { badEntity, newEntity, type NewEntity, type NewEntityContext } from "./entityEdits";
 import type { DimensionEntity, DxfEntity, Vec2 } from "./model";
 
 export type EditCommand =
@@ -24,9 +25,15 @@ export type EditCommand =
    * Adds a dimension. `handle` is the editor's name for it until it is saved
    * (the file then gives it a real one); it must not be a handle in use.
    */
-  | { kind: "addDimension"; handle: string; dimension: NewDimension };
+  | { kind: "addDimension"; handle: string; dimension: NewDimension }
+  /** Adds a LINE, CIRCLE or TEXT; `handle` as for addDimension. */
+  | { kind: "addEntity"; handle: string; entity: NewEntity };
 
 export type { NewDimension } from "./dimensionEdits";
+export type { NewEntity } from "./entityEdits";
+
+/** What edits take from the drawing: dimension styles, current layer and styles. */
+export interface EditContext extends NewDimensionContext, NewEntityContext {}
 export class EditError extends Error {}
 
 /**
@@ -173,12 +180,12 @@ function lookup(entities: readonly DxfEntity[]): Lookup {
  * Applies commands in order to the parsed entities. Returns only the entities
  * the commands touched, added ones last. Throws EditError for a command that
  * cannot apply. `ctx` gives the dimension styles (to lay dimensions out
- * again) and the style and layer new dimensions take.
+ * again) and the styles and layer new dimensions and entities take.
  */
 export function applyCommands(
   entities: readonly DxfEntity[],
   commands: readonly EditCommand[],
-  ctx?: NewDimensionContext,
+  ctx?: EditContext,
 ): EditResult {
   const { original, dimensionHandles } = lookup(entities);
   const result: EditResult = new Map();
@@ -201,11 +208,32 @@ export function applyCommands(
 
   commands.forEach((cmd, i) => {
     const where = `command ${i + 1} (${cmd.kind} ${cmd.handle})`;
-    if (cmd.kind === "addDimension") {
+    if (cmd.kind === "addDimension" || cmd.kind === "addEntity") {
       if (typeof cmd.handle !== "string" || cmd.handle.trim() === "")
-        throw new EditError(`${where}: a new dimension needs a handle`);
+        throw new EditError(`${where}: a new entity needs a handle`);
       if (state(cmd.handle) !== undefined)
         throw new EditError(`${where}: the handle is already in use`);
+    }
+    if (cmd.kind === "addEntity") {
+      const problem = badEntity(cmd.entity);
+      if (problem) throw new EditError(`${where}: ${problem}`);
+      const e = cmd.entity;
+      if (e.layer !== undefined) checkValue("name", e.layer, `${where} layer`);
+      if (e.type === "TEXT") {
+        checkValue("text", e.text, `${where} text`);
+        if (e.style !== undefined) {
+          checkValue("name", e.style, `${where} style`);
+          if (
+            ctx?.styles &&
+            !ctx.styles.some((s) => s.name.toLowerCase() === e.style!.toLowerCase())
+          )
+            throw new EditError(`${where}: the drawing has no text style ${e.style}`);
+        }
+      }
+      result.set(cmd.handle, newEntity(cmd.handle, e, ctx));
+      return;
+    }
+    if (cmd.kind === "addDimension") {
       const problem = badDimension(cmd.dimension);
       if (problem) throw new EditError(`${where}: ${problem}`);
       if (cmd.dimension.layer !== undefined)
@@ -265,6 +293,14 @@ export function applyCommands(
           throw new EditError(
             `${where}: the geometry of entities with an extrusion (OCS) cannot be edited`,
           );
+        }
+        if (
+          (current.type === "TEXT" || current.type === "MTEXT") &&
+          cmd.prop === "text" &&
+          (cmd.value as string).trim() === ""
+        ) {
+          // It would be invisible, and so hard to find again.
+          throw new EditError(`${where}: text cannot be empty (delete the entity instead)`);
         }
         if (current.type === "DIMENSION" && cmd.prop === "text") {
           const d = dimensionOnly("changing the text");

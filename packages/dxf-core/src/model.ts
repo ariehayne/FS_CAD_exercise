@@ -203,6 +203,10 @@ export interface DxfDocumentJson {
   dimStyle?: string;
   /** $CLAYER: the layer new entities go on. */
   currentLayer?: string;
+  /** $TEXTSTYLE: the style new text uses. */
+  textStyle?: string;
+  /** $TEXTSIZE: the height new text takes, in drawing units. */
+  textSize?: number;
   /** Supported model-space entities, in file order. */
   entities: DxfEntity[];
   /** Entity types in model space that this tool does not handle, with counts. They are kept on save. */

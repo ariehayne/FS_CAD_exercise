@@ -78,7 +78,9 @@ button:disabled {
 }
 .toolbar {
   display: flex;
-  gap: 12px;
+  /* A narrow window takes the tools onto a second row rather than hiding them. */
+  flex-wrap: wrap;
+  gap: 6px 12px;
   align-items: center;
   padding: 8px 12px;
   border-bottom: 1px solid #333;

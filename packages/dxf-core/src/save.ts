@@ -61,9 +61,11 @@ export function saveDxf(original: Uint8Array, commands: readonly EditCommand[]):
       dimensions.edited(src, was as DimensionEntity, after);
     }
   }
-  // Added dimensions, in the order they were added; deleted again ones are gone.
+  // Added dimensions and entities, in the order they were added; deleted again ones are gone.
   for (const [handle, after] of edits) {
-    if (!before.has(handle) && after?.type === "DIMENSION") dimensions.added(after);
+    if (before.has(handle) || !after) continue;
+    if (after.type === "DIMENSION") dimensions.added(after);
+    else dimensions.addedEntity(after);
   }
   splices.push(...dimensions.finish());
   return applySplices(original, splices);

@@ -2,7 +2,7 @@
 // properties. Each property field keeps a draft while typing and applies it on
 // Enter or when it loses focus; Escape puts the value back.
 
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { EDITABLE, type DxfEntity, type LineStyle, type Vec2 } from "@cad/dxf-core";
 
 const LABELS: Record<string, string> = {
@@ -54,6 +54,10 @@ interface Props {
   onDelete(): void;
   /** Applies a property change; returns false when it was rejected. */
   onSet(prop: string, value: PropValue): boolean;
+  /** A text just added: its text field gets the focus, its placeholder selected to type over. */
+  typeText?: string | null;
+  /** Called once that field has the focus, so it takes it only once (not again on redo). */
+  onTextFocused?(): void;
 }
 
 const num = (n: number) => String(Number(n.toFixed(6)));
@@ -150,6 +154,8 @@ function EntityProps({
   layers,
   onSet,
   onDelete,
+  typeText,
+  onTextFocused,
 }: Props & { entity: DxfEntity }) {
   const kinds = EDITABLE[entity.type] ?? {};
   const record = entity as unknown as Record<string, PropValue>;
@@ -219,6 +225,8 @@ function EntityProps({
                     value={String(record[prop] ?? "")}
                     onSet={(v) => onSet(prop, v)}
                     dir="auto"
+                    focus={typeText === entity.handle && prop === "text"}
+                    onFocused={onTextFocused}
                   />
                 ) : (
                   <NumberField value={record[prop] as number} onSet={(v) => onSet(prop, v)} />
@@ -248,12 +256,24 @@ function Field({
   onSet,
   dir,
   label,
+  focus = false,
+  onFocused,
 }: {
   value: string;
   onSet: (v: string) => boolean;
   dir?: "auto";
   label?: string;
+  /** Takes the focus with its value selected, when it appears. */
+  focus?: boolean;
+  onFocused?: () => void;
 }) {
+  const input = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (!focus) return;
+    input.current?.focus();
+    input.current?.select();
+    onFocused?.();
+  }, [focus, onFocused]);
   const [draft, setDraft] = useState(value);
   const [shown, setShown] = useState(value);
   const [bad, setBad] = useState(false);
@@ -283,6 +303,7 @@ function Field({
   };
   return (
     <input
+      ref={input}
       value={draft}
       dir={dir}
       aria-label={label}

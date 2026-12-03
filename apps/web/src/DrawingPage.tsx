@@ -1,7 +1,8 @@
 // One drawing: toolbar, canvas and side panel. Hover and click pick entities
 // on the canvas; the selected one is shown in the panel, where it can be
-// edited. A selected entity can be dragged to move it. Every edit is a
-// command in the history, so it can be undone.
+// edited. A selected entity can be dragged to move it. Toolbar tools add
+// lines, circles, text and dimensions. Every edit is a command in the
+// history, so it can be undone.
 
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import {
@@ -60,13 +61,14 @@ import { SceneSync, SELECT_COLOR } from "./sceneSync";
 import { SelectionMarks, ToolMarks } from "./SelectionMarks";
 import {
   click,
+  newTextHeight,
   preview,
   prompt,
   startTool,
   takesPoints,
   type ToolKind,
   type ToolState,
-} from "./dimensionTool";
+} from "./tools";
 import { useCanvasPointer, type DragAt, type SelectBox } from "./useCanvasPointer";
 import { drawWith } from "./viewerEntity";
 import { Viewer, type ViewerHandle } from "./Viewer";
@@ -127,21 +129,23 @@ export function DrawingPage({ id, onClose }: { id: string; onClose: () => void }
           />
           Linetypes
         </label>
-        <span className="tool-group" role="group" aria-label="Add a dimension">
-          <span className="muted">Dimension:</span>
-          {TOOLS.map(([kind, label, title]) => (
-            <button
-              key={kind}
-              type="button"
-              aria-pressed={toolKind === kind}
-              title={title}
-              disabled={!doc}
-              onClick={() => setToolKind(toolKind === kind ? null : kind)}
-            >
-              {label}
-            </button>
-          ))}
-        </span>
+        {TOOL_GROUPS.map(([group, tools]) => (
+          <span key={group} className="tool-group" role="group" aria-label={`Add: ${group}`}>
+            <span className="muted">{group}:</span>
+            {tools.map(([kind, label, title]) => (
+              <button
+                key={kind}
+                type="button"
+                aria-pressed={toolKind === kind}
+                title={title}
+                disabled={!doc}
+                onClick={() => setToolKind(toolKind === kind ? null : kind)}
+              >
+                {label}
+              </button>
+            ))}
+          </span>
+        ))}
         {doc && (
           <span className="muted">
             {doc.entities.length} editable entities
@@ -240,7 +244,7 @@ interface EditorProps {
   lineTypes: boolean;
   /** Characters of the drawing's texts which no font has, once it is drawn. */
   onMissingChars(chars: string[]): void;
-  /** The dimension tool chosen in the toolbar, if any. */
+  /** The tool chosen in the toolbar, if any. */
   toolKind: ToolKind | null;
   onToolKind(kind: ToolKind | null): void;
 }
@@ -327,7 +331,7 @@ function Editor({
     offset: Vec2 | null;
   } | null>(null);
   const [saving, setSaving] = useState(false);
-  // The dimension tool: its state, and the cursor (snapped) while it is on.
+  // The tool: its state, and the cursor (snapped) while it is on.
   const [tool, setTool] = useState<ToolState | null>(null);
   const [cursor, setCursor] = useState<{ at: Vec2; snap: Snap | null } | null>(null);
   useEffect(() => {
@@ -410,18 +414,22 @@ function Editor({
   );
   useEffect(() => sync?.setHighlight("select", selectedShown), [sync, selectedShown]);
   useEffect(() => sync?.setSelection(manyEntities), [sync, manyEntities]);
-  const previewDim = useMemo(() => {
-    const dimension = tool && cursor ? preview(tool, cursor.at) : null;
-    if (!dimension) return null;
+  // New text matches the drawing's.
+  const textHeight = useMemo(() => newTextHeight(doc.entities, doc.textSize), [doc]);
+  const previewAdded = useMemo(() => {
+    const added = tool && cursor ? preview(tool, cursor.at, textHeight) : null;
+    if (!added) return null;
     try {
-      return applyCommands([], [{ kind: "addDimension", handle: "preview", dimension }], doc).get(
-        "preview",
-      )!;
+      return applyCommands([], [{ ...added, handle: "preview" }], doc).get("preview")!;
     } catch {
       return null;
     }
-  }, [doc, tool, cursor]);
-  useEffect(() => sync?.setPreview(previewDim), [sync, previewDim]);
+  }, [doc, tool, cursor, textHeight]);
+  useEffect(() => sync?.setPreview(previewAdded), [sync, previewAdded]);
+  // A text just added: the panel puts the cursor in its text field.
+  const [typeText, setTypeText] = useState<string | null>(null);
+  // Only right after it is added: not when it is selected again, or comes back with a redo.
+  const textFocused = useCallback(() => setTypeText(null), []);
 
   // Text is picked and outlined by the box the viewer drew it in: the file's
   // own, or for an edited entity its overlay's, once built.
@@ -509,7 +517,7 @@ function Editor({
     return { d: { x: snap.point.x - base.point.x, y: snap.point.y - base.point.y }, snap };
   };
 
-  /** A handle for a dimension being added: one no entity has. */
+  /** A handle for an entity being added: one no entity has. */
   const newHandle = () => {
     let n = 1;
     // Not one an entity has or had: a deleted added one keeps its handle in the edits.
@@ -536,14 +544,21 @@ function Editor({
         const snap = takesPoints(tool)
           ? nearestSnap(near(p, 2 * tolerance), p, 2 * tolerance)
           : null;
-        const next = click(tool, snap?.point ?? p, pickCircle(near(p, tolerance), p, tolerance));
+        const next = click(
+          tool,
+          snap?.point ?? p,
+          pickCircle(near(p, tolerance), p, tolerance),
+          textHeight,
+        );
         setTool(next.state);
         setHovered(null);
         if (next.add) {
           const handle = newHandle();
-          if (run({ kind: "addDimension", handle, dimension: next.add })) {
+          if (run({ ...next.add, handle })) {
             onToolKind(null);
             selectOnly(handle);
+            if (next.add.kind === "addEntity" && next.add.entity.type === "TEXT")
+              setTypeText(handle);
           }
         }
       },
@@ -694,6 +709,8 @@ function Editor({
         onUndo={doUndo}
         onRedo={doRedo}
         onDelete={doDelete}
+        typeText={typeText}
+        onTextFocused={textFocused}
         onSet={(prop, value) =>
           manyEntities.length > 1
             ? run(manyEntities.map((e) => ({ kind: "setProp", handle: e.handle, prop, value })))
@@ -720,11 +737,24 @@ function syncNote(s: SyncStatus, edits: number): { text: string; error: boolean 
   }
 }
 
-const TOOLS: [ToolKind, string, string][] = [
-  ["linear", "Linear", "Add a horizontal or vertical dimension: two points, then its line"],
-  ["aligned", "Aligned", "Add a dimension along two points: two points, then its line"],
-  ["radius", "Radius", "Add a radius dimension: a circle or arc, then its side"],
-  ["diameter", "Diameter", "Add a diameter dimension: a circle or arc, then its side"],
+const TOOL_GROUPS: [string, [ToolKind, string, string][]][] = [
+  [
+    "Draw",
+    [
+      ["line", "Line", "Add a line: its start, then its end"],
+      ["circle", "Circle", "Add a circle: its center, then a point on it"],
+      ["text", "Text", "Add text: where it starts, then type it in the panel"],
+    ],
+  ],
+  [
+    "Dimension",
+    [
+      ["linear", "Linear", "Add a horizontal or vertical dimension: two points, then its line"],
+      ["aligned", "Aligned", "Add a dimension along two points: two points, then its line"],
+      ["radius", "Radius", "Add a radius dimension: a circle or arc, then its side"],
+      ["diameter", "Diameter", "Add a diameter dimension: a circle or arc, then its side"],
+    ],
+  ],
 ];
 
 /** The circle or arc under p, for the radius and diameter tools. */

@@ -1,4 +1,5 @@
-// Writing edited and added dimensions. A dimension is drawn from its
+// Writing edited and added dimensions, and added entities (LINE, CIRCLE,
+// TEXT: their own record at the end of ENTITIES). A dimension is drawn from its
 // anonymous block (*D1, ...), so besides its own values the block is written
 // again from dimensionLayout(): lines, filled arrowheads (SOLID) and the text
 // (MTEXT; TEXT in R12, which has no MTEXT). The rest of the file is copied
@@ -13,7 +14,7 @@ import { dimensionLayout, dimStyleOf, type DimLayout } from "./dimensions";
 import type { ParsedDxf } from "./document";
 import { getCodec } from "./encoding";
 import type { EntitySource } from "./entities";
-import type { DimensionEntity, Vec2 } from "./model";
+import type { DimensionEntity, DxfEntity, Vec2 } from "./model";
 import { formatNumber, splitMTextChunks } from "./save";
 import type { Section } from "./structure";
 import type { Token } from "./tokenizer";
@@ -333,10 +334,7 @@ class DimensionWriter {
       );
       const endtab = recs.findIndex((r, i) => i > table && r.type === "ENDTAB");
       if (table >= 0 && endtab >= 0) {
-        const entries = recs.slice(table + 1, endtab);
-        modelSpace = entries
-          .map((r) => [valueOf(t, r, 2), valueOf(t, r, 5)] as const)
-          .find(([n]) => n?.toUpperCase() === "*MODEL_SPACE")?.[1];
+        modelSpace = this.modelSpace();
         const h = this.handle();
         record = h ?? undefined;
         this.newBlockRecords.push(
@@ -408,6 +406,52 @@ class DimensionWriter {
   }
 
   private blockRecordAt: number | undefined;
+
+  /** The handle of *Model_Space's block record, which owns model-space entities (R2000 on). */
+  private modelSpace(): string | undefined {
+    if (this.r12) return undefined;
+    const t = this.tokens;
+    return (this.parsed.structure.tables.get("BLOCK_RECORD") ?? [])
+      .map((r) => [valueOf(t, r, 2), valueOf(t, r, 5)] as const)
+      .find(([n]) => n?.toUpperCase() === "*MODEL_SPACE")?.[1];
+  }
+
+  /** A LINE, CIRCLE or TEXT the file does not have yet. */
+  addedEntity(e: DxfEntity): void {
+    const sub = (s: string): Pair[] => (this.r12 ? [] : [[100, s]]);
+    const head = (subclass: string): Pair[] => [
+      [0, e.type],
+      ...this.handlePairs(this.modelSpace()),
+      ...sub("AcDbEntity"),
+      [8, e.layer],
+      ...sub(subclass),
+    ];
+    switch (e.type) {
+      case "LINE":
+        this.newEntities.push(...head("AcDbLine"), ...point(10, e.start), ...point(11, e.end));
+        return;
+      case "CIRCLE":
+        this.newEntities.push(...head("AcDbCircle"), ...point(10, e.center), [
+          40,
+          formatNumber(e.radius),
+        ]);
+        return;
+      case "TEXT":
+        this.newEntities.push(
+          ...head("AcDbText"),
+          ...point(10, e.insert),
+          [40, formatNumber(e.height)],
+          [1, e.text],
+          ...((e.rotation !== 0 ? [[50, formatNumber(e.rotation)]] : []) as Pair[]),
+          [7, e.style],
+          // The second subclass holds the alignment, which is the default (left, baseline).
+          ...sub("AcDbText"),
+        );
+        return;
+      default:
+        throw new EditError(`${e.type} ${e.handle}: this kind of entity cannot be added`);
+    }
+  }
 
   /** All splices: edits, new records, and $HANDSEED moved on. */
   finish(): Splice[] {
