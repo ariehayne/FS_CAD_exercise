@@ -161,21 +161,24 @@ describe.each(FILES)("saving dimensions: %s", (name) => {
     expect(saveDxf(bytes, [])).toEqual(bytes);
   });
 
-  it.skipIf(!r12)("writes R12 records without subclass markers or owners", () => {
-    const tail = text.slice(text.lastIndexOf("DIMENSION"));
-    expect(tail).not.toContain("AcDb");
-    expect(tail).not.toMatch(/\n330\r?\n/);
-    // The attachment point (71) is a DXF2000 code.
-    expect(tail).not.toMatch(/\n 71\r?\n/);
-  });
+  // Format-specific checks: each exists only for the file in that format.
+  if (r12)
+    it("writes R12 records without subclass markers or owners", () => {
+      const tail = text.slice(text.lastIndexOf("DIMENSION"));
+      expect(tail).not.toContain("AcDb");
+      expect(tail).not.toMatch(/\n330\r?\n/);
+      // The attachment point (71) is a DXF2000 code.
+      expect(tail).not.toMatch(/\n 71\r?\n/);
+    });
 
-  it.skipIf(r12)("writes a block record for each new block", () => {
-    for (const d of savedDims.slice(-2)) {
-      expect(text).toMatch(
-        new RegExp(`BLOCK_RECORD[\\s\\S]{0,200}\\n  2\\r?\\n\\${d.block}\\r?\\n`),
-      );
-    }
-  });
+  if (!r12)
+    it("writes a block record for each new block", () => {
+      for (const d of savedDims.slice(-2)) {
+        expect(text).toMatch(
+          new RegExp(`BLOCK_RECORD[\\s\\S]{0,200}\\n  2\\r?\\n\\${d.block}\\r?\\n`),
+        );
+      }
+    });
 
   it.skipIf(!existsSync(".venv/bin/python"))("opens in ezdxf without audit errors", () => {
     const dir = mkdtempSync(join(tmpdir(), "dims-"));

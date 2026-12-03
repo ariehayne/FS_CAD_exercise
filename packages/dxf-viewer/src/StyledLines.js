@@ -169,8 +169,17 @@ export function StyledLineShaders(convertToSrgb) {
                     if (min(d, patternLength - d) <= dotHalf) {
                         return true;
                     }
-                } else if (e > 0.0 && s >= pos && s < pos + e) {
-                    return true;
+                } else if (e > 0.0) {
+                    if (s >= pos && s < pos + e) {
+                        return true;
+                    }
+                    /* A dash shorter than a dot (e.g. QCAD's DOT, 0.1 long) is drawn as one. */
+                    if (e < 2.0 * dotHalf) {
+                        float d = abs(s - (pos + e * 0.5));
+                        if (min(d, patternLength - d) <= dotHalf) {
+                            return true;
+                        }
+                    }
                 }
                 pos += abs(e);
             }

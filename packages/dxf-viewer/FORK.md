@@ -49,7 +49,9 @@ shows exactly what the fork changed. Each change is listed below.
   instanced blocks is also drawn as instanced segment quads with round caps
   and joins. Lineweights are in screen pixels (96 per inch, at least one
   device pixel), as AutoCAD shows them in model space; dash patterns are in
-  drawing units, computed per fragment from the distance along the entity.
+  drawing units, computed per fragment from the distance along the entity;
+  a dot (a 0 element, or a dash shorter than the line is wide, as in QCAD's
+  DOT) is drawn the width of the line, at least one pixel.
   Options `lineWeights` / `lineTypes` and `SetLineStyles()` switch them
   without reloading (both off: upstream's one-pixel lines). The segment
   buffers are hidden together with the plain ones by `SetEntityHidden`.
