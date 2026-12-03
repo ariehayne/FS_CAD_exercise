@@ -63,6 +63,17 @@ describe("generated Hebrew and mixed-language files", () => {
     expect(raw.toString("latin1")).toContain("ANSI_1255");
     expect(raw.includes(iconv.encode("שלום עולם", "cp1255"))).toBe(true);
     expect(raw.includes(Buffer.from("שלום", "utf8"))).toBe(false);
+    // Characters missing from cp1255 use real DXF escapes, never Python's \xNN.
+    expect(raw.includes(Buffer.from("%%c50 "))).toBe(true);
+    expect(raw.includes(Buffer.from("\\U+230050"))).toBe(true);
+    expect(raw.includes(Buffer.from("\\x"))).toBe(false);
+  });
+
+  it("include standard MTEXT codes and codes that do not exist", () => {
+    const s = utf8("hebrew_mtext_format.dxf");
+    expect(s).toContain("{\\fArial|b1|i1|c177|p34;מודגש ונטוי}");
+    expect(s).toContain("\\Q15;");
+    expect(s).toContain("לפני \\Z5;אחרי \\Kfoo;סוף 123");
   });
 
   it("damage edge_cases.dxf in every documented way", () => {
@@ -70,8 +81,10 @@ describe("generated Hebrew and mixed-language files", () => {
     expect(s.startsWith("999\n")).toBe(true);
     expect(s).toContain("\nnot-a-number\n");
     expect(s).toContain(" 40\n-2.5\n");
+    expect(s).toContain(" 40\n0.0\n");
+    expect(s).toContain("999\ncomment between entities\n  0\nARC\n");
     expect(s).toContain("\nMY_CUSTOM_ENTITY\n");
-    expect(s).toMatch(/\n0 {2}\nLINE\n5 {2}\n/); // left-padded group codes
+    expect(s).toMatch(/\n0 {2}\nLINE\n5 {2}\n/); // right-padded group codes
     expect(s).toMatch(/\n {2}0\nLINE\n330\n/); // LINE with its handle removed
   });
 });

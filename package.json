@@ -15,7 +15,7 @@
     "typecheck": "tsc -p . && npm run typecheck --workspaces --if-present",
     "setup:py": "python3 -m venv .venv && .venv/bin/pip install -r scripts/requirements.txt",
     "fixtures:fetch": "./scripts/fetch_fixtures.sh",
-    "fixtures:make": ".venv/bin/python scripts/make_fixtures.py",
+    "fixtures:make": "PYTHONHASHSEED=0 .venv/bin/python scripts/make_fixtures.py",
     "fixtures:check": ".venv/bin/python scripts/check_fixtures.py"
   },
   "engines": {

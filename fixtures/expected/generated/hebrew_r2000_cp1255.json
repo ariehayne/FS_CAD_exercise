@@ -1,7 +1,7 @@
 {
   "file": "generated/hebrew_r2000_cp1255.dxf",
-  "sha256": "9dd809b69010b57697f42c1e7dc4524a5e92c79837b17062706e09d8bb89ce6b",
-  "size": 37456,
+  "sha256": "5a78b1dd5f248b8b0f99591d16caa97bd6268d9c537c76de38713e1bf0102b3a",
+  "size": 37474,
   "lineEnding": "LF",
   "readable": true,
   "reader": "ezdxf",

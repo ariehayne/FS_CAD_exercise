@@ -5,18 +5,24 @@ Run:  .venv/bin/python scripts/make_fixtures.py
 Every text sample is written twice, as TEXT (left column) and MTEXT (right
 column), with a small cross on layer MARKERS at each insertion point so you
 can check alignment by eye. Output is deterministic: ezdxf is told to write
-fixed dates and GUIDs, so re-running gives byte-identical files.
+fixed dates and GUIDs, and the script re-runs itself with PYTHONHASHSEED=0
+because ezdxf's CLASSES section order depends on Python's string hashing.
 """
 
 from __future__ import annotations
 
+import os
 import re
+import sys
 from pathlib import Path
 
 import ezdxf
 from ezdxf.enums import MTextEntityAlignment, TextEntityAlignment
 
 ezdxf.options.write_fixed_meta_data_for_testing = True
+
+if __name__ == "__main__" and os.environ.get("PYTHONHASHSEED") != "0":
+    os.execve(sys.executable, [sys.executable, *sys.argv], {**os.environ, "PYTHONHASHSEED": "0"})
 
 OUT = Path(__file__).resolve().parent.parent / "fixtures" / "generated"
 
@@ -103,8 +109,13 @@ def hebrew_mtext_format() -> None:
         # (plain TEXT version, MTEXT version with codes)
         ("שורה ראשונה / שורה שנייה", r"שורה ראשונה\Pשורה שנייה\Pשורה 3 – Line 3"),
         ("כותרת גדולה", r"{\H2x;כותרת גדולה}\Pטקסט רגיל"),
-        ("מודגש ונטוי", r"{\fArial|b1|i0|c177|p34;מודגש} רגיל {\fArial|b0|i1|c177|p34;נטוי}"),
-        ("קודים לא מוכרים", r"\C1;אדום\C256; \Lקו תחתון\l \Q15;נטייה \T1.5;רווח \W0.8;צר"),
+        ("מודגש ונטוי", r"{\fArial|b1|i0|c177|p34;מודגש} רגיל {\fArial|b0|i1|c177|p34;נטוי}"
+                        r" {\fArial|b1|i1|c177|p34;מודגש ונטוי}"),
+        # Standard codes a renderer may choose to ignore: colour, underline,
+        # oblique, tracking, width. None of them may show up as raw text.
+        ("קודים רגילים", r"\C1;אדום\C256; \Lקו תחתון\l \Q15;נטייה \T1.5;רווח \W0.8;צר"),
+        # Codes that do not exist in MTEXT at all; they must be hidden too.
+        ("קודים לא מוכרים", r"לפני \Z5;אחרי \Kfoo;סוף 123"),
         ("שבר 1/2", r"שבר \S1/2; ו-\S3#4; מ״מ"),
         ("גובה מוחלט", r"{\H5;גבוה} {\H2;נמוך} Mixed 123"),
     ]
@@ -151,13 +162,16 @@ def hebrew_r2000_cp1255() -> None:
     """Older DXF (R2000) stored in the Windows Hebrew code page, not UTF-8.
 
     Before R2007, DXF text is in the code page named by $DWGCODEPAGE. Real
-    Israeli drawings often use ANSI_1255. Characters outside cp1255 are
-    written as \\U+XXXX escapes by ezdxf.
+    Israeli drawings often use ANSI_1255. A character missing from cp1255
+    must be written as a \\U+XXXX escape. ezdxf does that only for code
+    points above U+00FF (it writes Python-style \\xNN below that, which is
+    not DXF), so this file avoids such characters: the diameter sign is
+    given as the AutoCAD code %%c and as U+2300, which becomes \\U+2300.
     """
     doc = new_doc("R2000")
     doc.encoding = "cp1255"
     msp = doc.modelspace()
-    for i, s in enumerate(["שלום עולם", "קומה 3 – Level 3", "שטח: 25.5 מ״ר", "Ø50 קוטר"]):
+    for i, s in enumerate(["שלום עולם", "קומה 3 – Level 3", "שטח: 25.5 מ״ר", "%%c50 קוטר ⌀50"]):
         add_pair(msp, i, s)
     save(doc, "hebrew_r2000_cp1255.dxf")
 
@@ -220,7 +234,7 @@ def edge_cases() -> None:
       3. A CIRCLE whose X value is not a number.
       4. A CIRCLE with radius 0 and one with a negative radius.
       5. An unknown entity type (MY_CUSTOM_ENTITY).
-      6. A LINE whose group codes are left-aligned with trailing spaces.
+      6. A LINE whose group codes are right-padded ("0  " instead of "  0").
     Unsupported but valid types (LWPOLYLINE, SPLINE, ELLIPSE, HATCH, POINT,
     INSERT) must be skipped by our parser and survive save unchanged.
     """

@@ -31,15 +31,16 @@ Line endings: CRLF in QCAD `bracket`, `flange`, `calibration`, CadZinho `dim_ang
 ## Generated files (`generated/`)
 
 Made by `.venv/bin/python scripts/make_fixtures.py` (ezdxf pinned in `scripts/requirements.txt`).
-Output is deterministic: fixed dates and GUIDs, so re-running gives identical bytes.
+Output is deterministic: fixed dates and GUIDs, and a fixed `PYTHONHASHSEED` (ezdxf's CLASSES order
+depends on it), so re-running gives identical bytes.
 Every sample appears as TEXT (left) and MTEXT (right), with a red cross at each insertion point.
 
 | File | What it tests |
 |---|---|
 | `hebrew_basic.dxf` | Hebrew alone, including geresh/gershayim (`ממ״ד`) |
 | `hebrew_mixed.dxf` | Hebrew with numbers, Latin, units, dates, negatives, parentheses, quotes |
-| `hebrew_mtext_format.dxf` | Hebrew with `\P`, `\H`, `\f…\|b1\|i1`, unknown codes, stacked fractions; all 72/73 TEXT alignments; ALIGNED/FIT; rotation fan |
-| `hebrew_r2000_cp1255.dxf` | R2000 file in the Windows Hebrew code page (`$DWGCODEPAGE = ANSI_1255`), **not UTF-8** |
+| `hebrew_mtext_format.dxf` | Hebrew with `\P`, `\H`, bold/italic `\f…\|b1\|i0`/`\|b0\|i1`/`\|b1\|i1`, standard codes a renderer may ignore (`\C \L \Q \T \W`), codes that do not exist (`\Z5;`, `\Kfoo;`), stacked fractions; all 72/73 TEXT alignments; ALIGNED/FIT; rotation fan |
+| `hebrew_r2000_cp1255.dxf` | R2000 file in the Windows Hebrew code page (`$DWGCODEPAGE = ANSI_1255`), **not UTF-8**; the diameter sign appears as `%%c` and as the escape `\U+2300` |
 | `multilang_mixed.dxf` | Hebrew + Arabic + Latin on one line, Cyrillic, Greek, CJK, Devanagari, Thai, emoji, technical symbols |
 | `missing_font.dxf` | STYLE entries pointing at TTF/SHX fonts that do not exist (fallback + "missing fonts" list) |
-| `edge_cases.dxf` | Deliberately damaged: 999 comments, LINE without handle, non-numeric coordinate, zero and negative radius, unknown entity type, left-padded group codes; plus unsupported types (LWPOLYLINE, SPLINE, ELLIPSE, HATCH, POINT, INSERT). ezdxf itself refuses this file. |
+| `edge_cases.dxf` | Deliberately damaged: 999 comments, LINE without handle, non-numeric coordinate, zero and negative radius, unknown entity type, right-padded group codes (`0  `); plus unsupported types (LWPOLYLINE, SPLINE, ELLIPSE, HATCH, POINT, INSERT). ezdxf itself refuses this file. |

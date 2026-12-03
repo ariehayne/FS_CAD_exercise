@@ -1,7 +1,7 @@
 {
   "file": "generated/hebrew_mtext_format.dxf",
-  "sha256": "49e89864d264874a35ba13322ce89a8437b78871a86acb10eacf60c9f4f66e40",
-  "size": 69772,
+  "sha256": "30e00bef5375fd10c664ecd2c846f684913e9a606f4ef363c89e7b185b248e5a",
+  "size": 70648,
   "lineEnding": "LF",
   "readable": true,
   "reader": "ezdxf",
@@ -9,9 +9,9 @@
   "encoding": "cp1252",
   "auditErrors": 0,
   "modelspaceCounts": {
-    "LINE": 62,
-    "MTEXT": 14,
-    "TEXT": 29
+    "LINE": 66,
+    "MTEXT": 15,
+    "TEXT": 30
   },
   "entities": [
     {
@@ -211,8 +211,8 @@
     },
     {
       "handle": "B5",
-      "type": "TEXT",
-      "layer": "TEXT"
+      "type": "MTEXT",
+      "layer": "MTEXT"
     },
     {
       "handle": "B6",
@@ -396,8 +396,8 @@
     },
     {
       "handle": "DA",
-      "type": "TEXT",
-      "layer": "TEXT"
+      "type": "LINE",
+      "layer": "MARKERS"
     },
     {
       "handle": "DB",
@@ -406,8 +406,8 @@
     },
     {
       "handle": "DC",
-      "type": "LINE",
-      "layer": "MARKERS"
+      "type": "TEXT",
+      "layer": "TEXT"
     },
     {
       "handle": "DD",
@@ -421,13 +421,13 @@
     },
     {
       "handle": "DF",
-      "type": "LINE",
-      "layer": "MARKERS"
+      "type": "TEXT",
+      "layer": "TEXT"
     },
     {
       "handle": "E0",
-      "type": "LINE",
-      "layer": "MARKERS"
+      "type": "TEXT",
+      "layer": "TEXT"
     },
     {
       "handle": "E1",
@@ -441,33 +441,33 @@
     },
     {
       "handle": "E3",
-      "type": "TEXT",
-      "layer": "TEXT"
+      "type": "LINE",
+      "layer": "MARKERS"
     },
     {
       "handle": "E4",
-      "type": "MTEXT",
-      "layer": "MTEXT"
+      "type": "LINE",
+      "layer": "MARKERS"
     },
     {
       "handle": "E5",
-      "type": "TEXT",
-      "layer": "TEXT"
+      "type": "LINE",
+      "layer": "MARKERS"
     },
     {
       "handle": "E6",
-      "type": "MTEXT",
-      "layer": "MTEXT"
+      "type": "LINE",
+      "layer": "MARKERS"
     },
     {
       "handle": "E7",
-      "type": "TEXT",
-      "layer": "TEXT"
+      "type": "LINE",
+      "layer": "MARKERS"
     },
     {
       "handle": "E8",
-      "type": "MTEXT",
-      "layer": "MTEXT"
+      "type": "LINE",
+      "layer": "MARKERS"
     },
     {
       "handle": "E9",
@@ -521,21 +521,51 @@
     },
     {
       "handle": "F3",
-      "type": "LINE",
-      "layer": "MARKERS"
+      "type": "TEXT",
+      "layer": "TEXT"
     },
     {
       "handle": "F4",
-      "type": "LINE",
-      "layer": "MARKERS"
+      "type": "MTEXT",
+      "layer": "MTEXT"
     },
     {
       "handle": "F5",
+      "type": "TEXT",
+      "layer": "TEXT"
+    },
+    {
+      "handle": "F6",
+      "type": "MTEXT",
+      "layer": "MTEXT"
+    },
+    {
+      "handle": "F7",
+      "type": "TEXT",
+      "layer": "TEXT"
+    },
+    {
+      "handle": "F8",
+      "type": "MTEXT",
+      "layer": "MTEXT"
+    },
+    {
+      "handle": "F9",
       "type": "LINE",
       "layer": "MARKERS"
     },
     {
-      "handle": "F6",
+      "handle": "FA",
+      "type": "LINE",
+      "layer": "MARKERS"
+    },
+    {
+      "handle": "FB",
+      "type": "LINE",
+      "layer": "MARKERS"
+    },
+    {
+      "handle": "FC",
       "type": "LINE",
       "layer": "MARKERS"
     }
