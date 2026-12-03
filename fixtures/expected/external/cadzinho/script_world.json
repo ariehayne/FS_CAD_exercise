@@ -1,0 +1,265 @@
+{
+  "file": "external/cadzinho/script_world.dxf",
+  "sha256": "3ada08fbdd7fdefd637d7968845e66bd1ca10304ff96cb181d69e319ad621f50",
+  "size": 30032,
+  "lineEnding": "CRLF",
+  "readable": true,
+  "reader": "iterdxf",
+  "documentError": "DXFKeyError: 'Normal'",
+  "modelspaceCounts": {
+    "LWPOLYLINE": 45,
+    "TEXT": 50
+  },
+  "entities": [
+    {
+      "handle": "2F",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "31",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "32",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "33",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "34",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "36",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "37",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "38",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "39",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "3A",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "3B",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "3C",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "3D",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "3E",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "3F",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "40",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "41",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "42",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "43",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "44",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "45",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "47",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "48",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "49",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "4C",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "4D",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "4E",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "4F",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "54",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "55",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "56",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "57",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "58",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "59",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "5A",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "5B",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "5C",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "5D",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "5E",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "5F",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "60",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "61",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "62",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "63",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "64",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "9D",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "9E",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "9F",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "A0",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "A1",
+      "type": "TEXT",
+      "layer": "0"
+    }
+  ]
+}

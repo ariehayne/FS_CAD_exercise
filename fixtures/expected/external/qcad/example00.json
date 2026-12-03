@@ -1,0 +1,676 @@
+{
+  "file": "external/qcad/example00.dxf",
+  "sha256": "d6e89c4b74639a488cd5d6384a5aeeebaccafef138cb2a1a8c632cef0cdf1484",
+  "size": 158573,
+  "lineEnding": "LF",
+  "readable": true,
+  "reader": "ezdxf",
+  "dxfversion": "AC1024",
+  "encoding": "cp1252",
+  "auditErrors": 0,
+  "modelspaceCounts": {
+    "ARC": 12,
+    "HATCH": 18,
+    "LINE": 110,
+    "SPLINE": 6
+  },
+  "entities": [
+    {
+      "handle": "5A",
+      "type": "LINE",
+      "layer": "colors"
+    },
+    {
+      "handle": "5B",
+      "type": "LINE",
+      "layer": "colors"
+    },
+    {
+      "handle": "5C",
+      "type": "LINE",
+      "layer": "colors"
+    },
+    {
+      "handle": "5D",
+      "type": "LINE",
+      "layer": "colors"
+    },
+    {
+      "handle": "5E",
+      "type": "LINE",
+      "layer": "colors"
+    },
+    {
+      "handle": "5F",
+      "type": "LINE",
+      "layer": "colors"
+    },
+    {
+      "handle": "60",
+      "type": "LINE",
+      "layer": "colors"
+    },
+    {
+      "handle": "61",
+      "type": "LINE",
+      "layer": "colors"
+    },
+    {
+      "handle": "62",
+      "type": "LINE",
+      "layer": "colors"
+    },
+    {
+      "handle": "63",
+      "type": "LINE",
+      "layer": "widths"
+    },
+    {
+      "handle": "64",
+      "type": "LINE",
+      "layer": "widths"
+    },
+    {
+      "handle": "65",
+      "type": "LINE",
+      "layer": "widths"
+    },
+    {
+      "handle": "66",
+      "type": "LINE",
+      "layer": "widths"
+    },
+    {
+      "handle": "67",
+      "type": "LINE",
+      "layer": "widths"
+    },
+    {
+      "handle": "68",
+      "type": "LINE",
+      "layer": "widths"
+    },
+    {
+      "handle": "69",
+      "type": "LINE",
+      "layer": "widths"
+    },
+    {
+      "handle": "6A",
+      "type": "LINE",
+      "layer": "widths"
+    },
+    {
+      "handle": "6B",
+      "type": "LINE",
+      "layer": "widths"
+    },
+    {
+      "handle": "6C",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "6D",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "6E",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "6F",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "70",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "71",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "72",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "73",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "74",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "75",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "76",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "77",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "78",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "79",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "7A",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "7B",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "7C",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "7D",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "7E",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "7F",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "80",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "81",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "82",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "83",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "84",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "85",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "86",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "87",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "88",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "89",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "8A",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "8B",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "8C",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "8D",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "8E",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "8F",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "90",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "91",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "92",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "93",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "94",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "95",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "96",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "97",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "98",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "99",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "9A",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "9B",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "9C",
+      "type": "LINE",
+      "layer": "styles"
+    },
+    {
+      "handle": "9D",
+      "type": "LINE",
+      "layer": "styles"
+    },
+    {
+      "handle": "9E",
+      "type": "LINE",
+      "layer": "styles"
+    },
+    {
+      "handle": "9F",
+      "type": "LINE",
+      "layer": "styles"
+    },
+    {
+      "handle": "A0",
+      "type": "LINE",
+      "layer": "styles"
+    },
+    {
+      "handle": "A1",
+      "type": "LINE",
+      "layer": "styles"
+    },
+    {
+      "handle": "A2",
+      "type": "LINE",
+      "layer": "styles"
+    },
+    {
+      "handle": "A3",
+      "type": "LINE",
+      "layer": "styles"
+    },
+    {
+      "handle": "A4",
+      "type": "LINE",
+      "layer": "styles"
+    },
+    {
+      "handle": "A5",
+      "type": "LINE",
+      "layer": "styles"
+    },
+    {
+      "handle": "A6",
+      "type": "LINE",
+      "layer": "styles"
+    },
+    {
+      "handle": "A7",
+      "type": "LINE",
+      "layer": "styles"
+    },
+    {
+      "handle": "A8",
+      "type": "LINE",
+      "layer": "styles"
+    },
+    {
+      "handle": "A9",
+      "type": "LINE",
+      "layer": "styles"
+    },
+    {
+      "handle": "AA",
+      "type": "LINE",
+      "layer": "styles"
+    },
+    {
+      "handle": "AB",
+      "type": "LINE",
+      "layer": "styles"
+    },
+    {
+      "handle": "AC",
+      "type": "LINE",
+      "layer": "styles"
+    },
+    {
+      "handle": "AD",
+      "type": "LINE",
+      "layer": "styles"
+    },
+    {
+      "handle": "AE",
+      "type": "LINE",
+      "layer": "styles"
+    },
+    {
+      "handle": "AF",
+      "type": "LINE",
+      "layer": "widths"
+    },
+    {
+      "handle": "B0",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "B1",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "B2",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "B3",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "B4",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "B5",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "B6",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "B7",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "B8",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "B9",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "BA",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "BB",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "BC",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "BD",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "BE",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "BF",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "C0",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "C1",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "C2",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "C3",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "C4",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "C5",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "C6",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "C7",
+      "type": "LINE",
+      "layer": "hatch_cont"
+    },
+    {
+      "handle": "C8",
+      "type": "ARC",
+      "layer": "styles"
+    },
+    {
+      "handle": "C9",
+      "type": "ARC",
+      "layer": "styles"
+    },
+    {
+      "handle": "CA",
+      "type": "ARC",
+      "layer": "styles"
+    },
+    {
+      "handle": "CB",
+      "type": "ARC",
+      "layer": "styles"
+    },
+    {
+      "handle": "CC",
+      "type": "ARC",
+      "layer": "styles"
+    },
+    {
+      "handle": "CD",
+      "type": "ARC",
+      "layer": "styles"
+    },
+    {
+      "handle": "CE",
+      "type": "ARC",
+      "layer": "styles"
+    },
+    {
+      "handle": "CF",
+      "type": "ARC",
+      "layer": "styles"
+    },
+    {
+      "handle": "D0",
+      "type": "ARC",
+      "layer": "styles"
+    },
+    {
+      "handle": "D1",
+      "type": "ARC",
+      "layer": "styles"
+    },
+    {
+      "handle": "D2",
+      "type": "ARC",
+      "layer": "styles"
+    },
+    {
+      "handle": "D3",
+      "type": "ARC",
+      "layer": "styles"
+    }
+  ],
+  "layers": [
+    {
+      "name": "0",
+      "lineweight": 0,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "colors",
+      "lineweight": 100,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "styles",
+      "lineweight": 50,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "widths",
+      "lineweight": 0,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "hatch_cont",
+      "lineweight": 0,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "hatch",
+      "lineweight": 0,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "Defpoints",
+      "lineweight": -3,
+      "linetype": ""
+    }
+  ],
+  "styles": [
+    {
+      "name": "Standard",
+      "font": "txt"
+    },
+    {
+      "name": "QCADDimTextStyle",
+      "font": ""
+    }
+  ]
+}

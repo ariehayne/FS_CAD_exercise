@@ -1,0 +1,31 @@
+{
+  "file": "external/ezdxf/Minimal_DXF_AC1021.dxf",
+  "sha256": "6866a50766e178f19356607ee3d3fe619f9f46cfcd2d7d5969f1077eb675464d",
+  "size": 3041,
+  "lineEnding": "LF",
+  "readable": true,
+  "reader": "ezdxf",
+  "dxfversion": "AC1021",
+  "encoding": "cp1252",
+  "auditErrors": 0,
+  "modelspaceCounts": {},
+  "entities": [],
+  "layers": [
+    {
+      "name": "0",
+      "lineweight": -3,
+      "linetype": "CONTINUOUS"
+    },
+    {
+      "name": "Defpoints",
+      "lineweight": -3,
+      "linetype": ""
+    }
+  ],
+  "styles": [
+    {
+      "name": "Standard",
+      "font": "txt"
+    }
+  ]
+}

@@ -1,0 +1,420 @@
+{
+  "file": "external/qcad/example01.dxf",
+  "sha256": "a816c31d7d9f661c941f6004d2b78861f8ff598b638fed7c8ec9e3fe54276c66",
+  "size": 84540,
+  "lineEnding": "LF",
+  "readable": true,
+  "reader": "ezdxf",
+  "dxfversion": "AC1024",
+  "encoding": "cp1252",
+  "auditErrors": 0,
+  "modelspaceCounts": {
+    "ARC": 1,
+    "DIMENSION": 13,
+    "HATCH": 1,
+    "INSERT": 5,
+    "LEADER": 1,
+    "LINE": 51,
+    "MTEXT": 1
+  },
+  "entities": [
+    {
+      "handle": "6C",
+      "type": "LINE",
+      "layer": "contour"
+    },
+    {
+      "handle": "6D",
+      "type": "LINE",
+      "layer": "construction"
+    },
+    {
+      "handle": "6E",
+      "type": "LINE",
+      "layer": "construction"
+    },
+    {
+      "handle": "6F",
+      "type": "LINE",
+      "layer": "construction"
+    },
+    {
+      "handle": "70",
+      "type": "LINE",
+      "layer": "construction"
+    },
+    {
+      "handle": "71",
+      "type": "LINE",
+      "layer": "construction"
+    },
+    {
+      "handle": "72",
+      "type": "LINE",
+      "layer": "construction"
+    },
+    {
+      "handle": "73",
+      "type": "LINE",
+      "layer": "construction"
+    },
+    {
+      "handle": "74",
+      "type": "LINE",
+      "layer": "contour"
+    },
+    {
+      "handle": "75",
+      "type": "LINE",
+      "layer": "contour"
+    },
+    {
+      "handle": "76",
+      "type": "LINE",
+      "layer": "contour"
+    },
+    {
+      "handle": "77",
+      "type": "LINE",
+      "layer": "contour"
+    },
+    {
+      "handle": "78",
+      "type": "LINE",
+      "layer": "contour"
+    },
+    {
+      "handle": "79",
+      "type": "LINE",
+      "layer": "contour"
+    },
+    {
+      "handle": "7A",
+      "type": "LINE",
+      "layer": "contour"
+    },
+    {
+      "handle": "7B",
+      "type": "LINE",
+      "layer": "contour"
+    },
+    {
+      "handle": "7C",
+      "type": "LINE",
+      "layer": "contour"
+    },
+    {
+      "handle": "7D",
+      "type": "LINE",
+      "layer": "contour"
+    },
+    {
+      "handle": "7E",
+      "type": "LINE",
+      "layer": "contour"
+    },
+    {
+      "handle": "7F",
+      "type": "LINE",
+      "layer": "contour"
+    },
+    {
+      "handle": "80",
+      "type": "LINE",
+      "layer": "contour"
+    },
+    {
+      "handle": "81",
+      "type": "LINE",
+      "layer": "contour"
+    },
+    {
+      "handle": "82",
+      "type": "LINE",
+      "layer": "contour"
+    },
+    {
+      "handle": "83",
+      "type": "LINE",
+      "layer": "contour"
+    },
+    {
+      "handle": "84",
+      "type": "LINE",
+      "layer": "contour"
+    },
+    {
+      "handle": "85",
+      "type": "LINE",
+      "layer": "contour"
+    },
+    {
+      "handle": "86",
+      "type": "LINE",
+      "layer": "hatch_border"
+    },
+    {
+      "handle": "87",
+      "type": "LINE",
+      "layer": "hatch_border"
+    },
+    {
+      "handle": "88",
+      "type": "LINE",
+      "layer": "hatch_border"
+    },
+    {
+      "handle": "89",
+      "type": "LINE",
+      "layer": "hatch_border"
+    },
+    {
+      "handle": "8A",
+      "type": "LINE",
+      "layer": "hatch_border"
+    },
+    {
+      "handle": "8B",
+      "type": "LINE",
+      "layer": "hatch_border"
+    },
+    {
+      "handle": "8C",
+      "type": "LINE",
+      "layer": "hatch_border"
+    },
+    {
+      "handle": "8D",
+      "type": "LINE",
+      "layer": "hatch_border"
+    },
+    {
+      "handle": "8E",
+      "type": "LINE",
+      "layer": "hatch_border"
+    },
+    {
+      "handle": "8F",
+      "type": "LINE",
+      "layer": "hatch_border"
+    },
+    {
+      "handle": "90",
+      "type": "LINE",
+      "layer": "hatch_border"
+    },
+    {
+      "handle": "91",
+      "type": "LINE",
+      "layer": "hatch_border"
+    },
+    {
+      "handle": "92",
+      "type": "LINE",
+      "layer": "hatch_border"
+    },
+    {
+      "handle": "93",
+      "type": "LINE",
+      "layer": "hatch_border"
+    },
+    {
+      "handle": "94",
+      "type": "LINE",
+      "layer": "hatch_border"
+    },
+    {
+      "handle": "95",
+      "type": "DIMENSION",
+      "layer": "dim"
+    },
+    {
+      "handle": "96",
+      "type": "LINE",
+      "layer": "dim"
+    },
+    {
+      "handle": "98",
+      "type": "DIMENSION",
+      "layer": "dim"
+    },
+    {
+      "handle": "99",
+      "type": "DIMENSION",
+      "layer": "dim"
+    },
+    {
+      "handle": "9A",
+      "type": "LINE",
+      "layer": "axes"
+    },
+    {
+      "handle": "9B",
+      "type": "DIMENSION",
+      "layer": "dim"
+    },
+    {
+      "handle": "9C",
+      "type": "DIMENSION",
+      "layer": "dim"
+    },
+    {
+      "handle": "9D",
+      "type": "DIMENSION",
+      "layer": "dim"
+    },
+    {
+      "handle": "9E",
+      "type": "DIMENSION",
+      "layer": "dim"
+    },
+    {
+      "handle": "9F",
+      "type": "DIMENSION",
+      "layer": "dim"
+    },
+    {
+      "handle": "A0",
+      "type": "MTEXT",
+      "layer": "dim"
+    },
+    {
+      "handle": "A1",
+      "type": "DIMENSION",
+      "layer": "dim"
+    },
+    {
+      "handle": "A3",
+      "type": "LINE",
+      "layer": "contour"
+    },
+    {
+      "handle": "A4",
+      "type": "LINE",
+      "layer": "contour"
+    },
+    {
+      "handle": "A5",
+      "type": "LINE",
+      "layer": "contour"
+    },
+    {
+      "handle": "A6",
+      "type": "LINE",
+      "layer": "axes"
+    },
+    {
+      "handle": "A7",
+      "type": "LINE",
+      "layer": "axes"
+    },
+    {
+      "handle": "A8",
+      "type": "LINE",
+      "layer": "dim"
+    },
+    {
+      "handle": "AC",
+      "type": "LINE",
+      "layer": "axes"
+    },
+    {
+      "handle": "AE",
+      "type": "LINE",
+      "layer": "axes"
+    },
+    {
+      "handle": "AF",
+      "type": "DIMENSION",
+      "layer": "dim"
+    },
+    {
+      "handle": "B0",
+      "type": "DIMENSION",
+      "layer": "dim"
+    },
+    {
+      "handle": "B1",
+      "type": "ARC",
+      "layer": "contour"
+    },
+    {
+      "handle": "B2",
+      "type": "DIMENSION",
+      "layer": "dim"
+    },
+    {
+      "handle": "B3",
+      "type": "DIMENSION",
+      "layer": "dim"
+    }
+  ],
+  "layers": [
+    {
+      "name": "0",
+      "lineweight": 0,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "contour",
+      "lineweight": 35,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "construction",
+      "lineweight": 0,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "hatch",
+      "lineweight": 13,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "hatch_border",
+      "lineweight": 0,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "axes",
+      "lineweight": 18,
+      "linetype": "DASHDOT"
+    },
+    {
+      "name": "dim",
+      "lineweight": 13,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "Defpoints",
+      "lineweight": -3,
+      "linetype": "Continuous"
+    }
+  ],
+  "styles": [
+    {
+      "name": "Standard",
+      "font": "txt"
+    },
+    {
+      "name": "textstyle0",
+      "font": "standard"
+    },
+    {
+      "name": "textstyle1",
+      "font": "standard"
+    },
+    {
+      "name": "textstyle2",
+      "font": "standard"
+    },
+    {
+      "name": "textstyle3",
+      "font": "standard"
+    },
+    {
+      "name": "textstyle4",
+      "font": "standard"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "file": "external/ezdxf/mtext_columns_R2018.dxf",
+  "sha256": "51ab94490167ff11a2c154d94e626ac309b36d64ee994915aac53fd89efde60f",
+  "size": 20695,
+  "lineEnding": "LF",
+  "readable": true,
+  "reader": "ezdxf",
+  "dxfversion": "AC1032",
+  "encoding": "cp1252",
+  "auditErrors": 0,
+  "modelspaceCounts": {
+    "MTEXT": 3
+  },
+  "entities": [
+    {
+      "handle": "2D",
+      "type": "MTEXT",
+      "layer": "STATIC"
+    },
+    {
+      "handle": "2E",
+      "type": "MTEXT",
+      "layer": "DYNAMIC"
+    },
+    {
+      "handle": "2F",
+      "type": "MTEXT",
+      "layer": "DYNAMIC"
+    }
+  ],
+  "layers": [
+    {
+      "name": "0",
+      "lineweight": -3,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "Defpoints",
+      "lineweight": -3,
+      "linetype": "Continuous"
+    }
+  ],
+  "styles": [
+    {
+      "name": "Standard",
+      "font": "txt"
+    }
+  ]
+}

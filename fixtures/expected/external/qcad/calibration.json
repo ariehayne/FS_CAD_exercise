@@ -1,0 +1,77 @@
+{
+  "file": "external/qcad/calibration.dxf",
+  "sha256": "052f89afa57820f7c14ecf71adb4935ac98fcef1652f2188e22f95e1b11c6904",
+  "size": 100910,
+  "lineEnding": "CRLF",
+  "readable": true,
+  "reader": "ezdxf",
+  "dxfversion": "AC1027",
+  "encoding": "cp1252",
+  "auditErrors": 0,
+  "modelspaceCounts": {
+    "LWPOLYLINE": 1
+  },
+  "entities": [],
+  "layers": [
+    {
+      "name": "0",
+      "lineweight": 25,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "Defpoints",
+      "lineweight": -3,
+      "linetype": ""
+    }
+  ],
+  "styles": [
+    {
+      "name": "Standard",
+      "font": "txt"
+    },
+    {
+      "name": "textstyle0",
+      "font": "ltypeshp.shx"
+    },
+    {
+      "name": "textstyle1",
+      "font": "ltypeshp.shx"
+    },
+    {
+      "name": "textstyle2",
+      "font": "ltypeshp.shx"
+    },
+    {
+      "name": "textstyle3",
+      "font": "ltypeshp.shx"
+    },
+    {
+      "name": "textstyle4",
+      "font": "ltypeshp.shx"
+    },
+    {
+      "name": "textstyle5",
+      "font": "STANDARD"
+    },
+    {
+      "name": "textstyle6",
+      "font": "ltypeshp.shx"
+    },
+    {
+      "name": "textstyle7",
+      "font": "STANDARD"
+    },
+    {
+      "name": "textstyle8",
+      "font": "qcadshp.shx"
+    },
+    {
+      "name": "textstyle9",
+      "font": "qcadshp.shx"
+    },
+    {
+      "name": "textstyle10",
+      "font": "ltypeshp.shx"
+    }
+  ]
+}

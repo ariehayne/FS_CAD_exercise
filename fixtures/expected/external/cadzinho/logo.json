@@ -1,0 +1,32 @@
+{
+  "file": "external/cadzinho/logo.dxf",
+  "sha256": "07616812b3c7b2c5786b4f9d45daf05883746ca03f8070620e65ec6eb4a899f4",
+  "size": 27386,
+  "lineEnding": "LF",
+  "readable": true,
+  "reader": "iterdxf",
+  "documentError": "DXFKeyError: 'Normal'",
+  "modelspaceCounts": {
+    "HATCH": 6,
+    "INSERT": 3,
+    "LWPOLYLINE": 9,
+    "TEXT": 3
+  },
+  "entities": [
+    {
+      "handle": "2E",
+      "type": "TEXT",
+      "layer": "cz_logo"
+    },
+    {
+      "handle": "35",
+      "type": "TEXT",
+      "layer": "cz_logo"
+    },
+    {
+      "handle": "39",
+      "type": "TEXT",
+      "layer": "cz_logo"
+    }
+  ]
+}

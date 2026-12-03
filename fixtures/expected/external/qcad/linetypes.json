@@ -1,0 +1,445 @@
+{
+  "file": "external/qcad/linetypes.dxf",
+  "sha256": "7f45ac1a1305ea724d1508eae5567840fc132244d5a405288b03b7454227848e",
+  "size": 51936,
+  "lineEnding": "LF",
+  "readable": true,
+  "reader": "ezdxf",
+  "dxfversion": "AC1024",
+  "encoding": "cp1252",
+  "auditErrors": 0,
+  "modelspaceCounts": {
+    "LINE": 42,
+    "LWPOLYLINE": 21,
+    "MTEXT": 21
+  },
+  "entities": [
+    {
+      "handle": "1C",
+      "type": "LINE",
+      "layer": "boxes"
+    },
+    {
+      "handle": "1D",
+      "type": "MTEXT",
+      "layer": "boxes"
+    },
+    {
+      "handle": "1E",
+      "type": "LINE",
+      "layer": "entities"
+    },
+    {
+      "handle": "20",
+      "type": "LINE",
+      "layer": "boxes"
+    },
+    {
+      "handle": "21",
+      "type": "MTEXT",
+      "layer": "boxes"
+    },
+    {
+      "handle": "22",
+      "type": "LINE",
+      "layer": "entities"
+    },
+    {
+      "handle": "24",
+      "type": "LINE",
+      "layer": "boxes"
+    },
+    {
+      "handle": "25",
+      "type": "MTEXT",
+      "layer": "boxes"
+    },
+    {
+      "handle": "26",
+      "type": "LINE",
+      "layer": "entities"
+    },
+    {
+      "handle": "28",
+      "type": "LINE",
+      "layer": "boxes"
+    },
+    {
+      "handle": "29",
+      "type": "MTEXT",
+      "layer": "boxes"
+    },
+    {
+      "handle": "2A",
+      "type": "LINE",
+      "layer": "entities"
+    },
+    {
+      "handle": "2C",
+      "type": "LINE",
+      "layer": "boxes"
+    },
+    {
+      "handle": "2D",
+      "type": "MTEXT",
+      "layer": "boxes"
+    },
+    {
+      "handle": "2E",
+      "type": "LINE",
+      "layer": "entities"
+    },
+    {
+      "handle": "30",
+      "type": "LINE",
+      "layer": "boxes"
+    },
+    {
+      "handle": "31",
+      "type": "MTEXT",
+      "layer": "boxes"
+    },
+    {
+      "handle": "32",
+      "type": "LINE",
+      "layer": "entities"
+    },
+    {
+      "handle": "34",
+      "type": "LINE",
+      "layer": "boxes"
+    },
+    {
+      "handle": "35",
+      "type": "MTEXT",
+      "layer": "boxes"
+    },
+    {
+      "handle": "36",
+      "type": "LINE",
+      "layer": "entities"
+    },
+    {
+      "handle": "38",
+      "type": "LINE",
+      "layer": "boxes"
+    },
+    {
+      "handle": "39",
+      "type": "MTEXT",
+      "layer": "boxes"
+    },
+    {
+      "handle": "3A",
+      "type": "LINE",
+      "layer": "entities"
+    },
+    {
+      "handle": "3C",
+      "type": "LINE",
+      "layer": "boxes"
+    },
+    {
+      "handle": "3D",
+      "type": "MTEXT",
+      "layer": "boxes"
+    },
+    {
+      "handle": "3E",
+      "type": "LINE",
+      "layer": "entities"
+    },
+    {
+      "handle": "40",
+      "type": "LINE",
+      "layer": "boxes"
+    },
+    {
+      "handle": "41",
+      "type": "MTEXT",
+      "layer": "boxes"
+    },
+    {
+      "handle": "42",
+      "type": "LINE",
+      "layer": "entities"
+    },
+    {
+      "handle": "44",
+      "type": "LINE",
+      "layer": "boxes"
+    },
+    {
+      "handle": "45",
+      "type": "MTEXT",
+      "layer": "boxes"
+    },
+    {
+      "handle": "46",
+      "type": "LINE",
+      "layer": "entities"
+    },
+    {
+      "handle": "48",
+      "type": "LINE",
+      "layer": "boxes"
+    },
+    {
+      "handle": "49",
+      "type": "MTEXT",
+      "layer": "boxes"
+    },
+    {
+      "handle": "4A",
+      "type": "LINE",
+      "layer": "entities"
+    },
+    {
+      "handle": "4C",
+      "type": "LINE",
+      "layer": "boxes"
+    },
+    {
+      "handle": "4D",
+      "type": "MTEXT",
+      "layer": "boxes"
+    },
+    {
+      "handle": "4E",
+      "type": "LINE",
+      "layer": "entities"
+    },
+    {
+      "handle": "50",
+      "type": "LINE",
+      "layer": "boxes"
+    },
+    {
+      "handle": "51",
+      "type": "MTEXT",
+      "layer": "boxes"
+    },
+    {
+      "handle": "52",
+      "type": "LINE",
+      "layer": "entities"
+    },
+    {
+      "handle": "54",
+      "type": "LINE",
+      "layer": "boxes"
+    },
+    {
+      "handle": "55",
+      "type": "MTEXT",
+      "layer": "boxes"
+    },
+    {
+      "handle": "56",
+      "type": "LINE",
+      "layer": "entities"
+    },
+    {
+      "handle": "58",
+      "type": "LINE",
+      "layer": "boxes"
+    },
+    {
+      "handle": "59",
+      "type": "MTEXT",
+      "layer": "boxes"
+    },
+    {
+      "handle": "5A",
+      "type": "LINE",
+      "layer": "entities"
+    },
+    {
+      "handle": "5C",
+      "type": "LINE",
+      "layer": "boxes"
+    },
+    {
+      "handle": "5D",
+      "type": "MTEXT",
+      "layer": "boxes"
+    },
+    {
+      "handle": "5E",
+      "type": "LINE",
+      "layer": "entities"
+    },
+    {
+      "handle": "60",
+      "type": "LINE",
+      "layer": "boxes"
+    },
+    {
+      "handle": "61",
+      "type": "MTEXT",
+      "layer": "boxes"
+    },
+    {
+      "handle": "62",
+      "type": "LINE",
+      "layer": "entities"
+    },
+    {
+      "handle": "64",
+      "type": "LINE",
+      "layer": "boxes"
+    },
+    {
+      "handle": "65",
+      "type": "MTEXT",
+      "layer": "boxes"
+    },
+    {
+      "handle": "66",
+      "type": "LINE",
+      "layer": "entities"
+    },
+    {
+      "handle": "68",
+      "type": "LINE",
+      "layer": "boxes"
+    },
+    {
+      "handle": "69",
+      "type": "MTEXT",
+      "layer": "boxes"
+    },
+    {
+      "handle": "6A",
+      "type": "LINE",
+      "layer": "entities"
+    },
+    {
+      "handle": "6C",
+      "type": "LINE",
+      "layer": "boxes"
+    },
+    {
+      "handle": "6D",
+      "type": "MTEXT",
+      "layer": "boxes"
+    },
+    {
+      "handle": "6E",
+      "type": "LINE",
+      "layer": "entities"
+    }
+  ],
+  "layers": [
+    {
+      "name": "0",
+      "lineweight": 25,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "boxes",
+      "lineweight": -3,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "entities",
+      "lineweight": 100,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "Defpoints",
+      "lineweight": -3,
+      "linetype": ""
+    }
+  ],
+  "styles": [
+    {
+      "name": "Standard",
+      "font": "txt"
+    },
+    {
+      "name": "textstyle0",
+      "font": ""
+    },
+    {
+      "name": "textstyle1",
+      "font": ""
+    },
+    {
+      "name": "textstyle2",
+      "font": ""
+    },
+    {
+      "name": "textstyle3",
+      "font": ""
+    },
+    {
+      "name": "textstyle4",
+      "font": ""
+    },
+    {
+      "name": "textstyle5",
+      "font": ""
+    },
+    {
+      "name": "textstyle6",
+      "font": ""
+    },
+    {
+      "name": "textstyle7",
+      "font": ""
+    },
+    {
+      "name": "textstyle8",
+      "font": ""
+    },
+    {
+      "name": "textstyle9",
+      "font": ""
+    },
+    {
+      "name": "textstyle10",
+      "font": ""
+    },
+    {
+      "name": "textstyle11",
+      "font": ""
+    },
+    {
+      "name": "textstyle12",
+      "font": ""
+    },
+    {
+      "name": "textstyle13",
+      "font": ""
+    },
+    {
+      "name": "textstyle14",
+      "font": ""
+    },
+    {
+      "name": "textstyle15",
+      "font": ""
+    },
+    {
+      "name": "textstyle16",
+      "font": ""
+    },
+    {
+      "name": "textstyle17",
+      "font": ""
+    },
+    {
+      "name": "textstyle18",
+      "font": ""
+    },
+    {
+      "name": "textstyle19",
+      "font": ""
+    },
+    {
+      "name": "textstyle20",
+      "font": ""
+    }
+  ]
+}

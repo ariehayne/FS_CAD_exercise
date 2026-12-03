@@ -1,0 +1,499 @@
+{
+  "file": "external/qcad/bracket.dxf",
+  "sha256": "37cf21ab8141ce8d407595ce704aaae614f2946213886dfa70e085e7b7cd89b5",
+  "size": 170056,
+  "lineEnding": "CRLF",
+  "readable": true,
+  "reader": "ezdxf",
+  "dxfversion": "AC1027",
+  "encoding": "cp1252",
+  "auditErrors": 0,
+  "modelspaceCounts": {
+    "ARC": 3,
+    "CIRCLE": 8,
+    "HATCH": 5,
+    "LEADER": 2,
+    "LINE": 65,
+    "TEXT": 3
+  },
+  "entities": [
+    {
+      "handle": "524F",
+      "type": "LINE",
+      "layer": "Visible"
+    },
+    {
+      "handle": "5250",
+      "type": "LINE",
+      "layer": "Visible"
+    },
+    {
+      "handle": "5251",
+      "type": "LINE",
+      "layer": "Visible"
+    },
+    {
+      "handle": "5252",
+      "type": "LINE",
+      "layer": "Visible"
+    },
+    {
+      "handle": "5259",
+      "type": "LINE",
+      "layer": "Center"
+    },
+    {
+      "handle": "525A",
+      "type": "LINE",
+      "layer": "Center"
+    },
+    {
+      "handle": "53AC",
+      "type": "LINE",
+      "layer": "Center"
+    },
+    {
+      "handle": "5656",
+      "type": "LINE",
+      "layer": "Center"
+    },
+    {
+      "handle": "5657",
+      "type": "LINE",
+      "layer": "Center"
+    },
+    {
+      "handle": "5658",
+      "type": "LINE",
+      "layer": "Center"
+    },
+    {
+      "handle": "5659",
+      "type": "LINE",
+      "layer": "Center"
+    },
+    {
+      "handle": "565A",
+      "type": "LINE",
+      "layer": "Center"
+    },
+    {
+      "handle": "565B",
+      "type": "LINE",
+      "layer": "Center"
+    },
+    {
+      "handle": "527A",
+      "type": "LINE",
+      "layer": "Invisible"
+    },
+    {
+      "handle": "527B",
+      "type": "LINE",
+      "layer": "Invisible"
+    },
+    {
+      "handle": "5279",
+      "type": "LINE",
+      "layer": "Invisible"
+    },
+    {
+      "handle": "53AE",
+      "type": "LINE",
+      "layer": "Visible"
+    },
+    {
+      "handle": "5278",
+      "type": "LINE",
+      "layer": "Invisible"
+    },
+    {
+      "handle": "53B0",
+      "type": "LINE",
+      "layer": "Visible"
+    },
+    {
+      "handle": "53F8",
+      "type": "LINE",
+      "layer": "Center"
+    },
+    {
+      "handle": "5263",
+      "type": "CIRCLE",
+      "layer": "Visible"
+    },
+    {
+      "handle": "53CF",
+      "type": "ARC",
+      "layer": "Visible"
+    },
+    {
+      "handle": "5266",
+      "type": "LINE",
+      "layer": "Visible"
+    },
+    {
+      "handle": "526F",
+      "type": "LINE",
+      "layer": "Invisible"
+    },
+    {
+      "handle": "5271",
+      "type": "LINE",
+      "layer": "Invisible"
+    },
+    {
+      "handle": "5275",
+      "type": "LINE",
+      "layer": "Invisible"
+    },
+    {
+      "handle": "53B2",
+      "type": "LINE",
+      "layer": "Visible"
+    },
+    {
+      "handle": "5276",
+      "type": "LINE",
+      "layer": "Invisible"
+    },
+    {
+      "handle": "53B4",
+      "type": "LINE",
+      "layer": "Visible"
+    },
+    {
+      "handle": "5273",
+      "type": "LINE",
+      "layer": "Invisible"
+    },
+    {
+      "handle": "5277",
+      "type": "LINE",
+      "layer": "Invisible"
+    },
+    {
+      "handle": "53B6",
+      "type": "LINE",
+      "layer": "Visible"
+    },
+    {
+      "handle": "527C",
+      "type": "LINE",
+      "layer": "Center"
+    },
+    {
+      "handle": "5281",
+      "type": "LINE",
+      "layer": "Visible"
+    },
+    {
+      "handle": "5282",
+      "type": "CIRCLE",
+      "layer": "Visible"
+    },
+    {
+      "handle": "53F3",
+      "type": "LINE",
+      "layer": "Visible"
+    },
+    {
+      "handle": "53B9",
+      "type": "LINE",
+      "layer": "Visible"
+    },
+    {
+      "handle": "53BA",
+      "type": "LINE",
+      "layer": "Visible"
+    },
+    {
+      "handle": "565C",
+      "type": "LINE",
+      "layer": "Visible"
+    },
+    {
+      "handle": "565D",
+      "type": "LINE",
+      "layer": "Visible"
+    },
+    {
+      "handle": "53BB",
+      "type": "LINE",
+      "layer": "Visible"
+    },
+    {
+      "handle": "53BC",
+      "type": "LINE",
+      "layer": "Visible"
+    },
+    {
+      "handle": "53BD",
+      "type": "LINE",
+      "layer": "Visible"
+    },
+    {
+      "handle": "53BE",
+      "type": "LINE",
+      "layer": "Visible"
+    },
+    {
+      "handle": "53BF",
+      "type": "LINE",
+      "layer": "Visible"
+    },
+    {
+      "handle": "53C0",
+      "type": "LINE",
+      "layer": "Visible"
+    },
+    {
+      "handle": "53C1",
+      "type": "LINE",
+      "layer": "Visible"
+    },
+    {
+      "handle": "53C2",
+      "type": "LINE",
+      "layer": "Visible"
+    },
+    {
+      "handle": "53C3",
+      "type": "LINE",
+      "layer": "Visible"
+    },
+    {
+      "handle": "53C7",
+      "type": "LINE",
+      "layer": "Center"
+    },
+    {
+      "handle": "565E",
+      "type": "LINE",
+      "layer": "Visible"
+    },
+    {
+      "handle": "565F",
+      "type": "LINE",
+      "layer": "Visible"
+    },
+    {
+      "handle": "53CC",
+      "type": "ARC",
+      "layer": "Visible"
+    },
+    {
+      "handle": "53CD",
+      "type": "ARC",
+      "layer": "Visible"
+    },
+    {
+      "handle": "5660",
+      "type": "LINE",
+      "layer": "Center"
+    },
+    {
+      "handle": "5661",
+      "type": "LINE",
+      "layer": "Visible"
+    },
+    {
+      "handle": "5662",
+      "type": "LINE",
+      "layer": "Visible"
+    },
+    {
+      "handle": "5663",
+      "type": "LINE",
+      "layer": "Invisible"
+    },
+    {
+      "handle": "5664",
+      "type": "LINE",
+      "layer": "Visible"
+    },
+    {
+      "handle": "5665",
+      "type": "LINE",
+      "layer": "Invisible"
+    },
+    {
+      "handle": "5666",
+      "type": "LINE",
+      "layer": "Visible"
+    },
+    {
+      "handle": "5667",
+      "type": "CIRCLE",
+      "layer": "Visible"
+    },
+    {
+      "handle": "5668",
+      "type": "CIRCLE",
+      "layer": "Visible"
+    },
+    {
+      "handle": "5669",
+      "type": "CIRCLE",
+      "layer": "Visible"
+    },
+    {
+      "handle": "566A",
+      "type": "CIRCLE",
+      "layer": "Visible"
+    },
+    {
+      "handle": "566B",
+      "type": "CIRCLE",
+      "layer": "Visible"
+    },
+    {
+      "handle": "566C",
+      "type": "CIRCLE",
+      "layer": "Visible"
+    },
+    {
+      "handle": "566D",
+      "type": "LINE",
+      "layer": "Invisible"
+    },
+    {
+      "handle": "566E",
+      "type": "LINE",
+      "layer": "Invisible"
+    },
+    {
+      "handle": "566F",
+      "type": "LINE",
+      "layer": "Invisible"
+    },
+    {
+      "handle": "53FB",
+      "type": "LINE",
+      "layer": "Cut"
+    },
+    {
+      "handle": "5400",
+      "type": "LINE",
+      "layer": "Cut"
+    },
+    {
+      "handle": "5401",
+      "type": "LINE",
+      "layer": "Cut"
+    },
+    {
+      "handle": "5402",
+      "type": "LINE",
+      "layer": "Cut"
+    },
+    {
+      "handle": "5403",
+      "type": "LINE",
+      "layer": "Cut"
+    },
+    {
+      "handle": "5404",
+      "type": "LINE",
+      "layer": "Cut"
+    },
+    {
+      "handle": "5508",
+      "type": "TEXT",
+      "layer": "Dimensions"
+    },
+    {
+      "handle": "5509",
+      "type": "TEXT",
+      "layer": "Dimensions"
+    },
+    {
+      "handle": "550B",
+      "type": "TEXT",
+      "layer": "Dimensions"
+    }
+  ],
+  "layers": [
+    {
+      "name": "0",
+      "lineweight": 25,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "Border",
+      "lineweight": 25,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "Center",
+      "lineweight": 13,
+      "linetype": "DASHDOT"
+    },
+    {
+      "name": "Cut",
+      "lineweight": 25,
+      "linetype": "DASHDOT"
+    },
+    {
+      "name": "Dimensions",
+      "lineweight": 18,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "Hatch",
+      "lineweight": 13,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "Invisible",
+      "lineweight": 13,
+      "linetype": "DASHED"
+    },
+    {
+      "name": "Title",
+      "lineweight": 25,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "Viewports",
+      "lineweight": 50,
+      "linetype": "DASHED"
+    },
+    {
+      "name": "Visible",
+      "lineweight": 25,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "Defpoints",
+      "lineweight": -3,
+      "linetype": ""
+    }
+  ],
+  "styles": [
+    {
+      "name": "Standard",
+      "font": "txt"
+    },
+    {
+      "name": "textstyle0",
+      "font": "STANDARD"
+    },
+    {
+      "name": "textstyle1",
+      "font": "ltypeshp.shx"
+    },
+    {
+      "name": "textstyle2",
+      "font": "qcadshp.shx"
+    },
+    {
+      "name": "textstyle3",
+      "font": "Arial.ttf"
+    },
+    {
+      "name": "textstyle4",
+      "font": ""
+    }
+  ]
+}

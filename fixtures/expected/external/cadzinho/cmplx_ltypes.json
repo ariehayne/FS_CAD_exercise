@@ -1,0 +1,57 @@
+{
+  "file": "external/cadzinho/cmplx_ltypes.dxf",
+  "sha256": "9749e51bc6c8052f4d18aab941d3acbf38a2c468d5ef6395cd46c4067d36572f",
+  "size": 15872,
+  "lineEnding": "LF",
+  "readable": true,
+  "reader": "iterdxf",
+  "documentError": "DXFKeyError: 'Normal'",
+  "modelspaceCounts": {
+    "ELLIPSE": 8,
+    "LINE": 8,
+    "LWPOLYLINE": 8,
+    "SPLINE": 8
+  },
+  "entities": [
+    {
+      "handle": "2E",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "32",
+      "type": "LINE",
+      "layer": "fence0"
+    },
+    {
+      "handle": "36",
+      "type": "LINE",
+      "layer": "fence_x"
+    },
+    {
+      "handle": "3A",
+      "type": "LINE",
+      "layer": "fence_sq"
+    },
+    {
+      "handle": "3E",
+      "type": "LINE",
+      "layer": "bat"
+    },
+    {
+      "handle": "42",
+      "type": "LINE",
+      "layer": "tracks"
+    },
+    {
+      "handle": "46",
+      "type": "LINE",
+      "layer": "zigzag"
+    },
+    {
+      "handle": "4A",
+      "type": "LINE",
+      "layer": "gas"
+    }
+  ]
+}

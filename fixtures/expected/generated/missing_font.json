@@ -1,0 +1,291 @@
+{
+  "file": "generated/missing_font.dxf",
+  "sha256": "309578ff8e2a95d82c9a965755d8323070b85182049c06b0962293c8e3c23f51",
+  "size": 58880,
+  "lineEnding": "LF",
+  "readable": true,
+  "reader": "ezdxf",
+  "dxfversion": "AC1032",
+  "encoding": "cp1252",
+  "auditErrors": 0,
+  "modelspaceCounts": {
+    "LINE": 16,
+    "MTEXT": 4,
+    "TEXT": 4
+  },
+  "entities": [
+    {
+      "handle": "92",
+      "type": "TEXT",
+      "layer": "TEXT"
+    },
+    {
+      "handle": "93",
+      "type": "LINE",
+      "layer": "MARKERS"
+    },
+    {
+      "handle": "94",
+      "type": "LINE",
+      "layer": "MARKERS"
+    },
+    {
+      "handle": "95",
+      "type": "MTEXT",
+      "layer": "MTEXT"
+    },
+    {
+      "handle": "96",
+      "type": "LINE",
+      "layer": "MARKERS"
+    },
+    {
+      "handle": "97",
+      "type": "LINE",
+      "layer": "MARKERS"
+    },
+    {
+      "handle": "98",
+      "type": "TEXT",
+      "layer": "TEXT"
+    },
+    {
+      "handle": "99",
+      "type": "LINE",
+      "layer": "MARKERS"
+    },
+    {
+      "handle": "9A",
+      "type": "LINE",
+      "layer": "MARKERS"
+    },
+    {
+      "handle": "9B",
+      "type": "MTEXT",
+      "layer": "MTEXT"
+    },
+    {
+      "handle": "9C",
+      "type": "LINE",
+      "layer": "MARKERS"
+    },
+    {
+      "handle": "9D",
+      "type": "LINE",
+      "layer": "MARKERS"
+    },
+    {
+      "handle": "9E",
+      "type": "TEXT",
+      "layer": "TEXT"
+    },
+    {
+      "handle": "9F",
+      "type": "LINE",
+      "layer": "MARKERS"
+    },
+    {
+      "handle": "A0",
+      "type": "LINE",
+      "layer": "MARKERS"
+    },
+    {
+      "handle": "A1",
+      "type": "MTEXT",
+      "layer": "MTEXT"
+    },
+    {
+      "handle": "A2",
+      "type": "LINE",
+      "layer": "MARKERS"
+    },
+    {
+      "handle": "A3",
+      "type": "LINE",
+      "layer": "MARKERS"
+    },
+    {
+      "handle": "A4",
+      "type": "TEXT",
+      "layer": "TEXT"
+    },
+    {
+      "handle": "A5",
+      "type": "LINE",
+      "layer": "MARKERS"
+    },
+    {
+      "handle": "A6",
+      "type": "LINE",
+      "layer": "MARKERS"
+    },
+    {
+      "handle": "A7",
+      "type": "MTEXT",
+      "layer": "MTEXT"
+    },
+    {
+      "handle": "A8",
+      "type": "LINE",
+      "layer": "MARKERS"
+    },
+    {
+      "handle": "A9",
+      "type": "LINE",
+      "layer": "MARKERS"
+    }
+  ],
+  "layers": [
+    {
+      "name": "0",
+      "lineweight": -3,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "Defpoints",
+      "lineweight": -3,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "TEXT",
+      "lineweight": -3,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "MTEXT",
+      "lineweight": -3,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "MARKERS",
+      "lineweight": -3,
+      "linetype": "Continuous"
+    }
+  ],
+  "styles": [
+    {
+      "name": "Standard",
+      "font": "txt"
+    },
+    {
+      "name": "OpenSans-Light",
+      "font": "OpenSans-Light.ttf"
+    },
+    {
+      "name": "OpenSans-Light-Italic",
+      "font": "OpenSans-LightItalic.ttf"
+    },
+    {
+      "name": "OpenSans",
+      "font": "OpenSans-Regular.ttf"
+    },
+    {
+      "name": "OpenSans-Italic",
+      "font": "OpenSans-Italic.ttf"
+    },
+    {
+      "name": "OpenSans-SemiBold",
+      "font": "OpenSans-SemiBold.ttf"
+    },
+    {
+      "name": "OpenSans-SemiBoldItalic",
+      "font": "OpenSans-SemiBoldItalic.ttf"
+    },
+    {
+      "name": "OpenSans-Bold",
+      "font": "OpenSans-Bold.ttf"
+    },
+    {
+      "name": "OpenSans-BoldItalic",
+      "font": "OpenSans-BoldItalic.ttf"
+    },
+    {
+      "name": "OpenSans-ExtraBold",
+      "font": "OpenSans-ExtraBold.ttf"
+    },
+    {
+      "name": "OpenSans-ExtraBoldItalic",
+      "font": "OpenSans-ExtraBoldItalic.ttf"
+    },
+    {
+      "name": "OpenSansCondensed-Bold",
+      "font": "OpenSansCondensed-Bold.ttf"
+    },
+    {
+      "name": "OpenSansCondensed-Light",
+      "font": "OpenSansCondensed-Light.ttf"
+    },
+    {
+      "name": "OpenSansCondensed-Italic",
+      "font": "OpenSansCondensed-LightItalic.ttf"
+    },
+    {
+      "name": "LiberationSans",
+      "font": "LiberationSans-Regular.ttf"
+    },
+    {
+      "name": "LiberationSans-Bold",
+      "font": "LiberationSans-Bold.ttf"
+    },
+    {
+      "name": "LiberationSans-BoldItalic",
+      "font": "LiberationSans-BoldItalic.ttf"
+    },
+    {
+      "name": "LiberationSans-Italic",
+      "font": "LiberationSans-Italic.ttf"
+    },
+    {
+      "name": "LiberationSerif",
+      "font": "LiberationSerif-Regular.ttf"
+    },
+    {
+      "name": "LiberationSerif-Bold",
+      "font": "LiberationSerif-Bold.ttf"
+    },
+    {
+      "name": "LiberationSerif-BoldItalic",
+      "font": "LiberationSerif-BoldItalic.ttf"
+    },
+    {
+      "name": "LiberationSerif-Italic",
+      "font": "LiberationSerif-Italic.ttf"
+    },
+    {
+      "name": "LiberationMono",
+      "font": "LiberationMono-Regular.ttf"
+    },
+    {
+      "name": "LiberationMono-Bold",
+      "font": "LiberationMono-Bold.ttf"
+    },
+    {
+      "name": "LiberationMono-BoldItalic",
+      "font": "LiberationMono-BoldItalic.ttf"
+    },
+    {
+      "name": "LiberationMono-Italic",
+      "font": "LiberationMono-Italic.ttf"
+    },
+    {
+      "name": "HEBREW",
+      "font": "arial.ttf"
+    },
+    {
+      "name": "GONE_TTF",
+      "font": "NoSuchFont-Regular.ttf"
+    },
+    {
+      "name": "GONE_SHX",
+      "font": "missing_font.shx"
+    },
+    {
+      "name": "GONE_HEB",
+      "font": "DavidMissing.ttf"
+    },
+    {
+      "name": "OK_ARIAL",
+      "font": "arial.ttf"
+    }
+  ]
+}

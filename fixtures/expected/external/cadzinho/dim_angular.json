@@ -1,0 +1,60 @@
+{
+  "file": "external/cadzinho/dim_angular.dxf",
+  "sha256": "362c250dcb9fdb2c28d4b527f7e87a4fcec03076d54bd0d63bad5447cbe3c6a0",
+  "size": 17519,
+  "lineEnding": "CRLF",
+  "readable": true,
+  "reader": "iterdxf",
+  "documentError": "DXFKeyError: 'Normal'",
+  "modelspaceCounts": {
+    "DIMENSION": 6,
+    "LINE": 3
+  },
+  "entities": [
+    {
+      "handle": "2F",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "30",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "31",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "3D",
+      "type": "DIMENSION",
+      "layer": "dim"
+    },
+    {
+      "handle": "49",
+      "type": "DIMENSION",
+      "layer": "dim"
+    },
+    {
+      "handle": "55",
+      "type": "DIMENSION",
+      "layer": "dim"
+    },
+    {
+      "handle": "61",
+      "type": "DIMENSION",
+      "layer": "dim"
+    },
+    {
+      "handle": "6D",
+      "type": "DIMENSION",
+      "layer": "dim"
+    },
+    {
+      "handle": "79",
+      "type": "DIMENSION",
+      "layer": "dim"
+    }
+  ]
+}

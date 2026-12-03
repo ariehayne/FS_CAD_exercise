@@ -1,0 +1,1626 @@
+{
+  "file": "external/ezdxf/text_oblique_rotate.dxf",
+  "sha256": "abbbb19a0bda300d1d56d9c845ca0dabb59eb737eb19f6dc6995e17e7f213862",
+  "size": 127953,
+  "lineEnding": "LF",
+  "readable": true,
+  "reader": "ezdxf",
+  "dxfversion": "AC1027",
+  "encoding": "cp1252",
+  "auditErrors": 0,
+  "modelspaceCounts": {
+    "CIRCLE": 168,
+    "LINE": 56,
+    "TEXT": 93
+  },
+  "entities": [
+    {
+      "handle": "2D",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "2E",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "2F",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "30",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "31",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "32",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "33",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "34",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "35",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "36",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "37",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "38",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "39",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "3A",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "3B",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "3C",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "3D",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "3E",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "3F",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "40",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "41",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "42",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "43",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "44",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "46",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "47",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "48",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "49",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "4A",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "4B",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "4C",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "4D",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "4E",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "4F",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "50",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "51",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "52",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "53",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "54",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "55",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "56",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "57",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "58",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "59",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "5A",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "5B",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "5C",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "5D",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "5E",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "5F",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "60",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "61",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "62",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "63",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "108",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "109",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "10A",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "10B",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "10C",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "10E",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "148",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "190",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "191",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "192",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "193",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "194",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "195",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "196",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "197",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "198",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "199",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "19A",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "19B",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "19C",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "19D",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "19E",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "19F",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "1A0",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "1A1",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "1A2",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "1A3",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "1A8",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "1A9",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "1AA",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "1AB",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "1AC",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "1AD",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "1AE",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "1AF",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "1B0",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "1B1",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "1B2",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "1B3",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "1B4",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "1B5",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "1B6",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "1B7",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "1B8",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "1B9",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "1BA",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "1BB",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "1BC",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "1BD",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "1BE",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "1BF",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "1C0",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "1C1",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "1C7",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "1C8",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "ED1",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "ED2",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "ED3",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "ED4",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "ED5",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "ED6",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "ED7",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "ED8",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "ED9",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "EDA",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "EDB",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "EDC",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "EDD",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "EDE",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "EDF",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "EE0",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "EE1",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "EE2",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "EE3",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "EE4",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "EE5",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "EE6",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "EE7",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "EE8",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "EE9",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "EEA",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "EEB",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "EEC",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "EED",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "EEE",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "EEF",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "EF0",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "EF1",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "EF2",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "EF3",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "EF4",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "EF5",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "EF6",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "EF7",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "EF8",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "EF9",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "EFA",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "EFB",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "EFC",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "EFD",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "EFE",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "EFF",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F00",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F01",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F02",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F03",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F04",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F05",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F06",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F07",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "F08",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "F09",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "F0A",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F0B",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F0C",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "F0D",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "F0E",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "F0F",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "F10",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "F11",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "F12",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "F13",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "F14",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "F15",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "F16",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "F17",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "F18",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "F19",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "F1A",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "F1B",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "F1C",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "F1D",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "F1E",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "F1F",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "F20",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "F21",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "F22",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F23",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F24",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F25",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F26",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F27",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F28",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F29",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F2A",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F2B",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F2C",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F2D",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F2E",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F2F",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F30",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F31",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F32",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F33",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F34",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F35",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F36",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F37",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F38",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F39",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F3A",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F3B",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F41",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "F42",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "F78",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "F7C",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "F7D",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "F7E",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "F7F",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "F80",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "F81",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "F82",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "F83",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "F84",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "F85",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "F86",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "F87",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "F88",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "F89",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "F8A",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "F8B",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "F8C",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "F8D",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "F8E",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "F8F",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "F90",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "F91",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F92",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F93",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F94",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F95",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F96",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F97",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F98",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F99",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F9A",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F9B",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F9C",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F9D",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F9E",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "F9F",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "FA0",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "FA1",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "FA2",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "FA3",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "FA4",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "FA5",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "FA6",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "FA7",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "FA8",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "FA9",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "FAA",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "FAB",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "FAC",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "FAD",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "FAE",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "FAF",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "FB0",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "FB1",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "FB2",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "FB3",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "FB4",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "FB5",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "FB6",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "FB7",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "FB8",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "FB9",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "FBA",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "FBB",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "FBC",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "FBD",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "FBE",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "FBF",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "FC0",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "FC1",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "FC2",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "FC3",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "FC4",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "FC5",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "FC6",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "FC7",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "FC8",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "FC9",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "FCA",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "FCB",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "FCC",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "FCD",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "FCE",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "FCF",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "FD0",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "FD1",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "FD2",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "FD3",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "FD4",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "FD5",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "FD6",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "FD7",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "FD8",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "FD9",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "FDA",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "FDB",
+      "type": "CIRCLE",
+      "layer": "INSERT_POINTS"
+    },
+    {
+      "handle": "FDC",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "FDD",
+      "type": "TEXT",
+      "layer": "0"
+    }
+  ],
+  "layers": [
+    {
+      "name": "0",
+      "lineweight": -3,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "INSERT_POINTS",
+      "lineweight": -3,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "Defpoints",
+      "lineweight": -3,
+      "linetype": ""
+    }
+  ],
+  "styles": [
+    {
+      "name": "Standard",
+      "font": "arial.ttf"
+    }
+  ]
+}

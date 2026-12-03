@@ -12,7 +12,11 @@
     "test:watch": "vitest",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "typecheck": "npm run typecheck --workspaces --if-present"
+    "typecheck": "tsc -p . && npm run typecheck --workspaces --if-present",
+    "setup:py": "python3 -m venv .venv && .venv/bin/pip install -r scripts/requirements.txt",
+    "fixtures:fetch": "./scripts/fetch_fixtures.sh",
+    "fixtures:make": ".venv/bin/python scripts/make_fixtures.py",
+    "fixtures:check": ".venv/bin/python scripts/check_fixtures.py"
   },
   "engines": {
     "node": ">=20"
@@ -21,6 +25,7 @@
     "@eslint/js": "^10.0.1",
     "concurrently": "^10.1.0",
     "eslint": "^10.16.0",
+    "iconv-lite": "^0.7.3",
     "prettier": "^3.10.2",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0",

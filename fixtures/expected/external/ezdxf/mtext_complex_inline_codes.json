@@ -1,0 +1,95 @@
+{
+  "file": "external/ezdxf/mtext_complex_inline_codes.dxf",
+  "sha256": "fb09a7af8882787553149a675c6d15b45bab8ff4a49f58200460832eab3de401",
+  "size": 166396,
+  "lineEnding": "LF",
+  "readable": true,
+  "reader": "ezdxf",
+  "dxfversion": "AC1027",
+  "encoding": "cp1252",
+  "auditErrors": 0,
+  "modelspaceCounts": {
+    "LINE": 4,
+    "MTEXT": 8
+  },
+  "entities": [
+    {
+      "handle": "9A",
+      "type": "MTEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "D8",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "D9",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "DA",
+      "type": "MTEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "E1",
+      "type": "MTEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "E8",
+      "type": "MTEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "F4",
+      "type": "MTEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "FB",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "FC",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "FD",
+      "type": "MTEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "104",
+      "type": "MTEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "10B",
+      "type": "MTEXT",
+      "layer": "0"
+    }
+  ],
+  "layers": [
+    {
+      "name": "0",
+      "lineweight": -3,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "Defpoints",
+      "lineweight": -3,
+      "linetype": ""
+    }
+  ],
+  "styles": [
+    {
+      "name": "Standard",
+      "font": "arial.ttf"
+    }
+  ]
+}

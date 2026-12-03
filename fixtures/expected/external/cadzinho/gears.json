@@ -1,0 +1,46 @@
+{
+  "file": "external/cadzinho/gears.dxf",
+  "sha256": "f68aa9e2657a020d963ddee5cccd0125a77d4ee0b829cd5b0f1b5b18f021f5e7",
+  "size": 167406,
+  "lineEnding": "LF",
+  "readable": true,
+  "reader": "iterdxf",
+  "documentError": "DXFKeyError: 'Normal'",
+  "modelspaceCounts": {
+    "INSERT": 4,
+    "MTEXT": 4,
+    "TEXT": 2
+  },
+  "entities": [
+    {
+      "handle": "162",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "163",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "164",
+      "type": "MTEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "165",
+      "type": "MTEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "166",
+      "type": "MTEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "167",
+      "type": "MTEXT",
+      "layer": "0"
+    }
+  ]
+}

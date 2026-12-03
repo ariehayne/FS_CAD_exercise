@@ -1,0 +1,320 @@
+{
+  "file": "external/ezdxf/uncommon.dxf",
+  "sha256": "5efdd671e3b6d8c45bd0688b1d6479d523f2290f0b390f1584348bf46e34c965",
+  "size": 343110,
+  "lineEnding": "LF",
+  "readable": true,
+  "reader": "ezdxf",
+  "dxfversion": "AC1032",
+  "encoding": "cp1252",
+  "auditErrors": 0,
+  "modelspaceCounts": {
+    "3DSOLID": 1,
+    "ARC": 1,
+    "ARC_DIMENSION": 1,
+    "CIRCLE": 1,
+    "DIMENSION": 13,
+    "INSERT": 1,
+    "LARGE_RADIAL_DIMENSION": 2,
+    "LINE": 19,
+    "LWPOLYLINE": 6,
+    "MESH": 1,
+    "MTEXT": 19,
+    "MULTILEADER": 2,
+    "POINT": 6,
+    "POLYLINE": 2,
+    "RAY": 3,
+    "SOLID": 1,
+    "SPLINE": 1,
+    "XLINE": 2
+  },
+  "entities": [
+    {
+      "handle": "222",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "224",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "225",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "226",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "227",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "228",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "229",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "22A",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "232",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "235",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "236",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "237",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "238",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "248",
+      "type": "MTEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "250",
+      "type": "MTEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "259",
+      "type": "MTEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "294",
+      "type": "DIMENSION",
+      "layer": "0"
+    },
+    {
+      "handle": "2A2",
+      "type": "DIMENSION",
+      "layer": "0"
+    },
+    {
+      "handle": "2B0",
+      "type": "DIMENSION",
+      "layer": "0"
+    },
+    {
+      "handle": "2C1",
+      "type": "DIMENSION",
+      "layer": "0"
+    },
+    {
+      "handle": "2E0",
+      "type": "MTEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "32F",
+      "type": "CIRCLE",
+      "layer": "0"
+    },
+    {
+      "handle": "330",
+      "type": "DIMENSION",
+      "layer": "0"
+    },
+    {
+      "handle": "346",
+      "type": "DIMENSION",
+      "layer": "0"
+    },
+    {
+      "handle": "35F",
+      "type": "MTEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "394",
+      "type": "DIMENSION",
+      "layer": "0"
+    },
+    {
+      "handle": "3AE",
+      "type": "DIMENSION",
+      "layer": "0"
+    },
+    {
+      "handle": "3CA",
+      "type": "DIMENSION",
+      "layer": "0"
+    },
+    {
+      "handle": "3EB",
+      "type": "MTEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "3F5",
+      "type": "ARC",
+      "layer": "0"
+    },
+    {
+      "handle": "433",
+      "type": "MTEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "479",
+      "type": "DIMENSION",
+      "layer": "0"
+    },
+    {
+      "handle": "482",
+      "type": "DIMENSION",
+      "layer": "0"
+    },
+    {
+      "handle": "48B",
+      "type": "DIMENSION",
+      "layer": "0"
+    },
+    {
+      "handle": "494",
+      "type": "DIMENSION",
+      "layer": "0"
+    },
+    {
+      "handle": "4A4",
+      "type": "MTEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "4B7",
+      "type": "MTEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "4C0",
+      "type": "MTEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "4C1",
+      "type": "MTEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "4CA",
+      "type": "MTEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "4D6",
+      "type": "MTEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "4FD",
+      "type": "MTEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "59A",
+      "type": "MTEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "5E8",
+      "type": "MTEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "608",
+      "type": "MTEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "63B",
+      "type": "MTEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "669",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "66A",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "66B",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "66C",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "6CC",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "6CD",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "6D6",
+      "type": "MTEXT",
+      "layer": "0"
+    }
+  ],
+  "layers": [
+    {
+      "name": "0",
+      "lineweight": -3,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "Defpoints",
+      "lineweight": -3,
+      "linetype": "Continuous"
+    }
+  ],
+  "styles": [
+    {
+      "name": "Standard",
+      "font": "arial.ttf"
+    },
+    {
+      "name": "Annotative",
+      "font": "arial.ttf"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "file": "external/ezdxf/dimension_in_block.dxf",
+  "sha256": "923cc1d0d86bf6738139dbec26b66e299fbfa2c16a49ed206ad06cf719c6e6f2",
+  "size": 88082,
+  "lineEnding": "LF",
+  "readable": true,
+  "reader": "ezdxf",
+  "dxfversion": "AC1027",
+  "encoding": "cp1252",
+  "auditErrors": 0,
+  "modelspaceCounts": {
+    "DIMENSION": 1,
+    "INSERT": 2,
+    "LINE": 1
+  },
+  "entities": [
+    {
+      "handle": "9C",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "9D",
+      "type": "DIMENSION",
+      "layer": "0"
+    }
+  ],
+  "layers": [
+    {
+      "name": "0",
+      "lineweight": -3,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "Defpoints",
+      "lineweight": -3,
+      "linetype": "Continuous"
+    }
+  ],
+  "styles": [
+    {
+      "name": "Standard",
+      "font": "arial.ttf"
+    },
+    {
+      "name": "DYN_DIM",
+      "font": "arial.ttf"
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+{
+  "file": "external/cadzinho/title_a1.dxf",
+  "sha256": "ad0d2be30ee05f11260f76254f9e69eab9a9038d569df8ebcb56206e2f7092cd",
+  "size": 16954,
+  "lineEnding": "LF",
+  "readable": true,
+  "reader": "ezdxf",
+  "dxfversion": "AC1021",
+  "encoding": "cp1252",
+  "auditErrors": 0,
+  "modelspaceCounts": {
+    "INSERT": 1,
+    "LINE": 26,
+    "LWPOLYLINE": 9,
+    "TEXT": 26
+  },
+  "entities": [
+    {
+      "handle": "42",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "43",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "44",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "45",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "4E",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "4F",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "58",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "59",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "5A",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "5B",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "5C",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "5D",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "5E",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "5F",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "60",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "61",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "62",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "63",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "64",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "65",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "66",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "67",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "68",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "69",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "6A",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "6E",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "6F",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "70",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "71",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "85",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "86",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "87",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "88",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "89",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "8A",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "8B",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "8C",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "8D",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "8E",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "8F",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "90",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "91",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "92",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "93",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "94",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "95",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "96",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "97",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "98",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "99",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "9A",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "9B",
+      "type": "TEXT",
+      "layer": "0"
+    }
+  ],
+  "layers": [
+    {
+      "name": "0",
+      "lineweight": 0,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "cz_logo",
+      "lineweight": 0,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "Defpoints",
+      "lineweight": -3,
+      "linetype": ""
+    }
+  ],
+  "styles": [
+    {
+      "name": "Standard",
+      "font": "TXT.SHX"
+    }
+  ]
+}

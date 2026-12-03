@@ -1,0 +1,287 @@
+{
+  "file": "external/cadzinho/ortho_iso.dxf",
+  "sha256": "afffc692a18abd23dce7f042d9cfa1713d0c69e58065ddadb2206b4171d99eb9",
+  "size": 14862,
+  "lineEnding": "LF",
+  "readable": true,
+  "reader": "iterdxf",
+  "documentError": "DXFKeyError: 'Normal'",
+  "modelspaceCounts": {
+    "ARC": 1,
+    "CIRCLE": 2,
+    "ELLIPSE": 7,
+    "LINE": 51
+  },
+  "entities": [
+    {
+      "handle": "2E",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "2F",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "30",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "31",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "32",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "33",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "34",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "35",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "36",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "37",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "38",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "39",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "3A",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "3D",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "3E",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "3F",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "40",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "41",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "44",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "46",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "47",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "4A",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "4B",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "4C",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "4D",
+      "type": "LINE",
+      "layer": "hidden"
+    },
+    {
+      "handle": "4E",
+      "type": "LINE",
+      "layer": "hidden"
+    },
+    {
+      "handle": "4F",
+      "type": "LINE",
+      "layer": "hidden"
+    },
+    {
+      "handle": "50",
+      "type": "LINE",
+      "layer": "hidden"
+    },
+    {
+      "handle": "51",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "52",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "53",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "54",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "55",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "56",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "57",
+      "type": "ARC",
+      "layer": "0"
+    },
+    {
+      "handle": "58",
+      "type": "CIRCLE",
+      "layer": "0"
+    },
+    {
+      "handle": "59",
+      "type": "LINE",
+      "layer": "hidden"
+    },
+    {
+      "handle": "5A",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "5B",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "5C",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "5D",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "5E",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "5F",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "60",
+      "type": "LINE",
+      "layer": "center"
+    },
+    {
+      "handle": "61",
+      "type": "LINE",
+      "layer": "center"
+    },
+    {
+      "handle": "62",
+      "type": "CIRCLE",
+      "layer": "hidden"
+    },
+    {
+      "handle": "63",
+      "type": "LINE",
+      "layer": "center"
+    },
+    {
+      "handle": "64",
+      "type": "LINE",
+      "layer": "center"
+    },
+    {
+      "handle": "65",
+      "type": "LINE",
+      "layer": "center"
+    },
+    {
+      "handle": "66",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "69",
+      "type": "LINE",
+      "layer": "hidden"
+    },
+    {
+      "handle": "6B",
+      "type": "LINE",
+      "layer": "hidden"
+    },
+    {
+      "handle": "6C",
+      "type": "LINE",
+      "layer": "hidden"
+    },
+    {
+      "handle": "6D",
+      "type": "LINE",
+      "layer": "hidden"
+    }
+  ]
+}

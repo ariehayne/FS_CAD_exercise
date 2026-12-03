@@ -1,0 +1,37 @@
+{
+  "file": "external/ezdxf/dimension_in_nested_blocks.dxf",
+  "sha256": "03b50bf9a29513147d2b66f6ec1a4377494ced38437082c979639dfa42d613ea",
+  "size": 91234,
+  "lineEnding": "LF",
+  "readable": true,
+  "reader": "ezdxf",
+  "dxfversion": "AC1027",
+  "encoding": "cp1252",
+  "auditErrors": 0,
+  "modelspaceCounts": {
+    "INSERT": 4
+  },
+  "entities": [],
+  "layers": [
+    {
+      "name": "0",
+      "lineweight": -3,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "Defpoints",
+      "lineweight": -3,
+      "linetype": "Continuous"
+    }
+  ],
+  "styles": [
+    {
+      "name": "Standard",
+      "font": "arial.ttf"
+    },
+    {
+      "name": "DYN_DIM",
+      "font": "arial.ttf"
+    }
+  ]
+}

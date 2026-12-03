@@ -1,0 +1,8 @@
+{
+  "file": "generated/edge_cases.dxf",
+  "sha256": "823e34f6aad146fdfceeae03a052cceaac1c0bb63fecc0420bdaa4d6f49bf3b4",
+  "size": 57248,
+  "lineEnding": "LF",
+  "readable": false,
+  "error": "ValueError: could not convert string to float: 'not-a-number'"
+}

@@ -1,0 +1,55 @@
+{
+  "file": "external/cadzinho/linear_dim.dxf",
+  "sha256": "a2127df3795b8ce9319cf8a9b56d960e7c9378bd51091ebc5329876a8ea03d71",
+  "size": 12308,
+  "lineEnding": "LF",
+  "readable": true,
+  "reader": "iterdxf",
+  "documentError": "DXFKeyError: 'Normal'",
+  "modelspaceCounts": {
+    "DIMENSION": 5,
+    "LINE": 3
+  },
+  "entities": [
+    {
+      "handle": "2F",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "30",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "31",
+      "type": "LINE",
+      "layer": "0"
+    },
+    {
+      "handle": "79",
+      "type": "DIMENSION",
+      "layer": "dim"
+    },
+    {
+      "handle": "85",
+      "type": "DIMENSION",
+      "layer": "dim"
+    },
+    {
+      "handle": "91",
+      "type": "DIMENSION",
+      "layer": "dim"
+    },
+    {
+      "handle": "9D",
+      "type": "DIMENSION",
+      "layer": "dim"
+    },
+    {
+      "handle": "A9",
+      "type": "DIMENSION",
+      "layer": "dim"
+    }
+  ]
+}

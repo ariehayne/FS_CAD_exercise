@@ -1,0 +1,100 @@
+{
+  "file": "external/ezdxf/insert_bricscad_level_1.dxf",
+  "sha256": "c2597f95c007852db2ba82dedd9558f9318981115dda82fccfc0267ca60e5a56",
+  "size": 91914,
+  "lineEnding": "LF",
+  "readable": true,
+  "reader": "ezdxf",
+  "dxfversion": "AC1027",
+  "encoding": "cp1252",
+  "auditErrors": 0,
+  "modelspaceCounts": {
+    "INSERT": 6,
+    "LWPOLYLINE": 6,
+    "TEXT": 12
+  },
+  "entities": [
+    {
+      "handle": "F5",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "F6",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "F9",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "FA",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "FD",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "FE",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "119",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "11A",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "11D",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "11E",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "121",
+      "type": "TEXT",
+      "layer": "0"
+    },
+    {
+      "handle": "122",
+      "type": "TEXT",
+      "layer": "0"
+    }
+  ],
+  "layers": [
+    {
+      "name": "0",
+      "lineweight": -3,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "Defpoints",
+      "lineweight": -3,
+      "linetype": "Continuous"
+    }
+  ],
+  "styles": [
+    {
+      "name": "Standard",
+      "font": "arial.ttf"
+    },
+    {
+      "name": "DYN_DIM",
+      "font": "arial.ttf"
+    }
+  ]
+}
