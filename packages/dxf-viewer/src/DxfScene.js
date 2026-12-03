@@ -150,6 +150,10 @@ export class DxfScene {
         this.numEntitiesFiltered = 0
         /* Entities dropped because they are malformed, see _ProcessDxfEntity(). */
         this.numEntitiesSkipped = 0
+        /* [cad fork] Source line of the top-level entity being rendered, or null. While set,
+         * every batch, chunk and instance list records which of its parts that entity wrote.
+         */
+        this.currentSourceLine = null
     }
 
     /** Build the scene from the provided parsed DXF.
@@ -243,7 +247,9 @@ export class DxfScene {
                 this.numEntitiesFiltered++
                 continue
             }
+            this.currentSourceLine = entity.sourceLine ?? null
             this._ProcessDxfEntity(entity)
+            this.currentSourceLine = null
         }
         console.log(`${this.numEntitiesFiltered} entities filtered`)
         if (this.numEntitiesSkipped > 0) {
@@ -2552,7 +2558,7 @@ export class DxfScene {
         if (batch !== null) {
             return batch
         }
-        batch = new RenderBatch(key)
+        batch = new RenderBatch(key, this)
         this.batches.insert(batch)
         if (key.blockName !== null && !key.IsInstanced()) {
             /* Block definition batch. */
@@ -2658,9 +2664,30 @@ export class DxfScene {
     }
 }
 
+/** [cad fork] Append [line, start, end) to a flat range list, extending the last range when the
+ * same entity continues right where it ended.
+ * @param {number[]} ranges Flat list of (line, start, end) triplets.
+ */
+function AddSourceRange(ranges, line, start, end) {
+    const n = ranges.length
+    if (n > 0 && ranges[n - 3] === line && ranges[n - 1] === start) {
+        ranges[n - 1] = end
+    } else {
+        ranges.push(line, start, end)
+    }
+}
+
 class RenderBatch {
-    constructor(key) {
+    /** @param {BatchingKey} key
+     * @param {DxfScene} scene [cad fork] Read for the source line being rendered.
+     */
+    constructor(key, scene) {
         this.key = key
+        this.scene = scene
+        /* [cad fork] (line, start, end) triplets: which vertices (or instances) each top-level
+         * entity wrote. Indexed batches keep them per chunk instead.
+         */
+        this.sourceRanges = []
         if (key.IsIndexed()) {
             this.chunks = []
         } else if (key.geometryType === BatchingKey.GeometryType.BLOCK_INSTANCE) {
@@ -2670,9 +2697,23 @@ class RenderBatch {
         }
     }
 
+    /** [cad fork] Source line to record writes under: none for block definition batches, whose
+     * geometry is shared by every insert of the block.
+     */
+    _SourceLine() {
+        if (this.key.blockName !== null && !this.key.IsInstanced()) {
+            return null
+        }
+        return this.scene.currentSourceLine
+    }
+
     PushVertex(v) {
         const idx = this.vertices.Push(v.x)
         this.vertices.Push(v.y)
+        const line = this._SourceLine()
+        if (line !== null) {
+            AddSourceRange(this.sourceRanges, line, idx / 2, idx / 2 + 1)
+        }
         return idx
     }
 
@@ -2681,6 +2722,11 @@ class RenderBatch {
      *  sub-matrix is taken.
      */
     PushInstanceTransform(matrix) {
+        const line = this._SourceLine()
+        if (line !== null) {
+            const instance = this.transforms.GetSize() / 6
+            AddSourceRange(this.sourceRanges, line, instance, instance + 1)
+        }
         /* Storing in row-major order as expected by renderer. */
         for (let row = 0; row < 2; row++) {
             for (let col = 0; col < 3; col++) {
@@ -2715,7 +2761,7 @@ class RenderBatch {
         if (curChunk === null) {
             curChunk = this._NewChunk(verticesCount)
         }
-        return new IndexedChunkWriter(curChunk, verticesCount)
+        return new IndexedChunkWriter(curChunk, verticesCount, this._SourceLine())
     }
 
     /** Merge other batch into this one. They should have the same geometry type. Instanced batches
@@ -2805,6 +2851,7 @@ class RenderBatch {
                 key: this.key,
                 chunks: []
             }
+            /* [cad fork] Ranges are per chunk for indexed batches. */
             for (const chunk of this.chunks) {
                 batch.chunks.push(chunk.Serialize(buffers))
             }
@@ -2815,7 +2862,9 @@ class RenderBatch {
             const batch = {
                 key: this.key,
                 transformsOffset: buffers.transformsOffset,
-                transformsSize: size
+                transformsSize: size,
+                /* [cad fork] Ranges of instance numbers. */
+                sourceRanges: Int32Array.from(this.sourceRanges)
             }
             this.transforms.CopyTo(buffers.transforms, buffers.transformsOffset)
             buffers.transformsOffset += size
@@ -2826,7 +2875,9 @@ class RenderBatch {
             const batch = {
                 key: this.key,
                 verticesOffset: buffers.verticesOffset,
-                verticesSize: size
+                verticesSize: size,
+                /* [cad fork] Ranges of vertex numbers within this batch. */
+                sourceRanges: Int32Array.from(this.sourceRanges)
             }
             this.vertices.CopyTo(buffers.vertices, buffers.verticesOffset)
             buffers.verticesOffset += size
@@ -3055,6 +3106,8 @@ class IndexedChunk {
         this.indices = new DynamicBuffer(NativeType.UINT16, initialCapacity * 2)
         /* Two components per vertex. */
         this.vertices = new DynamicBuffer(NativeType.FLOAT32, initialCapacity * 2)
+        /* [cad fork] (line, start, end) triplets over positions in `indices`. */
+        this.sourceRanges = []
     }
 
     Serialize(buffers) {
@@ -3073,13 +3126,17 @@ class IndexedChunk {
             this.indices.CopyTo(buffers.indices, buffers.indicesOffset)
             buffers.indicesOffset += size
         }
+        /* [cad fork] Ranges of index positions within this chunk. */
+        chunk.sourceRanges = Int32Array.from(this.sourceRanges)
         return chunk
     }
 }
 
 class IndexedChunkWriter {
-    constructor(chunk, verticesCount) {
+    /** @param {?number} sourceLine [cad fork] Line of the entity writing, if top-level. */
+    constructor(chunk, verticesCount, sourceLine = null) {
         this.chunk = chunk
+        this.sourceLine = sourceLine
         this.verticesCount = verticesCount
         this.verticesOffset = this.chunk.vertices.GetSize() / 2
         this.numVerticesPushed = 0
@@ -3098,7 +3155,10 @@ class IndexedChunkWriter {
         if (idx < 0 || idx >= this.verticesCount) {
             throw new Error(`Index out of range: ${idx}/${this.verticesCount}`)
         }
-        this.chunk.indices.Push(idx + this.verticesOffset)
+        const pos = this.chunk.indices.Push(idx + this.verticesOffset)
+        if (this.sourceLine !== null) {
+            AddSourceRange(this.chunk.sourceRanges, this.sourceLine, pos, pos + 1)
+        }
     }
 
     Finish() {

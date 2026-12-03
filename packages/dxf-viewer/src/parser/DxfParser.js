@@ -105,7 +105,10 @@ DxfParser.prototype.parseStream = function(stream, done) {
 
 DxfParser.prototype._parse = function(dxfString) {
     var scanner, curr, dxf = {}, lastHandle = 0
-    var dxfLinesArray = dxfString.split(/\r\n|\r|\n/g)
+    /* [cad fork] Lines end with LF or CRLF only, as in dxf-core. Upstream also split on a lone CR,
+     * so a CR inside a text value shifted every following line (and source line) by one.
+     */
+    var dxfLinesArray = dxfString.split(/\r?\n/g)
 
     scanner = new DxfArrayScanner(dxfLinesArray)
     if (!scanner.hasNext()) {
@@ -846,8 +849,14 @@ DxfParser.prototype._parse = function(dxfString) {
                 var entity
                 var handler = self._entityHandlers[curr.value]
                 if (handler != null) {
+                    /* [cad fork] 1-based line of this entity's "0" group code: the scanner has
+                     * just read the code and value lines. The app maps it to its own entity
+                     * record (and so to the handle it edits by).
+                     */
+                    var sourceLine = scanner._pointer - 1
                     log.debug(curr.value + " {")
                     entity = handler.parseEntity(scanner, curr)
+                    entity.sourceLine = sourceLine
                     curr = scanner.lastReadGroup
                     log.debug("}")
                 } else {

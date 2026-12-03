@@ -10,8 +10,10 @@
   },
   "dependencies": {
     "@cad/dxf-core": "*",
+    "dxf-viewer": "*",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "three": "^0.186.0"
   },
   "devDependencies": {
     "@types/react": "^19.3.3",
