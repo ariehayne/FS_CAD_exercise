@@ -8,7 +8,8 @@ describe("workspace wiring", () => {
   });
 
   it("server answers /health", async () => {
-    const res = await buildApp().inject({ method: "GET", url: "/health" });
+    const app = buildApp({ dataDir: "unused-no-uploads" });
+    const res = await app.inject({ method: "GET", url: "/health" });
     expect(res.json()).toEqual({ ok: true });
   });
 });

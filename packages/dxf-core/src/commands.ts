@@ -95,6 +95,15 @@ function moved(e: DxfEntity, dx: number, dy: number): DxfEntity {
   }
 }
 
+/** Huge moves can overflow to Infinity, which cannot be written to DXF. */
+function finite(e: DxfEntity, where: string): DxfEntity {
+  const points = Object.values(e).filter((v): v is Vec2 => typeof v === "object" && v !== null);
+  if (points.some((p) => !Number.isFinite(p.x) || !Number.isFinite(p.y))) {
+    throw new EditError(`${where}: the result is too far away to store`);
+  }
+  return e;
+}
+
 /**
  * Applies commands in order to the parsed entities. Returns only the entities
  * the commands touched. Throws EditError for a command that cannot apply.
@@ -123,7 +132,7 @@ export function applyCommands(
           throw new EditError(`${where}: entities with an extrusion (OCS) cannot be moved`);
         if (!isFiniteNumber(cmd.dx) || !isFiniteNumber(cmd.dy))
           throw new EditError(`${where}: dx and dy must be numbers`);
-        result.set(cmd.handle, moved(current, cmd.dx, cmd.dy));
+        result.set(cmd.handle, finite(moved(current, cmd.dx, cmd.dy), where));
         return;
       case "setProp": {
         const kind = EDITABLE[current.type]?.[cmd.prop];
@@ -144,7 +153,8 @@ export function applyCommands(
           (current.halign !== 0 || current.valign !== 0)
         ) {
           const to = cmd.value as Vec2;
-          result.set(cmd.handle, moved(current, to.x - current.insert.x, to.y - current.insert.y));
+          const dx = to.x - current.insert.x;
+          result.set(cmd.handle, finite(moved(current, dx, to.y - current.insert.y), where));
           return;
         }
         result.set(cmd.handle, { ...current, [cmd.prop]: cmd.value } as DxfEntity);

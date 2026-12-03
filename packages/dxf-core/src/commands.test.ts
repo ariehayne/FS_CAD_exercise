@@ -62,6 +62,19 @@ describe("applyCommands: value checks", () => {
     ).toThrow(EditError);
   });
 
+  it("rejects a move that overflows to Infinity", () => {
+    const far = text({ insert: { x: 1e308, y: 0 }, alignPoint: { x: 1e308, y: 0 } });
+    expect(() => applyCommands([far], [{ kind: "move", handle: "T1", dx: 1e308, dy: 0 }])).toThrow(
+      /too far away/,
+    );
+    expect(() =>
+      applyCommands(
+        [far],
+        [{ kind: "setProp", handle: "T1", prop: "insert", value: { x: -1e308, y: 0 } }],
+      ),
+    ).toThrow(EditError);
+  });
+
   it("accepts Hebrew layer names and 255-character TEXT", () => {
     const r = applyCommands(
       [text({})],
