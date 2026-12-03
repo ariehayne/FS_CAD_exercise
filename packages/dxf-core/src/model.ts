@@ -1,5 +1,7 @@
 // The JSON model the API returns. Plain data only: no token indices, no bytes.
 
+import type { DimStyle } from "./dimensions";
+
 export interface Vec2 {
   x: number;
   y: number;
@@ -117,6 +119,11 @@ export interface DimensionEntity extends EntityBase {
   measurement?: number;
   /** Code 50: rotation of a rotated linear dimension, degrees. */
   angle?: number;
+  /**
+   * The dimension's own style values (XDATA "ACAD" DSTYLE), raw: DIMSTYLE
+   * group code -> value, e.g. { "140": "3.5" } for its text height.
+   */
+  overrides?: Record<string, string>;
 }
 
 export type DxfEntity =
@@ -168,6 +175,8 @@ export interface TextStyle {
   family?: string;
 }
 
+export type { DimStyle } from "./dimensions";
+
 export interface DxfWarningJson {
   line?: number;
   handle?: string;
@@ -188,6 +197,12 @@ export interface DxfDocumentJson {
   layers: Layer[];
   linetypes: Linetype[];
   styles: TextStyle[];
+  /** The DIMSTYLE table; variables a style leaves out take the header's $DIM values, then AutoCAD's. */
+  dimStyles: DimStyle[];
+  /** $DIMSTYLE: the style new dimensions use. */
+  dimStyle?: string;
+  /** $CLAYER: the layer new entities go on. */
+  currentLayer?: string;
   /** Supported model-space entities, in file order. */
   entities: DxfEntity[];
   /** Entity types in model space that this tool does not handle, with counts. They are kept on save. */

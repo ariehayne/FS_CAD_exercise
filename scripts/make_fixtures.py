@@ -289,6 +289,61 @@ def edge_cases() -> None:
     print(f"  {path.relative_to(OUT.parent.parent)}")
 
 
+# --- Dimensions ---------------------------------------------------------------
+
+
+def dimensions_doc(version: str):
+    """A small part with a dimension of every type, each placed on the part's own points, so
+    the measured points coincide with line ends and circle centers (associativity is inferred
+    from that). ezdxf renders each dimension's *D block."""
+    doc = ezdxf.new(version, setup=True)
+    doc.layers.add("PART", color=7)
+    doc.layers.add("DIMS", color=3)
+    doc.dimstyles.new("ISO25", dxfattribs={
+        "dimtad": 1, "dimasz": 2.5, "dimtxt": 2.5, "dimdec": 2, "dimgap": 0.625,
+        "dimexo": 0.625, "dimexe": 1.25, "dimzin": 8, "dimdsep": ord("."), "dimtih": 0,
+        "dimtoh": 0, "dimadec": 1, "dimblk": "",
+    })
+    doc.header["$DIMSTYLE"] = "ISO25"
+    msp = doc.modelspace()
+    part = {"layer": "PART"}
+    outline = [(0, 0), (100, 0), (100, 60), (40, 80), (0, 60), (0, 0)]
+    lines = [msp.add_line(a, b, dxfattribs=part) for a, b in zip(outline, outline[1:])]
+    msp.add_circle((30, 30), 12, dxfattribs=part)
+    msp.add_circle((70, 30), 8, dxfattribs=part)
+    msp.add_arc((140, 20), 15, 0, 120, dxfattribs=part)
+    dims = {"layer": "DIMS"}
+    ds = "ISO25"
+    msp.add_linear_dim(base=(50, -15), p1=(0, 0), p2=(100, 0), dimstyle=ds,
+                       dxfattribs=dims).render()
+    msp.add_linear_dim(base=(115, 30), p1=(100, 0), p2=(100, 60), angle=90, dimstyle=ds,
+                       dxfattribs=dims).render()
+    msp.add_aligned_dim(p1=(100, 60), p2=(40, 80), distance=10, dimstyle=ds,
+                        dxfattribs=dims).render()
+    msp.add_linear_dim(base=(-20, 75), p1=(0, 60), p2=(40, 80), angle=30, dimstyle=ds,
+                       dxfattribs=dims).render()
+    msp.add_linear_dim(base=(50, 50), p1=(30, 30), p2=(70, 30), text="<> typ.", dimstyle=ds,
+                       dxfattribs=dims).render()
+    msp.add_radius_dim(center=(30, 30), radius=12, angle=135, dimstyle=ds,
+                       dxfattribs=dims).render()
+    msp.add_diameter_dim(center=(70, 30), radius=8, angle=30, dimstyle=ds,
+                         dxfattribs=dims).render()
+    msp.add_radius_dim(center=(140, 20), radius=15, angle=60, dimstyle=ds,
+                       dxfattribs=dims).render()
+    if version != "R12":
+        msp.add_angular_dim_2l(base=(30, 75), line1=((100, 60), (40, 80)),
+                               line2=((40, 80), (0, 60)), dimstyle=ds, dxfattribs=dims).render()
+        msp.add_angular_dim_3p(base=(140, 45), center=(140, 20), p1=(155, 20), p2=(132.5, 33),
+                               dimstyle=ds, dxfattribs=dims).render()
+    assert len(lines) == 5
+    return doc
+
+
+def dimensions() -> None:
+    save(dimensions_doc("R2018"), "dimensions.dxf")
+    save(dimensions_doc("R12"), "dimensions_r12.dxf")
+
+
 if __name__ == "__main__":
     print("Generating fixtures (ezdxf", ezdxf.__version__ + ")")
     hebrew_basic()
@@ -298,3 +353,4 @@ if __name__ == "__main__":
     multilang_mixed()
     missing_font()
     edge_cases()
+    dimensions()

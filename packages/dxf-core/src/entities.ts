@@ -11,6 +11,13 @@ import type {
   TextStyle,
   Vec2,
 } from "./model";
+import {
+  DIMSTYLE_CODES,
+  DIMSTYLE_DEFAULTS,
+  DIMSTYLE_HEADER,
+  setStyleValue,
+  type DimStyle,
+} from "./dimensions";
 import { scanEntity, type DxfStructure, type EntityRecord, type RecordSpan } from "./structure";
 import type { DxfWarning, Token } from "./tokenizer";
 
@@ -95,8 +102,12 @@ function common(r: EntityReader, rec: EntityRecord) {
     line: rec.line,
     layer: rec.layer,
   };
-  // LINE (and MTEXT's insert point) are always in world coordinates; these are not.
-  if (["CIRCLE", "ARC", "TEXT"].includes(rec.type) && (r.has(210) || r.has(220) || r.has(230))) {
+  // LINE (and MTEXT's insert point) are always in world coordinates; these
+  // are not (a DIMENSION's text and block are in its OCS).
+  if (
+    ["CIRCLE", "ARC", "TEXT", "DIMENSION"].includes(rec.type) &&
+    (r.has(210) || r.has(220) || r.has(230))
+  ) {
     const e = { x: r.num(210, 0), y: r.num(220, 0), z: r.num(230, 1) };
     if (e.x !== 0 || e.y !== 0 || e.z !== 1) base.extrusion = e;
   }
@@ -191,6 +202,8 @@ function parseOne(
       if (r.has(1)) d.text = r.str(1);
       if (r.has(42)) d.measurement = r.num(42);
       if (r.has(50)) d.angle = r.num(50);
+      const overrides = dimOverrides(tokens, rec);
+      if (overrides) d.overrides = overrides;
       return d;
     }
     default:
@@ -241,7 +254,7 @@ export function parseEntities(s: DxfStructure, warnings: DxfWarning[]): ParsedEn
       .join(", ");
     warnings.push({
       handle: ocs[0]!.handle,
-      message: `${ocs.length} CIRCLE/ARC/TEXT entit${ocs.length === 1 ? "y uses" : "ies use"} an extrusion (own coordinate system, e.g. mirrored): ${first}${ocs.length > 5 ? ", ..." : ""}. They are shown as stored and their geometry cannot be edited`,
+      message: `${ocs.length} CIRCLE/ARC/TEXT/DIMENSION entit${ocs.length === 1 ? "y uses" : "ies use"} an extrusion (own coordinate system, e.g. mirrored): ${first}${ocs.length > 5 ? ", ..." : ""}. They are shown as stored and their geometry cannot be edited`,
     });
   }
   return { entities, sources, skipped };
@@ -304,6 +317,72 @@ export function parseStyles(s: DxfStructure, warnings: DxfWarning[]): TextStyle[
         message: `STYLE entry could not be read (${e.message})`,
       });
     }
+  }
+  return styles;
+}
+
+/**
+ * A dimension's own style values: XDATA "1001 ACAD", "1000 DSTYLE", then
+ * "1002 {", pairs of (1070 group code, value), "1002 }".
+ */
+function dimOverrides(tokens: Token[], rec: EntityRecord): Record<string, string> | undefined {
+  let i = rec.start + 1;
+  while (i < rec.end && !(tokens[i]!.code === 1001 && tokens[i]!.value.trim() === "ACAD")) i++;
+  for (; i < rec.end - 1; i++) {
+    if (tokens[i]!.code === 1000 && tokens[i]!.value.trim() === "DSTYLE") break;
+  }
+  if (i >= rec.end - 1 || tokens[i + 1]!.code !== 1002) return undefined;
+  const out: Record<string, string> = {};
+  for (let j = i + 2; j < rec.end - 1; j += 2) {
+    const key = tokens[j]!;
+    if (key.code !== 1070) break;
+    out[String(Number(key.value.trim()))] = tokens[j + 1]!.value;
+  }
+  return Object.keys(out).length > 0 ? out : undefined;
+}
+
+/**
+ * The DIMSTYLE table. A variable a style does not set takes the header's
+ * value ($DIMASZ, ...), then AutoCAD's default.
+ */
+export function parseDimStyles(s: DxfStructure, warnings: DxfWarning[]): DimStyle[] {
+  const base = { ...DIMSTYLE_DEFAULTS };
+  for (const [key, name] of Object.entries(DIMSTYLE_HEADER)) {
+    const value = s.header.get(name)?.[0];
+    if (value) setStyleValue(base, key as keyof typeof DIMSTYLE_HEADER, value.value);
+  }
+  // R12 has no DIMDEC: dimensions use the drawing's linear precision.
+  const luprec = s.header.get("$LUPREC")?.[0];
+  if (!s.header.has("$DIMDEC") && luprec) setStyleValue(base, "dec", luprec.value);
+  // DIMTXSTY (340) names a text style by its handle.
+  const styleNames = new Map<string, string>();
+  for (const rec of s.tables.get("STYLE") ?? []) {
+    const { codes } = scanEntity(s.tokens, rec);
+    const handle = codes.get(5);
+    const name = codes.get(2);
+    if (handle !== undefined && name !== undefined) {
+      styleNames.set(s.tokens[handle]!.value.trim().toUpperCase(), s.tokens[name]!.value);
+    }
+  }
+  const styles: DimStyle[] = [];
+  for (const rec of s.tables.get("DIMSTYLE") ?? []) {
+    if (rec.type !== "DIMSTYLE") continue;
+    const { codes } = scanEntity(s.tokens, rec);
+    const name = codes.get(2);
+    if (name === undefined) {
+      warnings.push({ line: s.tokens[rec.start]!.line, message: "DIMSTYLE entry has no name" });
+      continue;
+    }
+    const style: DimStyle = { ...base, name: s.tokens[name]!.value };
+    for (const [code, key] of Object.entries(DIMSTYLE_CODES)) {
+      const i = codes.get(Number(code));
+      if (i !== undefined) setStyleValue(style, key, s.tokens[i]!.value);
+    }
+    const txsty = codes.get(340);
+    const textStyle =
+      txsty === undefined ? undefined : styleNames.get(s.tokens[txsty]!.value.trim().toUpperCase());
+    if (textStyle) style.textStyle = textStyle;
+    styles.push(style);
   }
   return styles;
 }

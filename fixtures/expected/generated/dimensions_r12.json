@@ -1,0 +1,501 @@
+{
+  "file": "generated/dimensions_r12.dxf",
+  "sha256": "b680edfc44c8020ba72fa0ea7fdff44ac98586531d0a04916eb6e61ce35c32af",
+  "size": 25664,
+  "lineEnding": "LF",
+  "readable": true,
+  "reader": "ezdxf",
+  "dxfversion": "AC1009",
+  "encoding": "cp1252",
+  "dwgCodepage": "ANSI_1252",
+  "auditErrors": 0,
+  "modelspaceCounts": {
+    "ARC": 1,
+    "CIRCLE": 2,
+    "DIMENSION": 8,
+    "LINE": 5
+  },
+  "entities": [
+    {
+      "handle": "92",
+      "type": "LINE",
+      "layer": "PART",
+      "props": {
+        "start": [
+          0.0,
+          0.0
+        ],
+        "end": [
+          100.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "handle": "93",
+      "type": "LINE",
+      "layer": "PART",
+      "props": {
+        "start": [
+          100.0,
+          0.0
+        ],
+        "end": [
+          100.0,
+          60.0
+        ]
+      }
+    },
+    {
+      "handle": "94",
+      "type": "LINE",
+      "layer": "PART",
+      "props": {
+        "start": [
+          100.0,
+          60.0
+        ],
+        "end": [
+          40.0,
+          80.0
+        ]
+      }
+    },
+    {
+      "handle": "95",
+      "type": "LINE",
+      "layer": "PART",
+      "props": {
+        "start": [
+          40.0,
+          80.0
+        ],
+        "end": [
+          0.0,
+          60.0
+        ]
+      }
+    },
+    {
+      "handle": "96",
+      "type": "LINE",
+      "layer": "PART",
+      "props": {
+        "start": [
+          0.0,
+          60.0
+        ],
+        "end": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "handle": "97",
+      "type": "CIRCLE",
+      "layer": "PART",
+      "props": {
+        "center": [
+          30.0,
+          30.0
+        ],
+        "radius": 12.0
+      }
+    },
+    {
+      "handle": "98",
+      "type": "CIRCLE",
+      "layer": "PART",
+      "props": {
+        "center": [
+          70.0,
+          30.0
+        ],
+        "radius": 8.0
+      }
+    },
+    {
+      "handle": "99",
+      "type": "ARC",
+      "layer": "PART",
+      "props": {
+        "center": [
+          140.0,
+          20.0
+        ],
+        "radius": 15.0,
+        "start_angle": 0.0,
+        "end_angle": 120.0
+      }
+    },
+    {
+      "handle": "9A",
+      "type": "DIMENSION",
+      "layer": "DIMS",
+      "props": {
+        "dimtype": 32,
+        "defpoint": [
+          0.0,
+          -15.0
+        ],
+        "text_midpoint": [
+          50.0,
+          -13.125
+        ],
+        "defpoint2": [
+          0.0,
+          0.0
+        ],
+        "defpoint3": [
+          100.0,
+          0.0
+        ],
+        "defpoint4": [
+          0.0,
+          0.0
+        ],
+        "text": "<>",
+        "geometry": "*D1"
+      }
+    },
+    {
+      "handle": "A9",
+      "type": "DIMENSION",
+      "layer": "DIMS",
+      "props": {
+        "dimtype": 32,
+        "defpoint": [
+          115.0,
+          0.0
+        ],
+        "text_midpoint": [
+          113.125,
+          30.0
+        ],
+        "defpoint2": [
+          100.0,
+          0.0
+        ],
+        "defpoint3": [
+          100.0,
+          60.0
+        ],
+        "defpoint4": [
+          0.0,
+          0.0
+        ],
+        "text": "<>",
+        "geometry": "*D2"
+      }
+    },
+    {
+      "handle": "B8",
+      "type": "DIMENSION",
+      "layer": "DIMS",
+      "props": {
+        "dimtype": 32,
+        "defpoint": [
+          96.83772233983161,
+          50.51316701949486
+        ],
+        "text_midpoint": [
+          66.24479527855004,
+          58.73438583565013
+        ],
+        "defpoint2": [
+          100.0,
+          60.0
+        ],
+        "defpoint3": [
+          40.0,
+          80.0
+        ],
+        "defpoint4": [
+          0.0,
+          0.0
+        ],
+        "text": "<>",
+        "geometry": "*D3"
+      }
+    },
+    {
+      "handle": "C7",
+      "type": "DIMENSION",
+      "layer": "DIMS",
+      "props": {
+        "dimtype": 32,
+        "defpoint": [
+          -11.495190528383285,
+          79.91025403784438
+        ],
+        "text_midpoint": [
+          6.897436490538906,
+          92.69430570778458
+        ],
+        "defpoint2": [
+          0.0,
+          60.0
+        ],
+        "defpoint3": [
+          40.0,
+          80.0
+        ],
+        "defpoint4": [
+          0.0,
+          0.0
+        ],
+        "text": "<>",
+        "geometry": "*D4"
+      }
+    },
+    {
+      "handle": "D6",
+      "type": "DIMENSION",
+      "layer": "DIMS",
+      "props": {
+        "dimtype": 32,
+        "defpoint": [
+          30.0,
+          50.0
+        ],
+        "text_midpoint": [
+          50.0,
+          51.875
+        ],
+        "defpoint2": [
+          30.0,
+          30.0
+        ],
+        "defpoint3": [
+          70.0,
+          30.0
+        ],
+        "defpoint4": [
+          0.0,
+          0.0
+        ],
+        "text": "<> typ.",
+        "geometry": "*D5"
+      }
+    },
+    {
+      "handle": "E5",
+      "type": "DIMENSION",
+      "layer": "DIMS",
+      "props": {
+        "dimtype": 36,
+        "defpoint": [
+          30.0,
+          30.0
+        ],
+        "text_midpoint": [
+          17.979184719828694,
+          44.67246570962085
+        ],
+        "defpoint2": [
+          0.0,
+          0.0
+        ],
+        "defpoint3": [
+          0.0,
+          0.0
+        ],
+        "defpoint4": [
+          21.514718625761432,
+          38.48528137423857
+        ],
+        "text": "<>",
+        "geometry": "*D6"
+      }
+    },
+    {
+      "handle": "F0",
+      "type": "DIMENSION",
+      "layer": "DIMS",
+      "props": {
+        "dimtype": 35,
+        "defpoint": [
+          76.92820323027551,
+          34.0
+        ],
+        "text_midpoint": [
+          56.18037211870648,
+          24.186297632095823
+        ],
+        "defpoint2": [
+          0.0,
+          0.0
+        ],
+        "defpoint3": [
+          0.0,
+          0.0
+        ],
+        "defpoint4": [
+          63.07179676972449,
+          26.0
+        ],
+        "text": "<>",
+        "geometry": "*D7"
+      }
+    },
+    {
+      "handle": "FD",
+      "type": "DIMENSION",
+      "layer": "DIMS",
+      "props": {
+        "dimtype": 36,
+        "defpoint": [
+          140.0,
+          20.0
+        ],
+        "text_midpoint": [
+          149.31370236790417,
+          39.88180570778459
+        ],
+        "defpoint2": [
+          0.0,
+          0.0
+        ],
+        "defpoint3": [
+          0.0,
+          0.0
+        ],
+        "defpoint4": [
+          147.5,
+          32.99038105676658
+        ],
+        "text": "<>",
+        "geometry": "*D8"
+      }
+    }
+  ],
+  "layers": [
+    {
+      "name": "0",
+      "lineweight": -3,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "Defpoints",
+      "lineweight": -3,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "PART",
+      "lineweight": -3,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "DIMS",
+      "lineweight": -3,
+      "linetype": "Continuous"
+    }
+  ],
+  "styles": [
+    {
+      "name": "Standard",
+      "font": "txt"
+    },
+    {
+      "name": "OpenSans-Light",
+      "font": "OpenSans-Light.ttf"
+    },
+    {
+      "name": "OpenSans-Light-Italic",
+      "font": "OpenSans-LightItalic.ttf"
+    },
+    {
+      "name": "OpenSans",
+      "font": "OpenSans-Regular.ttf"
+    },
+    {
+      "name": "OpenSans-Italic",
+      "font": "OpenSans-Italic.ttf"
+    },
+    {
+      "name": "OpenSans-SemiBold",
+      "font": "OpenSans-SemiBold.ttf"
+    },
+    {
+      "name": "OpenSans-SemiBoldItalic",
+      "font": "OpenSans-SemiBoldItalic.ttf"
+    },
+    {
+      "name": "OpenSans-Bold",
+      "font": "OpenSans-Bold.ttf"
+    },
+    {
+      "name": "OpenSans-BoldItalic",
+      "font": "OpenSans-BoldItalic.ttf"
+    },
+    {
+      "name": "OpenSans-ExtraBold",
+      "font": "OpenSans-ExtraBold.ttf"
+    },
+    {
+      "name": "OpenSans-ExtraBoldItalic",
+      "font": "OpenSans-ExtraBoldItalic.ttf"
+    },
+    {
+      "name": "OpenSansCondensed-Bold",
+      "font": "OpenSansCondensed-Bold.ttf"
+    },
+    {
+      "name": "OpenSansCondensed-Light",
+      "font": "OpenSansCondensed-Light.ttf"
+    },
+    {
+      "name": "OpenSansCondensed-Italic",
+      "font": "OpenSansCondensed-LightItalic.ttf"
+    },
+    {
+      "name": "LiberationSans",
+      "font": "LiberationSans-Regular.ttf"
+    },
+    {
+      "name": "LiberationSans-Bold",
+      "font": "LiberationSans-Bold.ttf"
+    },
+    {
+      "name": "LiberationSans-BoldItalic",
+      "font": "LiberationSans-BoldItalic.ttf"
+    },
+    {
+      "name": "LiberationSans-Italic",
+      "font": "LiberationSans-Italic.ttf"
+    },
+    {
+      "name": "LiberationSerif",
+      "font": "LiberationSerif-Regular.ttf"
+    },
+    {
+      "name": "LiberationSerif-Bold",
+      "font": "LiberationSerif-Bold.ttf"
+    },
+    {
+      "name": "LiberationSerif-BoldItalic",
+      "font": "LiberationSerif-BoldItalic.ttf"
+    },
+    {
+      "name": "LiberationSerif-Italic",
+      "font": "LiberationSerif-Italic.ttf"
+    },
+    {
+      "name": "LiberationMono",
+      "font": "LiberationMono-Regular.ttf"
+    },
+    {
+      "name": "LiberationMono-Bold",
+      "font": "LiberationMono-Bold.ttf"
+    },
+    {
+      "name": "LiberationMono-BoldItalic",
+      "font": "LiberationMono-BoldItalic.ttf"
+    },
+    {
+      "name": "LiberationMono-Italic",
+      "font": "LiberationMono-Italic.ttf"
+    }
+  ]
+}

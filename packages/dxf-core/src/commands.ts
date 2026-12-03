@@ -2,13 +2,31 @@
 // to the server on save. applyCommands is pure and shared: the browser uses it
 // to show edits at once, the server uses it to know what to write.
 
-import type { DxfEntity, Vec2 } from "./model";
+import {
+  follow,
+  isEditableDimension,
+  moveDimension,
+  moveText,
+  newDimension,
+  refresh,
+  type NewDimension,
+  type NewDimensionContext,
+} from "./dimensionEdits";
+import type { DimensionEntity, DxfEntity, Vec2 } from "./model";
 
 export type EditCommand =
   | { kind: "move"; handle: string; dx: number; dy: number }
   | { kind: "delete"; handle: string }
-  | { kind: "setProp"; handle: string; prop: string; value: number | string | Vec2 };
+  | { kind: "setProp"; handle: string; prop: string; value: number | string | Vec2 }
+  /** Puts a dimension's text (its middle) at `to`. */
+  | { kind: "moveDimText"; handle: string; to: Vec2 }
+  /**
+   * Adds a dimension. `handle` is the editor's name for it until it is saved
+   * (the file then gives it a real one); it must not be a handle in use.
+   */
+  | { kind: "addDimension"; handle: string; dimension: NewDimension };
 
+export type { NewDimension } from "./dimensionEdits";
 export class EditError extends Error {}
 
 /**
@@ -31,7 +49,8 @@ export const EDITABLE: Record<string, Record<string, ValueKind>> = {
   },
   TEXT: { layer: "name", insert: "vec2", text: "text", height: "positive" },
   MTEXT: { layer: "name", insert: "vec2", text: "mtext", height: "positive" },
-  DIMENSION: { layer: "name" },
+  // The text override: "<>" stands for the measured value, "" is the value alone.
+  DIMENSION: { layer: "name", text: "text" },
 };
 
 /** Final state per touched handle: the edited entity, or null when deleted. */
@@ -90,50 +109,133 @@ function moved(e: DxfEntity, dx: number, dy: number): DxfEntity {
     case "MTEXT":
       return { ...e, insert: shift(e.insert, dx, dy) };
     case "DIMENSION":
-      // Its drawing lives in an anonymous block that must be rebuilt too (Phase 7).
-      throw new EditError(`DIMENSION ${e.handle}: moving dimensions is not supported yet`);
+      return moveDimension(e, dx, dy);
   }
 }
 
 /** Huge moves can overflow to Infinity, which cannot be written to DXF. */
-function finite(e: DxfEntity, where: string): DxfEntity {
-  const points = Object.values(e).filter((v): v is Vec2 => typeof v === "object" && v !== null);
+function finite<T extends DxfEntity>(e: T, where: string): T {
+  const points = Object.values(e).filter(
+    (v): v is Vec2 => typeof v === "object" && v !== null && "x" in v,
+  );
   if (points.some((p) => !Number.isFinite(p.x) || !Number.isFinite(p.y))) {
     throw new EditError(`${where}: the result is too far away to store`);
   }
   return e;
 }
 
+const isPoint = (v: unknown): v is Vec2 =>
+  typeof v === "object" &&
+  v !== null &&
+  isFiniteNumber((v as Vec2).x) &&
+  isFiniteNumber((v as Vec2).y);
+
+/** Checks an addDimension command's dimension; returns the problem, or null. */
+function badDimension(dim: NewDimension | undefined): string | null {
+  if (typeof dim !== "object" || dim === null) return "no dimension given";
+  if (![0, 1, 3, 4].includes(dim.dimType)) return `dimension type ${dim.dimType} cannot be added`;
+  const points =
+    dim.dimType === 0 || dim.dimType === 1
+      ? [dim.defPoint, dim.defPoint2, dim.defPoint3]
+      : [dim.defPoint, dim.defPoint4];
+  if (!points.every(isPoint)) return "its points must be numbers";
+  // Far beyond any drawing; past this the layout's lengths overflow.
+  if (points.some((p) => Math.abs(p!.x) > 1e12 || Math.abs(p!.y) > 1e12))
+    return "its points must be within ±1e12";
+  const [a, b] =
+    dim.dimType <= 1 ? [dim.defPoint2!, dim.defPoint3!] : [dim.defPoint, dim.defPoint4!];
+  if (a.x === b.x && a.y === b.y) return "it measures nothing (its two points are the same)";
+  if (dim.angle !== undefined && !isFiniteNumber(dim.angle)) return "its angle must be a number";
+  return null;
+}
+
 /**
  * Applies commands in order to the parsed entities. Returns only the entities
- * the commands touched. Throws EditError for a command that cannot apply.
+ * the commands touched, added ones last. Throws EditError for a command that
+ * cannot apply. `ctx` gives the dimension styles (to lay dimensions out
+ * again) and the style and layer new dimensions take.
  */
 export function applyCommands(
   entities: readonly DxfEntity[],
   commands: readonly EditCommand[],
+  ctx?: NewDimensionContext,
 ): EditResult {
   const original = new Map(entities.map((e) => [e.handle, e]));
   const result: EditResult = new Map();
+  const dimensions = entities.filter((e) => e.type === "DIMENSION").map((e) => e.handle);
+  const state = (handle: string) =>
+    result.has(handle) ? result.get(handle) : original.get(handle);
+
+  /** Sets an entity's new state, and moves the dimensions attached to it. */
+  const set = (handle: string, before: DxfEntity, after: DxfEntity | null) => {
+    result.set(handle, after);
+    if (before.type === "DIMENSION") return;
+    for (const h of dimensions) {
+      const d = state(h) as DimensionEntity | null | undefined;
+      if (!d) continue;
+      const moved = follow(d, before, after, ctx);
+      if (moved) result.set(h, moved);
+    }
+  };
 
   commands.forEach((cmd, i) => {
     const where = `command ${i + 1} (${cmd.kind} ${cmd.handle})`;
-    const current = result.has(cmd.handle) ? result.get(cmd.handle) : original.get(cmd.handle);
+    if (cmd.kind === "addDimension") {
+      if (typeof cmd.handle !== "string" || cmd.handle.trim() === "")
+        throw new EditError(`${where}: a new dimension needs a handle`);
+      if (state(cmd.handle) !== undefined)
+        throw new EditError(`${where}: the handle is already in use`);
+      const problem = badDimension(cmd.dimension);
+      if (problem) throw new EditError(`${where}: ${problem}`);
+      if (cmd.dimension.layer !== undefined)
+        checkValue("name", cmd.dimension.layer, `${where} layer`);
+      if (cmd.dimension.style !== undefined) {
+        checkValue("name", cmd.dimension.style, `${where} style`);
+        if (
+          ctx &&
+          !ctx.dimStyles.some((s) => s.name.toLowerCase() === cmd.dimension.style!.toLowerCase())
+        )
+          throw new EditError(
+            `${where}: the drawing has no dimension style ${cmd.dimension.style}`,
+          );
+      }
+      result.set(cmd.handle, finite(newDimension(cmd.handle, cmd.dimension, ctx), where));
+      dimensions.push(cmd.handle);
+      return;
+    }
+    const current = state(cmd.handle);
     if (current === undefined)
       throw new EditError(`${where}: no supported entity with this handle`);
     if (current === null)
       throw new EditError(`${where}: the entity was deleted by an earlier command`);
+    const dimensionOnly = (what: string): DimensionEntity => {
+      if (current.type !== "DIMENSION") throw new EditError(`${where}: not a dimension`);
+      if (!isEditableDimension(current)) {
+        throw new EditError(
+          `${where}: ${what} is supported for linear, aligned, radius and diameter dimensions in the drawing plane only`,
+        );
+      }
+      return current;
+    };
 
     switch (cmd.kind) {
       case "delete":
-        result.set(cmd.handle, null);
+        set(cmd.handle, current, null);
         return;
       case "move":
         if (current.extrusion)
           throw new EditError(`${where}: entities with an extrusion (OCS) cannot be moved`);
         if (!isFiniteNumber(cmd.dx) || !isFiniteNumber(cmd.dy))
           throw new EditError(`${where}: dx and dy must be numbers`);
-        result.set(cmd.handle, finite(moved(current, cmd.dx, cmd.dy), where));
+        if (current.type === "DIMENSION") dimensionOnly("moving");
+        set(cmd.handle, current, finite(moved(current, cmd.dx, cmd.dy), where));
         return;
+      case "moveDimText": {
+        const d = dimensionOnly("moving the text");
+        if (!isPoint(cmd.to)) throw new EditError(`${where}: the text position must be a point`);
+        set(cmd.handle, current, finite(moveText(d, cmd.to, ctx), where));
+        return;
+      }
       case "setProp": {
         const kind = EDITABLE[current.type]?.[cmd.prop];
         if (!kind) throw new EditError(`${where}: ${current.type}.${cmd.prop} cannot be edited`);
@@ -142,6 +244,11 @@ export function applyCommands(
           throw new EditError(
             `${where}: the geometry of entities with an extrusion (OCS) cannot be edited`,
           );
+        }
+        if (current.type === "DIMENSION" && cmd.prop === "text") {
+          const d = dimensionOnly("changing the text");
+          set(cmd.handle, current, refresh({ ...d, text: cmd.value as string }, ctx));
+          return;
         }
         // Text that is not left/baseline aligned is placed by its alignment
         // point (11/21); readers recompute 10/20 from it. Changing only the
@@ -154,10 +261,10 @@ export function applyCommands(
         ) {
           const to = cmd.value as Vec2;
           const dx = to.x - current.insert.x;
-          result.set(cmd.handle, finite(moved(current, dx, to.y - current.insert.y), where));
+          set(cmd.handle, current, finite(moved(current, dx, to.y - current.insert.y), where));
           return;
         }
-        result.set(cmd.handle, { ...current, [cmd.prop]: cmd.value } as DxfEntity);
+        set(cmd.handle, current, { ...current, [cmd.prop]: cmd.value } as DxfEntity);
         return;
       }
       default:

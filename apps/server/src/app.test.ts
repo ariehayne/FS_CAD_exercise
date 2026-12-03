@@ -200,6 +200,30 @@ describe("POST /drawings/:id/save", () => {
     expect(Buffer.compare(original.rawPayload, file)).toBe(0);
   });
 
+  it("saves dimension edits: a moved text and an added dimension", async () => {
+    const file = readFixture("generated/dimensions.dxf");
+    const { id } = (await upload(app, file)).json<DrawingMeta>();
+    const doc = parseDxf(new Uint8Array(file)).document;
+    const dim = doc.entities.find((e) => e.type === "DIMENSION")!;
+    const commands: EditCommand[] = [
+      { kind: "moveDimText", handle: dim.handle, to: { x: 30, y: -20 } },
+      {
+        kind: "addDimension",
+        handle: "new1",
+        dimension: { dimType: 4, defPoint: { x: 30, y: 30 }, defPoint4: { x: 42, y: 30 } },
+      },
+    ];
+    const res = await save(id, { commands });
+    expect(res.statusCode).toBe(200);
+    const after = parseDxf(new Uint8Array(res.rawPayload)).document;
+    const dims = after.entities.filter((e) => e.type === "DIMENSION");
+    expect(dims).toHaveLength(doc.entities.filter((e) => e.type === "DIMENSION").length + 1);
+    expect(dims.find((e) => e.handle === dim.handle)).toMatchObject({
+      textMidpoint: { x: 30, y: -20 },
+    });
+    expect(Buffer.compare(res.rawPayload, saveDxf(new Uint8Array(file), commands))).toBe(0);
+  });
+
   it("answers 422 with the reason when a command cannot be applied", async () => {
     const { id } = (
       await upload(app, readFixture("external/qcad/bracket.dxf"))

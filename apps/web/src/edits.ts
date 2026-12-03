@@ -8,6 +8,7 @@ import {
   type DxfEntity,
   type EditCommand,
   type EditResult,
+  type NewDimensionContext,
 } from "@cad/dxf-core";
 
 export interface History {
@@ -18,9 +19,14 @@ export interface History {
 export const emptyHistory: History = { done: [], undone: [] };
 
 /** Adds a command. Throws EditError when it cannot apply, leaving the history as it was. */
-export function push(h: History, original: readonly DxfEntity[], cmd: EditCommand): History {
+export function push(
+  h: History,
+  original: readonly DxfEntity[],
+  cmd: EditCommand,
+  ctx?: NewDimensionContext,
+): History {
   const done = [...h.done, cmd];
-  applyCommands(original, done);
+  applyCommands(original, done, ctx);
   return { done, undone: [] };
 }
 
@@ -35,19 +41,26 @@ export function redo(h: History): History {
 }
 
 export interface Edited {
-  /** The entities as they are now, in drawing order, without deleted ones. */
+  /** The entities as they are now, in drawing order, without deleted ones; added ones last. */
   entities: DxfEntity[];
   /** Touched handles: the entity as it is now, or null when deleted. */
   changed: EditResult;
 }
 
-export function edited(original: readonly DxfEntity[], done: readonly EditCommand[]): Edited {
-  const changed = applyCommands(original, done);
+export function edited(
+  original: readonly DxfEntity[],
+  done: readonly EditCommand[],
+  ctx?: NewDimensionContext,
+): Edited {
+  const changed = applyCommands(original, done, ctx);
   const entities: DxfEntity[] = [];
+  const handles = new Set<string>();
   for (const e of original) {
+    handles.add(e.handle);
     const now = changed.has(e.handle) ? changed.get(e.handle) : e;
     if (now) entities.push(now);
   }
+  for (const [handle, e] of changed) if (e && !handles.has(handle)) entities.push(e);
   return { entities, changed };
 }
 

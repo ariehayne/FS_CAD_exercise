@@ -15,6 +15,7 @@ const doc = (over: Partial<DxfDocumentJson> = {}): DxfDocumentJson => ({
   encoding: "utf-8",
   ltscale: 1,
   lwdefault: 25,
+  dimStyles: [],
   layers: [layer("0"), layer("thick", { lineweight: 50, linetype: "Dashed" })],
   linetypes: [
     { name: "Continuous", description: "", pattern: [], complex: false },

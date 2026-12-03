@@ -4,7 +4,15 @@
 import { describe, expect, it } from "vitest";
 import type { DxfEntity, EditResult } from "@cad/dxf-core";
 import type { DxfViewer } from "dxf-viewer";
-import { SceneSync } from "../apps/web/src/sceneSync";
+import { SceneSync as Sync } from "../apps/web/src/sceneSync";
+import { drawWith } from "../apps/web/src/viewerEntity";
+
+/** SceneSync drawing as the page does. */
+class SceneSync extends Sync {
+  constructor(viewer: DxfViewer) {
+    super(viewer, drawWith(viewer, { dimStyles: [], version: "AC1032" }));
+  }
+}
 
 function fakeViewer() {
   const hidden = new Set<number>();
@@ -87,5 +95,36 @@ describe("SceneSync", () => {
     expect(overlays.size).toBe(1);
     sync.dispose();
     expect(overlays.size).toBe(0);
+  });
+
+  it("draws an added dimension from its layout, hiding nothing", async () => {
+    const { viewer, hidden, overlays } = fakeViewer();
+    const drawn: unknown[][] = [];
+    const add = viewer.AddEntityOverlay.bind(viewer);
+    viewer.AddEntityOverlay = (items, opts) => {
+      drawn.push(items);
+      return add(items, opts);
+    };
+    const dim: DxfEntity = {
+      handle: "new1",
+      line: 0,
+      layer: "DIMS",
+      type: "DIMENSION",
+      dimType: 0,
+      flags: 32,
+      style: "Standard",
+      angle: 0,
+      defPoint: { x: 0, y: -10 },
+      defPoint2: { x: 0, y: 0 },
+      defPoint3: { x: 10, y: 0 },
+    };
+    new SceneSync(viewer).setEdited(new Map([["new1", dim]]), () => undefined);
+    await settle();
+    expect(hidden.size).toBe(0);
+    expect(overlays.size).toBe(1);
+    const types = (drawn[0] as { type: string; layer: string }[]).map((x) => x.type);
+    // AutoCAD's default style centers the text on the line, cutting it in two.
+    expect(types).toEqual(["LINE", "LINE", "LINE", "LINE", "SOLID", "SOLID", "MTEXT"]);
+    expect((drawn[0] as { layer: string }[]).every((x) => x.layer === "DIMS")).toBe(true);
   });
 });

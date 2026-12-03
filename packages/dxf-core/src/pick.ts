@@ -58,7 +58,8 @@ export function distanceToBox(p: Vec2, box: Box): number {
 
 /**
  * The outline a TEXT or MTEXT entity was drawn in (corners, in drawing
- * coordinates), or null to use the estimated box.
+ * coordinates), or null to use the estimated box. For a DIMENSION: the box of
+ * its text, picked as well as its lines.
  */
 export type TextOutline = (e: DxfEntity) => Vec2[] | null;
 
@@ -200,6 +201,9 @@ const mirror = (p: Vec2): Vec2 => ({ x: -p.x, y: p.y });
 /** Distance from p to the entity, in drawing units (0 inside a text box). */
 export function distanceTo(e: DxfEntity, p: Vec2, textOutline?: TextOutline): number {
   const drawn = textOutline?.(e);
+  // A dimension's outline is its text's box; its lines count too.
+  if (drawn && e.type === "DIMENSION")
+    return Math.min(distanceToPolygon(p, drawn), ocsDistance(e, p));
   if (drawn) return distanceToPolygon(p, drawn);
   return ocsDistance(e, mirroredX(e) ? mirror(p) : p);
 }

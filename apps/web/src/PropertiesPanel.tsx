@@ -20,8 +20,22 @@ const LABELS: Record<string, string> = {
 
 export type PropValue = number | string | Vec2;
 
+/** What the panel shows about a selected dimension. */
+export interface DimensionInfo {
+  /** "Linear", "Radius", ... */
+  kind: string;
+  style: string;
+  /** The measured value as the dimension's style writes it, e.g. "R12.5". */
+  measured: string | null;
+  /** The text shown: the override with the value in it. */
+  shown: string;
+  /** Whether its text and geometry can be edited (linear, aligned, radius, diameter). */
+  editable: boolean;
+}
+
 interface Props {
   entity: DxfEntity | null;
+  dimension: DimensionInfo | null;
   /** The selected entity's resolved lineweight and linetype. */
   lineStyle: LineStyle | null;
   layers: string[];
@@ -78,6 +92,7 @@ const FROM = { entity: "", layer: " (ByLayer)", default: " (default)" } as const
 
 function EntityProps({
   entity,
+  dimension,
   lineStyle,
   layers,
   onSet,
@@ -96,6 +111,24 @@ function EntityProps({
       <dl>
         <dt>Handle</dt>
         <dd>{entity.handle}</dd>
+        {dimension && (
+          <>
+            <dt>Kind</dt>
+            <dd>{dimension.kind}</dd>
+            <dt>Style</dt>
+            <dd>
+              <bdi>{dimension.style}</bdi>
+            </dd>
+            <dt>Measured</dt>
+            <dd>
+              <bdi>{dimension.measured ?? "—"}</bdi>
+            </dd>
+            <dt>Shown</dt>
+            <dd>
+              <bdi>{dimension.shown === "" ? "(no text)" : dimension.shown}</bdi>
+            </dd>
+          </>
+        )}
         {lineStyle && (
           <>
             <dt>Lineweight</dt>
@@ -109,32 +142,49 @@ function EntityProps({
             </dd>
           </>
         )}
-        {Object.entries(kinds).map(([prop, kind]) => (
-          <div key={prop}>
-            <dt>{LABELS[prop] ?? prop}</dt>
-            <dd>
-              {kind === "name" ? (
-                <select value={entity.layer} onChange={(e) => onSet(prop, e.target.value)}>
-                  {(layers.includes(entity.layer) ? layers : [entity.layer, ...layers]).map((l) => (
-                    <option key={l} value={l}>
-                      {l}
-                    </option>
-                  ))}
-                </select>
-              ) : kind === "vec2" ? (
-                <PointField value={record[prop] as Vec2} onSet={(v) => onSet(prop, v)} />
-              ) : kind === "text" || kind === "mtext" ? (
-                <Field value={String(record[prop])} onSet={(v) => onSet(prop, v)} dir="auto" />
-              ) : (
-                <NumberField value={record[prop] as number} onSet={(v) => onSet(prop, v)} />
-              )}
-            </dd>
-          </div>
-        ))}
+        {Object.entries(kinds)
+          // A dimension this tool cannot lay out again keeps its text.
+          .filter(([prop]) => !dimension || dimension.editable || prop === "layer")
+          .map(([prop, kind]) => (
+            <div key={prop}>
+              <dt>{dimension && prop === "text" ? "Text override" : (LABELS[prop] ?? prop)}</dt>
+              <dd>
+                {kind === "name" ? (
+                  <select value={entity.layer} onChange={(e) => onSet(prop, e.target.value)}>
+                    {(layers.includes(entity.layer) ? layers : [entity.layer, ...layers]).map(
+                      (l) => (
+                        <option key={l} value={l}>
+                          {l}
+                        </option>
+                      ),
+                    )}
+                  </select>
+                ) : kind === "vec2" ? (
+                  <PointField value={record[prop] as Vec2} onSet={(v) => onSet(prop, v)} />
+                ) : kind === "text" || kind === "mtext" ? (
+                  <Field
+                    value={String(record[prop] ?? "")}
+                    onSet={(v) => onSet(prop, v)}
+                    dir="auto"
+                  />
+                ) : (
+                  <NumberField value={record[prop] as number} onSet={(v) => onSet(prop, v)} />
+                )}
+              </dd>
+            </div>
+          ))}
       </dl>
-      {entity.type === "DIMENSION" && (
-        <p className="muted">Dimensions can be deleted or moved to another layer.</p>
-      )}
+      {dimension &&
+        (dimension.editable ? (
+          <p className="muted">
+            Text: &lt;&gt; stands for the measured value; a single space hides the text. Drag the
+            dimension to move its text.
+          </p>
+        ) : (
+          <p className="muted">
+            {dimension.kind} dimensions can be deleted or moved to another layer.
+          </p>
+        ))}
     </>
   );
 }

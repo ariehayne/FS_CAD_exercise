@@ -61,3 +61,28 @@ describe("editor history", () => {
     expect(visibleEntities(doc, es).map((e) => e.handle)).toEqual(["A"]);
   });
 });
+
+describe("added dimensions", () => {
+  it("are listed after the file's entities, and go away on undo", () => {
+    const h = push(emptyHistory, original, {
+      kind: "addDimension",
+      handle: "new1",
+      dimension: { dimType: 4, defPoint: { x: 5, y: 5 }, defPoint4: { x: 6, y: 5 } },
+    });
+    const now = edited(original, h.done, { dimStyles: [], currentLayer: "DIMS" });
+    expect(now.entities.map((e) => e.handle)).toEqual(["A", "B", "new1"]);
+    expect(now.entities[2]).toMatchObject({ type: "DIMENSION", layer: "DIMS", line: 0 });
+    expect(edited(original, undo(h).done).entities.map((e) => e.handle)).toEqual(["A", "B"]);
+  });
+
+  it("follow the circle they were put on", () => {
+    let h = push(emptyHistory, original, {
+      kind: "addDimension",
+      handle: "new1",
+      dimension: { dimType: 4, defPoint: { x: 5, y: 5 }, defPoint4: { x: 6, y: 5 } },
+    });
+    h = push(h, original, { kind: "move", handle: "B", dx: 2, dy: 0 });
+    const dim = edited(original, h.done).entities.find((e) => e.handle === "new1")!;
+    expect(dim).toMatchObject({ defPoint: { x: 7, y: 5 }, defPoint4: { x: 8, y: 5 } });
+  });
+});

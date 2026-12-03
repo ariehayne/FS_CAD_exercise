@@ -1,9 +1,17 @@
-// Marks on the selected entity, drawn in screen space over the canvas: grips
-// at its key points, and an outline around text (as drawn, when the viewer
-// measured it). Follows pan and zoom.
+// Marks drawn in screen space over the canvas, following pan and zoom: on the
+// selected entity, grips at its key points and an outline around text (as
+// drawn, when the viewer measured it); for a dimension tool, its points and
+// the snap under the cursor.
 
 import { useEffect, useReducer } from "react";
-import { keyPoints, outline, type DxfEntity, type TextOutline, type Vec2 } from "@cad/dxf-core";
+import {
+  keyPoints,
+  outline,
+  type DxfEntity,
+  type Snap,
+  type TextOutline,
+  type Vec2,
+} from "@cad/dxf-core";
 import type { DxfViewer } from "dxf-viewer";
 
 const GRIP = 7;
@@ -53,6 +61,45 @@ export function SelectionMarks({ viewer, entity, offset, color, textOutline }: P
             stroke="#000"
           />
         ))}
+    </svg>
+  );
+}
+
+/** What a dimension tool shows: the points picked so far and the snap under the cursor. */
+export function ToolMarks({
+  viewer,
+  points,
+  snap,
+  color,
+}: {
+  viewer: DxfViewer;
+  points: Vec2[];
+  snap: Snap | null;
+  color: string;
+}) {
+  const [, redraw] = useReducer((n: number) => n + 1, 0);
+  useEffect(() => {
+    viewer.Subscribe("viewChanged", redraw);
+    return () => viewer.Unsubscribe("viewChanged", redraw);
+  }, [viewer]);
+  const o = viewer.GetOrigin();
+  const screen = (p: Vec2) => viewer.SceneToCanvasCoord(p.x - o.x, p.y - o.y);
+  const s = snap && screen(snap.point);
+  const r = 6;
+  return (
+    <svg className="viewer-marks" aria-hidden="true">
+      {points.map(screen).map((p, i) => (
+        <circle key={i} cx={p.x} cy={p.y} r={3} fill={color} />
+      ))}
+      {s && snap && (
+        <g stroke={color} strokeWidth={2} fill="none">
+          {snap.kind === "end" && <rect x={s.x - r} y={s.y - r} width={2 * r} height={2 * r} />}
+          {snap.kind === "center" && <circle cx={s.x} cy={s.y} r={r} />}
+          {snap.kind === "mid" && (
+            <polygon points={`${s.x},${s.y - r} ${s.x + r},${s.y + r} ${s.x - r},${s.y + r}`} />
+          )}
+        </g>
+      )}
     </svg>
   );
 }

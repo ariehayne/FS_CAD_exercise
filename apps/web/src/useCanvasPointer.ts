@@ -25,6 +25,14 @@ export interface PointerHandlers {
   drag?(e: DxfEntity, d: Vec2): void;
   /** The drag ended: moved by d, or cancelled (null). */
   drop?(e: DxfEntity, d: Vec2 | null): void;
+  /**
+   * A tool that takes points (adding a dimension): while set, moves and
+   * clicks go to it instead of hovering and selecting, and nothing is dragged.
+   */
+  tool?: {
+    move(p: Vec2, tolerance: number): void;
+    click(p: Vec2, tolerance: number): void;
+  } | null;
 }
 
 export function useCanvasPointer(viewer: DxfViewer | null, handlers: PointerHandlers): void {
@@ -73,7 +81,7 @@ export function useCanvasPointer(viewer: DxfViewer | null, handlers: PointerHand
     const onDown = (ev: PointerEvent) => {
       if (ev.button !== 0 || ev.target !== canvas) return;
       const at = toDrawing(ev);
-      const target = h.current.dragTarget?.(at, tolerance()) ?? null;
+      const target = h.current.tool ? null : (h.current.dragTarget?.(at, tolerance()) ?? null);
       press = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, at, target, moved: false };
       if (target) {
         setPanning(false);
@@ -92,16 +100,21 @@ export function useCanvasPointer(viewer: DxfViewer | null, handlers: PointerHand
         return; // no hovering while panning or dragging
       }
       cancelAnimationFrame(hoverFrame);
-      hoverFrame = requestAnimationFrame(() =>
-        h.current.hover(h.current.pick(toDrawing(ev), tolerance())),
-      );
+      hoverFrame = requestAnimationFrame(() => {
+        const p = toDrawing(ev);
+        if (h.current.tool) h.current.tool.move(p, tolerance());
+        else h.current.hover(h.current.pick(p, tolerance()));
+      });
     };
 
     const onUp = (ev: PointerEvent) => {
       if (!press || ev.pointerId !== press.id) return;
       const p = toDrawing(ev);
       if (press.target) endDrag({ x: p.x - press.at.x, y: p.y - press.at.y });
-      if (!press.moved) h.current.click(h.current.pick(p, tolerance()));
+      if (!press.moved) {
+        if (h.current.tool) h.current.tool.click(p, tolerance());
+        else h.current.click(h.current.pick(p, tolerance()));
+      }
       press = null;
     };
 

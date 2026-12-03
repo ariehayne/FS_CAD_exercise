@@ -3,10 +3,11 @@
 // out; every other byte is copied from the original.
 
 import { applyCommands, EditError, type EditCommand } from "./commands";
+import { DimensionWriter } from "./dimensionSave";
 import { parseDxf, type ParsedDxf } from "./document";
 import { getCodec } from "./encoding";
 import type { EntitySource } from "./entities";
-import type { DxfEntity, Vec2 } from "./model";
+import type { DimensionEntity, DxfEntity, Vec2 } from "./model";
 import { latin1 } from "./tokenizer";
 import { applySplices, type Splice } from "./writer";
 
@@ -41,18 +42,36 @@ export function formatNumber(n: number): string {
 export function saveDxf(original: Uint8Array, commands: readonly EditCommand[]): Uint8Array {
   if (commands.length === 0) return applySplices(original, []);
   const parsed = parseDxf(original);
-  const edits = applyCommands(parsed.document.entities, commands);
+  const edits = applyCommands(parsed.document.entities, commands, parsed.document);
   const before = new Map(parsed.document.entities.map((e) => [e.handle, e]));
+  const dimensions = new DimensionWriter(parsed);
 
   const splices: Splice[] = [];
   // Handles in file order, so splice order (and output) never depends on command order.
   for (const [handle, src] of parsed.sources) {
     if (!edits.has(handle)) continue;
     const after = edits.get(handle)!;
-    if (after === null) splices.push(deleteSplice(parsed, src));
-    else splices.push(...valueSplices(parsed, src, before.get(handle)!, after));
+    const was = before.get(handle)!;
+    if (after === null) {
+      splices.push(deleteSplice(parsed, src));
+      continue;
+    }
+    splices.push(...valueSplices(parsed, src, was, after));
+    if (after.type === "DIMENSION" && redrawn(was as DimensionEntity, after)) {
+      dimensions.edited(src, was as DimensionEntity, after);
+    }
   }
+  // Added dimensions, in the order they were added; deleted again ones are gone.
+  for (const [handle, after] of edits) {
+    if (!before.has(handle) && after?.type === "DIMENSION") dimensions.added(after);
+  }
+  splices.push(...dimensions.finish());
   return applySplices(original, splices);
+}
+
+/** Whether a dimension changed more than its layer, so its block must be drawn again. */
+function redrawn(before: DimensionEntity, after: DimensionEntity): boolean {
+  return JSON.stringify({ ...before, layer: "" }) !== JSON.stringify({ ...after, layer: "" });
 }
 
 function deleteSplice(parsed: ParsedDxf, src: EntitySource): Splice {

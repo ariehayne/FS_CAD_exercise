@@ -6,8 +6,16 @@
 // dxf-core's edited entity. Everything else (style, alignment, color, ...) is
 // left as the viewer parsed it.
 
-import type { DxfEntity, Vec2 } from "@cad/dxf-core";
-import type { ParsedDxfEntity } from "dxf-viewer";
+import {
+  dimensionLayout,
+  dimStyleOf,
+  isLaidOut,
+  type DimContext,
+  type DimensionEntity,
+  type DxfEntity,
+  type Vec2,
+} from "@cad/dxf-core";
+import type { DxfViewer, ParsedDxfEntity } from "dxf-viewer";
 
 const DEG = Math.PI / 180;
 
@@ -48,7 +56,89 @@ export function toViewerEntity(parsed: ParsedDxfEntity, e: DxfEntity): ParsedDxf
       v.text = e.text;
       break;
     case "DIMENSION":
-      break; // only its layer can be edited
+      break; // drawn from its block; see toViewerEntities
   }
   return v;
+}
+
+/** What drawing an edited dimension needs from the document. */
+export interface DrawContext extends DimContext {
+  /** $ACADVER: R12 files get TEXT where later ones get MTEXT, as when saving. */
+  version?: string;
+}
+
+/**
+ * An entity as the viewer's entities to draw. A dimension that was edited or
+ * added is drawn from its layout (the block the file has for it is stale, or
+ * there is none): the same lines, arrowheads and text saving writes into its
+ * new block. Null when there is nothing to draw it from.
+ */
+export function toViewerEntities(
+  parsed: ParsedDxfEntity | null,
+  e: DxfEntity,
+  ctx: DrawContext,
+  edited: boolean,
+): ParsedDxfEntity[] | null {
+  if (e.type === "DIMENSION" && (edited || !parsed) && isLaidOut(e) && !e.extrusion) {
+    return dimensionEntities(parsed, e, ctx);
+  }
+  return parsed ? [toViewerEntity(parsed, e)] : null;
+}
+
+/** SceneSync's draw function for a viewer: the file's parsed entity, edited as `e` is. */
+export function drawWith(viewer: DxfViewer, ctx: DrawContext) {
+  return (e: DxfEntity, edited: boolean) =>
+    toViewerEntities(e.line > 0 ? viewer.GetParsedEntity(e.line) : null, e, ctx, edited);
+}
+
+const at = (p: Vec2) => ({ x: p.x, y: p.y, z: 0 });
+
+function dimensionEntities(
+  parsed: ParsedDxfEntity | null,
+  d: DimensionEntity,
+  ctx: DrawContext,
+): ParsedDxfEntity[] | null {
+  const layout = dimensionLayout(d, dimStyleOf(ctx, d));
+  if (!layout) return null;
+  // The dimension's own color and line style, which its block content takes (ByBlock).
+  const common: Record<string, unknown> = { layer: d.layer };
+  for (const key of ["colorIndex", "color", "lineType", "lineweight", "lineTypeScale"]) {
+    if (parsed?.[key] !== undefined) common[key] = parsed[key] as unknown;
+  }
+  const out: ParsedDxfEntity[] = [];
+  for (const [a, b] of [...layout.extensions, ...layout.lines]) {
+    out.push({ ...common, type: "LINE", vertices: [at(a), at(b)] });
+  }
+  for (const [tip, b, c] of layout.arrows) {
+    out.push({ ...common, type: "SOLID", points: [at(tip), at(b), at(c), at(c)] });
+  }
+  const t = layout.text;
+  if (t) {
+    const r12 = !ctx.version || ctx.version <= "AC1009";
+    if (r12) {
+      out.push({
+        ...common,
+        type: "TEXT",
+        startPoint: at(t.at),
+        endPoint: at(t.at),
+        textHeight: t.height,
+        rotation: t.rotation,
+        text: t.content,
+        halign: 1,
+        valign: 2,
+      });
+    } else {
+      const rad = (t.rotation * Math.PI) / 180;
+      out.push({
+        ...common,
+        type: "MTEXT",
+        position: at(t.at),
+        direction: { x: Math.cos(rad), y: Math.sin(rad), z: 0 },
+        height: t.height,
+        attachmentPoint: 5,
+        text: t.content,
+      });
+    }
+  }
+  return out;
 }

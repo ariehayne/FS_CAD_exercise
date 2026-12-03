@@ -11,8 +11,7 @@
 
 import type { Group } from "three";
 import type { DxfEntity, EditResult, Vec2 } from "@cad/dxf-core";
-import type { DxfViewer } from "dxf-viewer";
-import { toViewerEntity } from "./viewerEntity";
+import type { DxfViewer, ParsedDxfEntity } from "dxf-viewer";
 
 export const HOVER_COLOR = 0x4fc3f7;
 export const SELECT_COLOR = 0xffb300;
@@ -34,7 +33,14 @@ export class SceneSync {
   /** Called when an edited entity's overlay has been replaced, e.g. to read its text box again. */
   onEditDrawn: (() => void) | null = null;
 
-  constructor(private readonly viewer: DxfViewer) {}
+  /**
+   * @param draw The viewer entities to draw `e` with; `edited` when it differs
+   *  from the file (a dimension is then drawn from its layout, not its block).
+   */
+  constructor(
+    private readonly viewer: DxfViewer,
+    private readonly draw: (e: DxfEntity, edited: boolean) => ParsedDxfEntity[] | null,
+  ) {}
 
   /** The box an edited text entity is drawn in, from its overlay; null until that is built. */
   editedTextBox(handle: string, line: number): Vec2[] | null {
@@ -58,13 +64,22 @@ export class SceneSync {
     }
     for (const [handle, e] of changed) {
       const line = lineOf(handle);
-      if (line === undefined) continue;
+      // An added entity: nothing in the file to hide.
+      if (line === undefined) {
+        this.setSlot(`edit:${handle}`, e, null);
+        continue;
+      }
       if (!this.hidden.has(handle)) {
         this.viewer.SetEntityHidden(line, true);
         this.hidden.set(handle, line);
       }
       this.setSlot(`edit:${handle}`, e, null);
     }
+  }
+
+  /** Draws a dimension being added (or nothing), as it will be drawn. */
+  setPreview(e: DxfEntity | null): void {
+    this.setSlot("preview", e, null);
   }
 
   /** Draws `e` (or nothing) in the hover or selection color. */
@@ -119,19 +134,20 @@ export class SceneSync {
   private setSlot(key: string, e: DxfEntity | null, color: number | null): void {
     const slot = this.slots.get(key) ?? { key: "", generation: 0, group: null };
     this.slots.set(key, slot);
-    const parsed = e ? this.viewer.GetParsedEntity(e.line) : null;
-    const want = e && parsed ? JSON.stringify(e) : "";
+    const edited = e !== null && (key.startsWith("edit:") || this.changed.has(e.handle));
+    const items = e ? this.draw(e, edited) : null;
+    const want = e && items ? JSON.stringify([e, edited]) : "";
     if (want === slot.key) return;
     slot.key = want;
     const generation = ++slot.generation;
-    if (!e || !parsed) {
+    if (!e || !items) {
       this.viewer.RemoveOverlay(slot.group);
       slot.group = null;
       return;
     }
-    const renderOrder = key === "select" ? 3 : key === "hover" ? 2 : 1;
+    const renderOrder = key === "select" ? 3 : key === "hover" || key === "preview" ? 2 : 1;
     this.viewer
-      .AddEntityOverlay([toViewerEntity(parsed, e)], { color, renderOrder })
+      .AddEntityOverlay(items, { color, renderOrder })
       .then((group) => {
         if (this.disposed || generation !== slot.generation) {
           this.viewer.RemoveOverlay(group);

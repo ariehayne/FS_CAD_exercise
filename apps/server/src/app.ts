@@ -60,7 +60,10 @@ const saveSchema = {
         items: {
           type: "object",
           required: ["kind", "handle"],
-          properties: { kind: { enum: ["move", "delete", "setProp"] }, handle: { type: "string" } },
+          properties: {
+            kind: { enum: ["move", "delete", "setProp", "moveDimText", "addDimension"] },
+            handle: { type: "string" },
+          },
         },
       },
     },

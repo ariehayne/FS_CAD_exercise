@@ -1,6 +1,12 @@
 // Entry point for reading: bytes in, JSON model plus source map out.
 
-import { parseEntities, parseLayers, parseStyles, type EntitySource } from "./entities";
+import {
+  parseDimStyles,
+  parseEntities,
+  parseLayers,
+  parseStyles,
+  type EntitySource,
+} from "./entities";
 import type { DxfDocumentJson } from "./model";
 import { parseLinetypes } from "./styles";
 import { readStructure, type DxfStructure } from "./structure";
@@ -21,6 +27,7 @@ export function parseDxf(bytes: Uint8Array): ParsedDxf {
   const layers = parseLayers(structure, warnings);
   const linetypes = parseLinetypes(structure, warnings);
   const styles = parseStyles(structure, warnings);
+  const dimStyles = parseDimStyles(structure, warnings);
   const { entities, sources, skipped } = parseEntities(structure, warnings);
 
   const header = (name: string) => structure.header.get(name)?.[0]?.value.trim();
@@ -37,12 +44,17 @@ export function parseDxf(bytes: Uint8Array): ParsedDxf {
     layers,
     linetypes,
     styles,
+    dimStyles,
     entities,
     skipped,
     warnings,
   };
   const version = header("$ACADVER");
   if (version) document.version = version;
+  const dimStyle = header("$DIMSTYLE");
+  if (dimStyle) document.dimStyle = dimStyle;
+  const layer = header("$CLAYER");
+  if (layer) document.currentLayer = layer;
   if (Number.isInteger(units)) document.units = units;
   return { document, structure, sources };
 }

@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { FIXTURES_DIR, listFixtures, readFixture } from "../../../tests/helpers/fixtures";
-import { EditError, type EditCommand } from "./commands";
+import { applyCommands, EditError, type EditCommand } from "./commands";
 import { parseDxf } from "./document";
 import type { DxfEntity, MTextEntity } from "./model";
 import { formatNumber, saveDxf, splitMTextChunks } from "./save";
@@ -165,13 +165,18 @@ describe("saveDxf", () => {
     // everything outside the ENTITIES section.
     const r0 = recordBytes(original);
     const r1 = recordBytes(saved);
-    const touched = new Set([a!.handle, b!.handle, c!.handle]);
+    // Dimensions on the edited geometry follow it, and their blocks are redrawn.
+    const followed = [...applyCommands(before.entities, commands, before).keys()].filter(
+      (h) => !commands.some((c) => c.handle === h),
+    );
+    for (const h of followed) expect(entities.get(h)!.type).toBe("DIMENSION");
+    const touched = new Set([a!.handle, b!.handle, c!.handle, ...followed]);
     for (const [handle, bytes] of r0) {
       if (touched.has(handle)) continue;
       expect(r1.get(handle), `entity ${handle}`).toBe(bytes);
     }
     expect(r1.size).toBe(r0.size - 1);
-    expect(outsideEntities(saved)).toEqual(outsideEntities(original));
+    if (followed.length === 0) expect(outsideEntities(saved)).toEqual(outsideEntities(original));
   });
 
   it("writes Hebrew into a cp1255 file as cp1255 bytes, escaping what cp1255 lacks", () => {
@@ -329,12 +334,12 @@ describe("saveDxf", () => {
     expect(byHandle(saved).get(t.handle)).toMatchObject({ text: "מראה", layer: "M" });
   });
 
-  it("refuses to move a DIMENSION until its block can be rebuilt", () => {
+  it("moves a DIMENSION: its points, and its block drawn again", () => {
     const original = load("external/cadzinho/linear_dim.dxf");
     const d = parseDxf(original).document.entities.find((e) => e.type === "DIMENSION")!;
-    expect(() => saveDxf(original, [{ kind: "move", handle: d.handle, dx: 1, dy: 1 }])).toThrow(
-      /not supported yet/,
-    );
+    const saved = saveDxf(original, [{ kind: "move", handle: d.handle, dx: 1, dy: 1 }]);
+    const moved = byHandle(saved).get(d.handle) as typeof d;
+    expect(moved.defPoint).toEqual({ x: d.defPoint.x + 1, y: d.defPoint.y + 1 });
     // Deleting one is fine.
     expect(byHandle(saveDxf(original, [{ kind: "delete", handle: d.handle }])).has(d.handle)).toBe(
       false,

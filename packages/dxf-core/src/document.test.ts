@@ -116,7 +116,7 @@ describe("parseDxf matches ezdxf on every readable test file", () => {
     const warnings = parse(name).warnings.map((w) => w.message);
     if (name === "external/ezdxf/text_negative_extrusion.dxf") {
       expect(warnings).toHaveLength(1);
-      expect(warnings[0]).toMatch(/^62 CIRCLE\/ARC\/TEXT entities use an extrusion/);
+      expect(warnings[0]).toMatch(/^62 CIRCLE\/ARC\/TEXT\/DIMENSION entities use an extrusion/);
     } else if (name === "external/ezdxf/circle_radius_le_0.dxf") {
       expect(warnings).toHaveLength(2);
       for (const w of warnings) expect(w).toMatch(/radius .* is not positive/);
