@@ -27,3 +27,19 @@ Files are stored byte-for-byte as downloaded (`.gitattributes` disables line-end
 
 Line endings: CRLF in QCAD `bracket`, `flange`, `calibration`, CadZinho `dim_angular`,
 `script_world`, ezdxf `text`; LF everywhere else.
+
+## Generated files (`generated/`)
+
+Made by `.venv/bin/python scripts/make_fixtures.py` (ezdxf pinned in `scripts/requirements.txt`).
+Output is deterministic: fixed dates and GUIDs, so re-running gives identical bytes.
+Every sample appears as TEXT (left) and MTEXT (right), with a red cross at each insertion point.
+
+| File | What it tests |
+|---|---|
+| `hebrew_basic.dxf` | Hebrew alone, including geresh/gershayim (`ממ״ד`) |
+| `hebrew_mixed.dxf` | Hebrew with numbers, Latin, units, dates, negatives, parentheses, quotes |
+| `hebrew_mtext_format.dxf` | Hebrew with `\P`, `\H`, `\f…\|b1\|i1`, unknown codes, stacked fractions; all 72/73 TEXT alignments; ALIGNED/FIT; rotation fan |
+| `hebrew_r2000_cp1255.dxf` | R2000 file in the Windows Hebrew code page (`$DWGCODEPAGE = ANSI_1255`), **not UTF-8** |
+| `multilang_mixed.dxf` | Hebrew + Arabic + Latin on one line, Cyrillic, Greek, CJK, Devanagari, Thai, emoji, technical symbols |
+| `missing_font.dxf` | STYLE entries pointing at TTF/SHX fonts that do not exist (fallback + "missing fonts" list) |
+| `edge_cases.dxf` | Deliberately damaged: 999 comments, LINE without handle, non-numeric coordinate, zero and negative radius, unknown entity type, left-padded group codes; plus unsupported types (LWPOLYLINE, SPLINE, ELLIPSE, HATCH, POINT, INSERT). ezdxf itself refuses this file. |
