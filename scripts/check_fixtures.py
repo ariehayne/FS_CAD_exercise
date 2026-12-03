@@ -8,10 +8,11 @@ tested against these files, so ezdxf acts as an independent second opinion:
     by a git line-ending conversion), which the round-trip tests rely on;
   - the handle, type and layer of every supported model-space entity;
   - the LAYER table (lineweight, linetype) and STYLE table (font).
-If ezdxf cannot load a whole document (it crashes on the CadZinho files
-because they have no "Normal" plot style), the ENTITIES section is read with
-ezdxf's streaming reader (iterdxf) instead, and the tables are left out
-("reader": "iterdxf"). Files neither reader can read (edge_cases.dxf, on
+If ezdxf cannot load a whole document (it crashes on 8 of the 9 CadZinho
+files because they have no "Normal" plot style), the ENTITIES section is read
+with ezdxf's streaming reader (iterdxf) instead, and the tables are left out
+("reader": "iterdxf"). That includes script_world and shx_fonts, so their
+LAYER/STYLE expectations have to come from hand-written tests. Files neither reader can read (edge_cases.dxf, on
 purpose) are recorded as "readable": false; their expectations are written by
 hand in the tests.
 """
@@ -58,7 +59,10 @@ def describe(path: Path) -> dict:
         readable=True,
         reader="ezdxf",
         dxfversion=doc.dxfversion,
-        encoding=doc.encoding,
+        # R2007+ (AC1021+) files are always UTF-8; $DWGCODEPAGE is only a hint
+        # there. Older files are in the code page that $DWGCODEPAGE names.
+        encoding="utf-8" if doc.dxfversion >= "AC1021" else doc.encoding,
+        dwgCodepage=doc.header.get("$DWGCODEPAGE", ""),
         auditErrors=len(auditor.errors),
         modelspaceCounts=dict(sorted(counts.items())),
         entities=[

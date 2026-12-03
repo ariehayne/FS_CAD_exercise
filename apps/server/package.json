@@ -13,6 +13,7 @@
     "tsx": "^4.23.15"
   },
   "dependencies": {
+    "@cad/dxf-core": "*",
     "fastify": "^5.12.8"
   }
 }

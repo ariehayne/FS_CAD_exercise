@@ -7,6 +7,7 @@
   "reader": "ezdxf",
   "dxfversion": "AC1015",
   "encoding": "cp1255",
+  "dwgCodepage": "ANSI_1255",
   "auditErrors": 0,
   "modelspaceCounts": {
     "LINE": 16,

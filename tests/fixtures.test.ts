@@ -37,6 +37,16 @@ describe("test files", () => {
     expect(unreadable).toEqual(["generated/edge_cases.dxf"]);
   });
 
+  it("records UTF-8 for R2007+ files and the code page for older ones", () => {
+    for (const f of fixtures) {
+      const e = loadExpected(f);
+      if (e.reader !== "ezdxf" || !e.dxfversion) continue;
+      if (e.dxfversion >= "AC1021") expect(e.encoding, f).toBe("utf-8");
+      else expect(e.encoding, f).not.toBe("utf-8");
+    }
+    expect(loadExpected("generated/hebrew_r2000_cp1255.dxf").encoding).toBe("cp1255");
+  });
+
   it("covers both CRLF and LF line endings", () => {
     const endings = new Set(fixtures.map((f) => loadExpected(f).lineEnding));
     expect(endings).toEqual(new Set(["LF", "CRLF"]));

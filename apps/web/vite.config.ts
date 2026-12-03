@@ -6,6 +6,6 @@ export default defineConfig({
   server: {
     port: 5173,
     // The browser talks to the backend through /api, so there is no CORS setup.
-    proxy: { "/api": { target: "http://localhost:3001", rewrite: (p) => p.replace(/^\/api/, "") } },
+    proxy: { "/api": { target: "http://127.0.0.1:3001", rewrite: (p) => p.replace(/^\/api/, "") } },
   },
 });

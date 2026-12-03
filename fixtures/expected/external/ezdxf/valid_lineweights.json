@@ -6,7 +6,8 @@
   "readable": true,
   "reader": "ezdxf",
   "dxfversion": "AC1027",
-  "encoding": "cp1252",
+  "encoding": "utf-8",
+  "dwgCodepage": "ANSI_1252",
   "auditErrors": 0,
   "modelspaceCounts": {
     "LINE": 25,

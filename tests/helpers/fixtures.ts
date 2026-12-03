@@ -23,7 +23,10 @@ export interface Expected {
   reader?: "ezdxf" | "iterdxf";
   error?: string;
   dxfversion?: string;
+  /** How text is actually stored: "utf-8" for R2007+ files, else the code page. */
   encoding?: string;
+  /** Raw $DWGCODEPAGE header value, e.g. "ANSI_1255". */
+  dwgCodepage?: string;
   modelspaceCounts?: Record<string, number>;
   /** Supported entity types in model space, in file order. */
   entities?: ExpectedEntity[];
