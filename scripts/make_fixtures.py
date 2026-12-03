@@ -344,6 +344,65 @@ def dimensions() -> None:
     save(dimensions_doc("R12"), "dimensions_r12.dxf")
 
 
+# --- Far from the origin -------------------------------------------------------
+
+
+FAR = 10_000_000.0
+
+
+def far_from_origin() -> None:
+    """A small part 10,000,000 mm from the origin, to zoom in until 1 mm fills the screen: a
+    1 mm square with 0.1 mm ticks, a 0.5 mm circle, 0.25 mm text, a 1 mm dimension, 0.1 mm
+    pins and a dashed line. In single precision (what a GPU uses) 10,000,000 has steps of 1,
+    so all of this would shake or collapse unless the viewer works relative to a point near
+    the drawing."""
+    doc = ezdxf.new("R2018", setup=True)
+    doc.header["$INSUNITS"] = 4  # millimetres
+    doc.layers.add("PART", color=7)
+    doc.layers.add("FINE", color=4)
+    doc.layers.add("DIMS", color=3)
+    msp = doc.modelspace()
+
+    def at(x: float, y: float) -> tuple[float, float]:
+        return (FAR + x, FAR + y)
+
+    part = {"layer": "PART"}
+    outline = [(0, 0), (40, 0), (40, 20), (0, 20), (0, 0)]
+    for a, b in zip(outline, outline[1:]):
+        msp.add_line(at(*a), at(*b), dxfattribs=part)
+    msp.add_circle(at(10, 10), 4, dxfattribs=part)
+    fine = {"layer": "FINE"}
+    square = [(30, 8), (31, 8), (31, 9), (30, 9), (30, 8)]
+    for a, b in zip(square, square[1:]):
+        msp.add_line(at(*a), at(*b), dxfattribs=fine)
+    for i in range(11):  # 0.1 mm ticks along the square's bottom edge, every fifth longer
+        x = 30 + i / 10
+        msp.add_line(at(x, 7.8), at(x, 7.6 if i % 5 else 7.4), dxfattribs=fine)
+    msp.add_circle(at(30.5, 8.5), 0.25, dxfattribs=fine)
+    # A grid of pins 0.1 mm apart below the ticks: one block inserted 44 times, enough
+    # for the viewer to draw it as instances (a transform per insert) rather than flatten it.
+    pin = doc.blocks.new("PIN")
+    pin.add_circle((0, 0), 0.03)
+    pin.add_line((-0.04, 0), (0.04, 0))
+    pin.add_line((0, -0.04), (0, 0.04))
+    for row in range(4):
+        for i in range(11):
+            msp.add_blockref("PIN", at(30 + i / 10, 7.2 - row / 10), dxfattribs=fine)
+    msp.add_line(at(0, -2), at(40, -2), dxfattribs={"layer": "PART", "linetype": "DASHED"})
+    msp.add_text("1 mm", height=0.25, dxfattribs=fine).set_placement(at(30, 9.2))
+    msp.add_text("10,000,000 mm from the origin", height=2,
+                 dxfattribs=part).set_placement(at(0, 23))
+    ds = "Standard"
+    dims = {"layer": "DIMS"}
+    msp.add_linear_dim(base=at(20, -6), p1=at(0, 0), p2=at(40, 0), dimstyle=ds,
+                       dxfattribs=dims).render()
+    msp.add_linear_dim(base=at(30.5, 10.5), p1=at(30, 9), p2=at(31, 9), dimstyle=ds,
+                       override={"dimtxt": 0.2, "dimasz": 0.15, "dimexo": 0.05,
+                                 "dimexe": 0.1, "dimgap": 0.05, "dimdec": 2},
+                       dxfattribs=dims).render()
+    save(doc, "far_from_origin.dxf")
+
+
 if __name__ == "__main__":
     print("Generating fixtures (ezdxf", ezdxf.__version__ + ")")
     hebrew_basic()
@@ -354,3 +413,4 @@ if __name__ == "__main__":
     missing_font()
     edge_cases()
     dimensions()
+    far_from_origin()

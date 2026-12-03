@@ -49,3 +49,5 @@ Every sample appears as TEXT (left) and MTEXT (right), with a red cross at each 
 | `multilang_mixed.dxf` | Hebrew + Arabic + Latin on one line, Cyrillic, Greek, CJK, Devanagari, Thai, emoji, technical symbols |
 | `missing_font.dxf` | STYLE entries pointing at TTF/SHX fonts that do not exist (fallback + "missing fonts" list) |
 | `edge_cases.dxf` | Deliberately damaged: 999 comments, LINE without handle, non-numeric coordinate, zero and negative radius, unknown entity type, right-padded group codes (`0  `); plus unsupported types (LWPOLYLINE, SPLINE, ELLIPSE, HATCH, POINT, INSERT). ezdxf itself refuses this file. |
+| `dimensions.dxf`, `dimensions_r12.dxf` | A small part with a dimension of every type (linear, rotated, aligned, radius, diameter; angular in R2018 only), each on the part's own points, with ezdxf's rendered `*D` blocks; in R2018 and R12 |
+| `far_from_origin.dxf` | A part 10,000,000 mm from the origin (`$INSUNITS` mm) with a 1 mm square, 0.1 mm ticks, a 0.5 mm circle, 0.25 mm text, a 1 mm dimension, a grid of 0.1 mm pins (one block inserted 44 times, drawn as instances) and a dashed line: zoom until 1 mm fills the screen, with no shaking or drift |

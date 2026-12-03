@@ -42,7 +42,10 @@ declare module "dxf-viewer/src/DxfScene.js" {
     scene: {
       batches: SerializedBatch[];
       vertices: ArrayBuffer;
+      /** Instance transforms, 6 per instance: [a, b, x, c, d, y]. */
+      transforms: ArrayBuffer;
       origin: { x: number; y: number } | null;
+      bounds: { minX: number; maxX: number; minY: number; maxY: number } | null;
       /** [cad fork] Indexed by a batch key's lineType. */
       lineStyles: SerializedLineStyle[];
       hasMissingChars: boolean;

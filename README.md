@@ -35,6 +35,11 @@ test files are in `fixtures/`; their sources are listed in
   block written on save. They follow any entity whose end, middle or
   center they sit on, so this also works in files from other programs.
 - **Picking runs on the CPU** with a grid index and a tolerance in pixels.
+- **Far from the origin.** The viewer draws relative to a point inside the
+  drawing, in double precision before the GPU's single precision; picking,
+  snapping and saving are double precision. A part 10,000,000 mm away
+  zooms to 1 mm across the screen with no shaking
+  (`fixtures/generated/far_from_origin.dxf`).
 
 ## What the fork changes, and why
 
@@ -56,7 +61,6 @@ unchanged upstream import is its own commit.
 These bonus items were not built:
 
 - editing inside a block;
-- a drawing 10,000,000 units from the origin;
 - loading a 100 MB file with cancel.
 
 Only LINE, CIRCLE, ARC, TEXT, MTEXT and DIMENSION are editable. Other
@@ -76,6 +80,9 @@ types are drawn and saved untouched.
 - MTEXT underline, overline, strike-through and `\A` are not drawn. Bold
   and italic are imitated, and CJK fonts are not bundled.
 - Lines inside instanced blocks are drawn plain.
+- The viewer draws relative to one point for the whole drawing: the first
+  point in the file. A drawing far from the origin with a stray entity
+  near 0,0 written first loses that precision.
 - If two tabs edit the same drawing, the one that writes second is asked
   to reload; the edits are not merged.
 - At 100,000 entities the pick index takes 0.16 s to rebuild after each

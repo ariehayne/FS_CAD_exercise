@@ -1,0 +1,565 @@
+{
+  "file": "generated/far_from_origin.dxf",
+  "sha256": "81fc462ec85b95708a60d05112314d1427f009573e6d437999ceed509e20a1ab",
+  "size": 67913,
+  "lineEnding": "LF",
+  "readable": true,
+  "reader": "ezdxf",
+  "dxfversion": "AC1032",
+  "encoding": "utf-8",
+  "dwgCodepage": "ANSI_1252",
+  "auditErrors": 0,
+  "modelspaceCounts": {
+    "CIRCLE": 2,
+    "DIMENSION": 2,
+    "INSERT": 44,
+    "LINE": 20,
+    "TEXT": 2
+  },
+  "entities": [
+    {
+      "handle": "8D",
+      "type": "LINE",
+      "layer": "PART",
+      "props": {
+        "start": [
+          10000000.0,
+          10000000.0
+        ],
+        "end": [
+          10000040.0,
+          10000000.0
+        ]
+      }
+    },
+    {
+      "handle": "8E",
+      "type": "LINE",
+      "layer": "PART",
+      "props": {
+        "start": [
+          10000040.0,
+          10000000.0
+        ],
+        "end": [
+          10000040.0,
+          10000020.0
+        ]
+      }
+    },
+    {
+      "handle": "8F",
+      "type": "LINE",
+      "layer": "PART",
+      "props": {
+        "start": [
+          10000040.0,
+          10000020.0
+        ],
+        "end": [
+          10000000.0,
+          10000020.0
+        ]
+      }
+    },
+    {
+      "handle": "90",
+      "type": "LINE",
+      "layer": "PART",
+      "props": {
+        "start": [
+          10000000.0,
+          10000020.0
+        ],
+        "end": [
+          10000000.0,
+          10000000.0
+        ]
+      }
+    },
+    {
+      "handle": "91",
+      "type": "CIRCLE",
+      "layer": "PART",
+      "props": {
+        "center": [
+          10000010.0,
+          10000010.0
+        ],
+        "radius": 4.0
+      }
+    },
+    {
+      "handle": "92",
+      "type": "LINE",
+      "layer": "FINE",
+      "props": {
+        "start": [
+          10000030.0,
+          10000008.0
+        ],
+        "end": [
+          10000031.0,
+          10000008.0
+        ]
+      }
+    },
+    {
+      "handle": "93",
+      "type": "LINE",
+      "layer": "FINE",
+      "props": {
+        "start": [
+          10000031.0,
+          10000008.0
+        ],
+        "end": [
+          10000031.0,
+          10000009.0
+        ]
+      }
+    },
+    {
+      "handle": "94",
+      "type": "LINE",
+      "layer": "FINE",
+      "props": {
+        "start": [
+          10000031.0,
+          10000009.0
+        ],
+        "end": [
+          10000030.0,
+          10000009.0
+        ]
+      }
+    },
+    {
+      "handle": "95",
+      "type": "LINE",
+      "layer": "FINE",
+      "props": {
+        "start": [
+          10000030.0,
+          10000009.0
+        ],
+        "end": [
+          10000030.0,
+          10000008.0
+        ]
+      }
+    },
+    {
+      "handle": "96",
+      "type": "LINE",
+      "layer": "FINE",
+      "props": {
+        "start": [
+          10000030.0,
+          10000007.8
+        ],
+        "end": [
+          10000030.0,
+          10000007.4
+        ]
+      }
+    },
+    {
+      "handle": "97",
+      "type": "LINE",
+      "layer": "FINE",
+      "props": {
+        "start": [
+          10000030.1,
+          10000007.8
+        ],
+        "end": [
+          10000030.1,
+          10000007.6
+        ]
+      }
+    },
+    {
+      "handle": "98",
+      "type": "LINE",
+      "layer": "FINE",
+      "props": {
+        "start": [
+          10000030.2,
+          10000007.8
+        ],
+        "end": [
+          10000030.2,
+          10000007.6
+        ]
+      }
+    },
+    {
+      "handle": "99",
+      "type": "LINE",
+      "layer": "FINE",
+      "props": {
+        "start": [
+          10000030.3,
+          10000007.8
+        ],
+        "end": [
+          10000030.3,
+          10000007.6
+        ]
+      }
+    },
+    {
+      "handle": "9A",
+      "type": "LINE",
+      "layer": "FINE",
+      "props": {
+        "start": [
+          10000030.4,
+          10000007.8
+        ],
+        "end": [
+          10000030.4,
+          10000007.6
+        ]
+      }
+    },
+    {
+      "handle": "9B",
+      "type": "LINE",
+      "layer": "FINE",
+      "props": {
+        "start": [
+          10000030.5,
+          10000007.8
+        ],
+        "end": [
+          10000030.5,
+          10000007.4
+        ]
+      }
+    },
+    {
+      "handle": "9C",
+      "type": "LINE",
+      "layer": "FINE",
+      "props": {
+        "start": [
+          10000030.6,
+          10000007.8
+        ],
+        "end": [
+          10000030.6,
+          10000007.6
+        ]
+      }
+    },
+    {
+      "handle": "9D",
+      "type": "LINE",
+      "layer": "FINE",
+      "props": {
+        "start": [
+          10000030.7,
+          10000007.8
+        ],
+        "end": [
+          10000030.7,
+          10000007.6
+        ]
+      }
+    },
+    {
+      "handle": "9E",
+      "type": "LINE",
+      "layer": "FINE",
+      "props": {
+        "start": [
+          10000030.8,
+          10000007.8
+        ],
+        "end": [
+          10000030.8,
+          10000007.6
+        ]
+      }
+    },
+    {
+      "handle": "9F",
+      "type": "LINE",
+      "layer": "FINE",
+      "props": {
+        "start": [
+          10000030.9,
+          10000007.8
+        ],
+        "end": [
+          10000030.9,
+          10000007.6
+        ]
+      }
+    },
+    {
+      "handle": "A0",
+      "type": "LINE",
+      "layer": "FINE",
+      "props": {
+        "start": [
+          10000031.0,
+          10000007.8
+        ],
+        "end": [
+          10000031.0,
+          10000007.4
+        ]
+      }
+    },
+    {
+      "handle": "A1",
+      "type": "CIRCLE",
+      "layer": "FINE",
+      "props": {
+        "center": [
+          10000030.5,
+          10000008.5
+        ],
+        "radius": 0.25
+      }
+    },
+    {
+      "handle": "100",
+      "type": "LINE",
+      "layer": "PART",
+      "props": {
+        "linetype": "DASHED",
+        "start": [
+          10000000.0,
+          9999998.0
+        ],
+        "end": [
+          10000040.0,
+          9999998.0
+        ]
+      }
+    },
+    {
+      "handle": "101",
+      "type": "TEXT",
+      "layer": "FINE",
+      "props": {
+        "insert": [
+          10000030.0,
+          10000009.2
+        ],
+        "align_point": [
+          10000030.0,
+          10000009.2
+        ],
+        "height": 0.25,
+        "text": "1 mm"
+      }
+    },
+    {
+      "handle": "102",
+      "type": "TEXT",
+      "layer": "PART",
+      "props": {
+        "insert": [
+          10000000.0,
+          10000023.0
+        ],
+        "align_point": [
+          10000000.0,
+          10000023.0
+        ],
+        "height": 2.0,
+        "text": "10,000,000 mm from the origin"
+      }
+    },
+    {
+      "handle": "103",
+      "type": "DIMENSION",
+      "layer": "DIMS",
+      "props": {
+        "dimtype": 32,
+        "defpoint": [
+          10000000.0,
+          9999994.0
+        ],
+        "text_midpoint": [
+          10000020.0,
+          9999994.0
+        ],
+        "defpoint2": [
+          10000000.0,
+          10000000.0
+        ],
+        "defpoint3": [
+          10000040.0,
+          10000000.0
+        ],
+        "text": "<>",
+        "geometry": "*D1"
+      }
+    },
+    {
+      "handle": "113",
+      "type": "DIMENSION",
+      "layer": "DIMS",
+      "props": {
+        "dimtype": 32,
+        "defpoint": [
+          10000030.0,
+          10000010.5
+        ],
+        "text_midpoint": [
+          10000030.5,
+          10000010.5
+        ],
+        "defpoint2": [
+          10000030.0,
+          10000009.0
+        ],
+        "defpoint3": [
+          10000031.0,
+          10000009.0
+        ],
+        "text": "<>",
+        "geometry": "*D2"
+      }
+    }
+  ],
+  "layers": [
+    {
+      "name": "0",
+      "lineweight": -3,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "Defpoints",
+      "lineweight": -3,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "PART",
+      "lineweight": -3,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "FINE",
+      "lineweight": -3,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "DIMS",
+      "lineweight": -3,
+      "linetype": "Continuous"
+    }
+  ],
+  "styles": [
+    {
+      "name": "Standard",
+      "font": "txt"
+    },
+    {
+      "name": "OpenSans-Light",
+      "font": "OpenSans-Light.ttf"
+    },
+    {
+      "name": "OpenSans-Light-Italic",
+      "font": "OpenSans-LightItalic.ttf"
+    },
+    {
+      "name": "OpenSans",
+      "font": "OpenSans-Regular.ttf"
+    },
+    {
+      "name": "OpenSans-Italic",
+      "font": "OpenSans-Italic.ttf"
+    },
+    {
+      "name": "OpenSans-SemiBold",
+      "font": "OpenSans-SemiBold.ttf"
+    },
+    {
+      "name": "OpenSans-SemiBoldItalic",
+      "font": "OpenSans-SemiBoldItalic.ttf"
+    },
+    {
+      "name": "OpenSans-Bold",
+      "font": "OpenSans-Bold.ttf"
+    },
+    {
+      "name": "OpenSans-BoldItalic",
+      "font": "OpenSans-BoldItalic.ttf"
+    },
+    {
+      "name": "OpenSans-ExtraBold",
+      "font": "OpenSans-ExtraBold.ttf"
+    },
+    {
+      "name": "OpenSans-ExtraBoldItalic",
+      "font": "OpenSans-ExtraBoldItalic.ttf"
+    },
+    {
+      "name": "OpenSansCondensed-Bold",
+      "font": "OpenSansCondensed-Bold.ttf"
+    },
+    {
+      "name": "OpenSansCondensed-Light",
+      "font": "OpenSansCondensed-Light.ttf"
+    },
+    {
+      "name": "OpenSansCondensed-Italic",
+      "font": "OpenSansCondensed-LightItalic.ttf"
+    },
+    {
+      "name": "LiberationSans",
+      "font": "LiberationSans-Regular.ttf"
+    },
+    {
+      "name": "LiberationSans-Bold",
+      "font": "LiberationSans-Bold.ttf"
+    },
+    {
+      "name": "LiberationSans-BoldItalic",
+      "font": "LiberationSans-BoldItalic.ttf"
+    },
+    {
+      "name": "LiberationSans-Italic",
+      "font": "LiberationSans-Italic.ttf"
+    },
+    {
+      "name": "LiberationSerif",
+      "font": "LiberationSerif-Regular.ttf"
+    },
+    {
+      "name": "LiberationSerif-Bold",
+      "font": "LiberationSerif-Bold.ttf"
+    },
+    {
+      "name": "LiberationSerif-BoldItalic",
+      "font": "LiberationSerif-BoldItalic.ttf"
+    },
+    {
+      "name": "LiberationSerif-Italic",
+      "font": "LiberationSerif-Italic.ttf"
+    },
+    {
+      "name": "LiberationMono",
+      "font": "LiberationMono-Regular.ttf"
+    },
+    {
+      "name": "LiberationMono-Bold",
+      "font": "LiberationMono-Bold.ttf"
+    },
+    {
+      "name": "LiberationMono-BoldItalic",
+      "font": "LiberationMono-BoldItalic.ttf"
+    },
+    {
+      "name": "LiberationMono-Italic",
+      "font": "LiberationMono-Italic.ttf"
+    }
+  ]
+}
