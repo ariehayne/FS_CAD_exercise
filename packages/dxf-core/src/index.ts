@@ -5,3 +5,4 @@ export { saveDxf } from "./save";
 export type * from "./model";
 export { SUPPORTED_TYPES } from "./model";
 export type { DxfWarning } from "./tokenizer";
+export { distanceTo, keyPoints, outline, pick } from "./pick";

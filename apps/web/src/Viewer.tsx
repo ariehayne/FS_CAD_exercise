@@ -1,7 +1,15 @@
 // The drawing canvas: the dxf-viewer fork in a div. Wheel zooms toward the
-// cursor, dragging pans (the viewer's own controls).
+// cursor, dragging pans (the viewer's own controls). Children are laid over
+// the canvas (the editor's grips and outlines).
 
-import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
+import {
+  forwardRef,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { Color } from "three";
 import { DxfViewer } from "dxf-viewer";
 
@@ -14,16 +22,25 @@ interface Props {
   url: string;
   /** Text encoding of the file, as dxf-core determined it (e.g. windows-1255). */
   encoding: string;
+  /** Called with the viewer once the drawing is shown, and with null when it goes away. */
+  onReady?: (viewer: DxfViewer | null) => void;
+  children?: ReactNode;
 }
 
 const createWorker = () =>
   new Worker(new URL("./dxfWorker.ts", import.meta.url), { type: "module" });
 
-export const Viewer = forwardRef<ViewerHandle, Props>(function Viewer({ url, encoding }, ref) {
+export const Viewer = forwardRef<ViewerHandle, Props>(function Viewer(
+  { url, encoding, onReady, children },
+  ref,
+) {
   const container = useRef<HTMLDivElement>(null);
   const viewer = useRef<DxfViewer | null>(null);
   const [progress, setProgress] = useState<string | null>("Loading…");
   const [error, setError] = useState<string | null>(null);
+  // Read through a ref so a new callback does not reload the drawing.
+  const ready = useRef(onReady);
+  ready.current = onReady;
 
   useImperativeHandle(ref, () => ({
     fit() {
@@ -48,6 +65,8 @@ export const Viewer = forwardRef<ViewerHandle, Props>(function Viewer({ url, enc
       fileEncoding: encoding,
       // Model space only, as in dxf-core (which leaves paper space out).
       sceneOptions: { suppressPaperSpace: true },
+      // Keep the parsed file: edited entities are drawn again from it.
+      retainParsedDxf: true,
     });
     viewer.current = v;
     let cancelled = false;
@@ -63,7 +82,11 @@ export const Viewer = forwardRef<ViewerHandle, Props>(function Viewer({ url, enc
             : `${phase}…`,
         ),
     })
-      .then(() => !cancelled && setProgress(null))
+      .then(() => {
+        if (cancelled) return;
+        setProgress(null);
+        ready.current?.(v);
+      })
       .catch((err: unknown) => {
         if (cancelled) return;
         setProgress(null);
@@ -73,6 +96,7 @@ export const Viewer = forwardRef<ViewerHandle, Props>(function Viewer({ url, enc
     return () => {
       cancelled = true;
       viewer.current = null;
+      ready.current?.(null);
       // Destroy() does not release the WebGL context; browsers allow only ~16
       // at a time, and every drawing opened would hold one until GC.
       v.GetRenderer()?.forceContextLoss();
@@ -86,6 +110,7 @@ export const Viewer = forwardRef<ViewerHandle, Props>(function Viewer({ url, enc
   return (
     <div className="viewer">
       <div className="viewer-canvas" ref={container} />
+      {children}
       {progress && <div className="viewer-status">{progress}</div>}
       {error && <div className="viewer-status error">Could not show the drawing: {error}</div>}
     </div>

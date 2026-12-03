@@ -210,6 +210,18 @@ describe("edge_cases.dxf (ezdxf cannot read it at all)", () => {
 });
 
 describe("parseDxf output", () => {
+  it.each(listFixtures())("%s: each entity's line is where its record starts", (name) => {
+    const { document, structure } = parseDxf(new Uint8Array(readFixture(name)));
+    const records = new Map(structure.entities.map((r) => [r.handle, r]));
+    for (const e of document.entities) {
+      expect(e.line, e.handle).toBe(records.get(e.handle)!.line);
+      expect(structure.tokens.find((t) => t.line === e.line)).toMatchObject({
+        code: 0,
+        value: e.type,
+      });
+    }
+  });
+
   it("is plain JSON (no Maps, no token indices)", () => {
     const doc = parse("external/qcad/bracket.dxf");
     expect(JSON.parse(JSON.stringify(doc))).toEqual(doc);

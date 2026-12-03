@@ -1,7 +1,7 @@
 // Client for the server API (see apps/server/src/app.ts). Vite proxies /api
 // to the server, so there is no CORS setup.
 
-import type { DxfDocumentJson } from "@cad/dxf-core";
+import type { DxfDocumentJson, EditCommand } from "@cad/dxf-core";
 
 export interface DrawingMeta {
   id: string;
@@ -50,3 +50,32 @@ export async function getDocument(id: string): Promise<DxfDocumentJson> {
 
 /** The original file, for the viewer to load. */
 export const fileUrl = (id: string) => `${API}/drawings/${id}/file`;
+
+/** The file name from a Content-Disposition header (the UTF-8 filename* when present). */
+export function dispositionName(header: string | null): string | null {
+  if (!header) return null;
+  const star = /filename\*=UTF-8''([^;]+)/i.exec(header);
+  if (star) {
+    try {
+      return decodeURIComponent(star[1]!.trim());
+    } catch {
+      // malformed: fall back to the plain name
+    }
+  }
+  return /filename="([^"]*)"/i.exec(header)?.[1] ?? null;
+}
+
+/** The original with the commands applied, as the server writes it. */
+export async function saveDrawing(
+  id: string,
+  commands: readonly EditCommand[],
+): Promise<{ blob: Blob; name: string | null }> {
+  const res = await check(
+    await fetch(`${API}/drawings/${id}/save`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ commands }),
+    }),
+  );
+  return { blob: await res.blob(), name: dispositionName(res.headers.get("content-disposition")) };
+}

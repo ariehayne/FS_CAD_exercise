@@ -7,6 +7,9 @@ import {ColorCode, DxfScene} from "./DxfScene.js"
 import {OrbitControls} from "./OrbitControls.js"
 import {RBTree} from "./RBTree.js"
 
+/** [cad fork] Where hidden geometry is moved: far outside any view, still a finite float32. */
+const FAR_AWAY = 1e30
+
 
 /** Level in "message" events, published as `DxfViewer.MessageLevel`.
  * @property {string} INFO Informational, nothing is wrong.
@@ -146,6 +149,14 @@ export class DxfViewer {
         this.defaultLayer = null
         /* Indexed by block name, value is Block instance. */
         this.blocks = new Map()
+        /* [cad fork] Source line -> places its geometry was written to, see _IndexSourceRanges(). */
+        this.sourceIndex = new Map()
+        /* [cad fork] Source line -> parsed top-level entity. */
+        this.parsedEntities = new Map()
+        /* [cad fork] Source line -> original buffer values of a hidden entity, for showing it again. */
+        this.hiddenEntities = new Map()
+        this.overlayDxf = null
+        this.overlayFontFetchers = null
 
         /** Set during data loading.
          * @private
@@ -250,6 +261,14 @@ export class DxfViewer {
         await this.worker.Destroy()
         this.worker = null
         this.parsedDxf = dxf
+        /* [cad fork] For drawing single entities again (AddEntityOverlay). */
+        this.fontUrls = fonts
+        this.overlayDxf = dxf ?? null
+        for (const entity of dxf?.entities ?? []) {
+            if (entity.sourceLine !== undefined) {
+                this.parsedEntities.set(entity.sourceLine, entity)
+            }
+        }
 
         this.origin = scene.origin
         this.bounds = scene.bounds
@@ -320,6 +339,197 @@ export class DxfViewer {
         this._EnsureRenderer()
         this.renderer.render(this.scene, this.camera)
     }
+
+    /* ---------------------------------------------------------------------------------------- */
+    /* [cad fork] Single-entity API. Entities are identified by their source line: the 1-based  */
+    /* line of their "0" group code in the file.                                                */
+
+    /** @returns {?object} The parsed top-level entity starting at this line. */
+    GetParsedEntity(line) {
+        return this.parsedEntities.get(line) ?? null
+    }
+
+    /** @returns {?OrbitControls} The camera controls, e.g. to pause panning while dragging. */
+    GetControls() {
+        return this.controls
+    }
+
+    /** Hide or show the geometry the loaded drawing has for one entity. Hidden geometry is
+     * collapsed in the GPU buffers (vertices moved out of view, indices made degenerate, instance
+     * transforms zeroed); its original values are kept and written back when shown again.
+     * @param {number} line Entity source line.
+     * @param {boolean} hidden
+     */
+    SetEntityHidden(line, hidden) {
+        const places = this.sourceIndex.get(line)
+        if (!places || hidden === this.hiddenEntities.has(line)) {
+            return
+        }
+        if (hidden) {
+            this.hiddenEntities.set(line, places.map(p => p.array.slice(p.start, p.end)))
+            for (const p of places) {
+                if (p.kind === "indices") {
+                    p.array.fill(p.array[p.start], p.start, p.end)
+                } else if (p.kind === "instances") {
+                    for (let i = p.start; i < p.end; i += 6) {
+                        p.array.set([0, 0, FAR_AWAY, 0, 0, FAR_AWAY], i)
+                    }
+                } else {
+                    p.array.fill(FAR_AWAY, p.start, p.end)
+                }
+                p.MarkUpdated()
+            }
+        } else {
+            const saved = this.hiddenEntities.get(line)
+            this.hiddenEntities.delete(line)
+            places.forEach((p, i) => {
+                p.array.set(saved[i], p.start)
+                p.MarkUpdated()
+            })
+        }
+        this.Render()
+    }
+
+    /** Draw entities on top of the loaded drawing, built the same way the drawing was (same
+     * scene code, origin, layers, styles, blocks and fonts). Used to show edited entities and
+     * highlights.
+     * @param {object[]} entities Parsed entities, e.g. from GetParsedEntity(), possibly modified.
+     * @param {{color?: number, renderOrder?: number}} options `color` (RGB) draws everything in
+     *  that color instead of the entities' own.
+     * @returns {Promise<three.Group>} Added to the scene; remove with RemoveOverlay().
+     */
+    async AddEntityOverlay(entities, {color = null, renderOrder = 0} = {}) {
+        if (!this.overlayDxf || !this.origin) {
+            throw new Error("No drawing loaded, or loaded without the retainParsedDxf option")
+        }
+        const dxf = this.overlayDxf
+        this.overlayFontFetchers ??= this._CreateCachedFontFetchers()
+        const dxfScene = new DxfScene(this.options)
+        /* Same origin as the drawing, so the geometry lines up with it. */
+        dxfScene.origin = {x: this.origin.x, y: this.origin.y}
+        await dxfScene.Build({
+            header: dxf.header,
+            tables: dxf.tables,
+            blocks: this._BlocksUsedBy(entities),
+            entities
+        }, this.overlayFontFetchers)
+        const scene = dxfScene.scene
+
+        const group = new three.Group()
+        group.renderOrder = renderOrder
+        for (const batch of scene.batches) {
+            if (batch.key.blockName !== null &&
+                batch.key.geometryType !== BatchingKey.GeometryType.BLOCK_INSTANCE &&
+                batch.key.geometryType !== BatchingKey.GeometryType.POINT_INSTANCE) {
+                /* Block definition: drawn through the instances below. */
+                continue
+            }
+            for (const obj of new Batch(this, scene, batch).CreateObjects()) {
+                if (color !== null) {
+                    obj.material = this._OverlayMaterial(obj, color)
+                }
+                obj.renderOrder = renderOrder
+                if (obj._dxfViewerLayer && !obj._dxfViewerLayer.visible) {
+                    obj.visible = false
+                }
+                group.add(obj)
+            }
+        }
+        this.scene.add(group)
+        this.Render()
+        return group
+    }
+
+    /** Remove a group added by AddEntityOverlay() and free its geometry. */
+    RemoveOverlay(group) {
+        if (!group) {
+            return
+        }
+        this.scene.remove(group)
+        group.traverse(obj => obj.geometry?.dispose())
+        this.Render()
+    }
+
+    /** Record where each top-level entity's geometry is in this batch's buffers. */
+    _IndexSourceRanges(batchObj, rawBatch) {
+        const add = (ranges, place) => {
+            for (let i = 0; i < ranges.length; i += 3) {
+                const line = ranges[i]
+                let list = this.sourceIndex.get(line)
+                if (!list) {
+                    list = []
+                    this.sourceIndex.set(line, list)
+                }
+                list.push(place(ranges[i + 1], ranges[i + 2]))
+            }
+        }
+        const attrPlace = (kind, attrs, scale) => (start, end) => ({
+            kind,
+            array: attrs[0].array,
+            start: start * scale,
+            end: end * scale,
+            MarkUpdated() {
+                for (const a of attrs) {
+                    a.needsUpdate = true
+                }
+            }
+        })
+        if (rawBatch.chunks) {
+            rawBatch.chunks.forEach((rawChunk, i) => {
+                const chunk = batchObj.chunks[i]
+                add(rawChunk.sourceRanges ?? [], attrPlace("indices", [chunk.indices], 1))
+            })
+        } else if (batchObj.transforms0) {
+            /* Block instances: 6 floats per instance, in one interleaved buffer. */
+            add(rawBatch.sourceRanges ?? [],
+                attrPlace("instances", [batchObj.transforms0.data], 6))
+        } else if (rawBatch.sourceRanges) {
+            /* Plain vertices, or point instances (the same array serves both). */
+            const attrs = [batchObj.vertices, batchObj.transforms].filter(a => a)
+            if (attrs.length > 0) {
+                add(rawBatch.sourceRanges, attrPlace("vertices", attrs, 2))
+            }
+        }
+    }
+
+    /** Names of the blocks the entities need, including nested ones. */
+    _BlocksUsedBy(entities) {
+        const all = this.overlayDxf.blocks ?? {}
+        const result = {}
+        const visit = name => {
+            if (!name || result[name] || !all[name]) {
+                return
+            }
+            result[name] = all[name]
+            for (const e of all[name].entities ?? []) {
+                visit(e.type === "INSERT" ? e.name : e.type === "DIMENSION" ? e.block : null)
+            }
+        }
+        for (const e of entities) {
+            visit(e.type === "INSERT" ? e.name : e.type === "DIMENSION" ? e.block : null)
+        }
+        return result
+    }
+
+    /** Font fetchers that load and parse each font once, however many overlays are built. */
+    _CreateCachedFontFetchers() {
+        const fetchers = new DxfWorker(null)._CreateFontFetchers(this.fontUrls ?? [], null)
+        return fetchers.map(fetch => {
+            let font = null
+            return () => (font ??= fetch())
+        })
+    }
+
+    _OverlayMaterial(obj, color) {
+        const geometry = obj.geometry
+        const instanceType = geometry.getAttribute("instanceTransform0") ? InstanceType.FULL :
+            geometry.getAttribute("instanceTransform") ? InstanceType.POINT : InstanceType.NONE
+        return obj.isPoints ? this._GetSimplePointMaterial(color, instanceType) :
+            this._GetSimpleColorMaterial(color, instanceType)
+    }
+
+    /* [cad fork] end of single-entity API. */
+    /* ---------------------------------------------------------------------------------------- */
 
     /** @param {boolean} nonEmptyOnly Skip layers which carry no geometry.
      * @returns {Iterable<LayerInfo>} The drawing's layers, in the order the file defines them.
@@ -403,6 +613,12 @@ export class DxfViewer {
         }
         this.layers.clear()
         this.blocks.clear()
+        /* [cad fork] */
+        this.sourceIndex.clear()
+        this.parsedEntities.clear()
+        this.hiddenEntities.clear()
+        this.overlayDxf = null
+        this.overlayFontFetchers = null
         this.materials.each(e => e.material.dispose())
         this.materials.clear()
         this.SetView({x: 0, y: 0}, 2)
@@ -624,7 +840,9 @@ export class DxfViewer {
             /* Block definition. */
             return
         }
-        const objects = new Batch(this, scene, batch).CreateObjects()
+        const batchObj = new Batch(this, scene, batch)
+        this._IndexSourceRanges(batchObj, batch)
+        const objects = batchObj.CreateObjects()
 
         for (const obj of objects) {
             this.scene.add(obj)

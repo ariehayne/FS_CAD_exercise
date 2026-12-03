@@ -1,0 +1,199 @@
+// Side panel: the edit history (undo/redo), what is selected, and its
+// properties. Each property field keeps a draft while typing and applies it on
+// Enter or when it loses focus; Escape puts the value back.
+
+import { useRef, useState, type KeyboardEvent } from "react";
+import { EDITABLE, type DxfEntity, type Vec2 } from "@cad/dxf-core";
+
+const LABELS: Record<string, string> = {
+  layer: "Layer",
+  start: "Start",
+  end: "End",
+  center: "Center",
+  radius: "Radius",
+  startAngle: "Start angle (°)",
+  endAngle: "End angle (°)",
+  insert: "Insert point",
+  text: "Text",
+  height: "Height",
+};
+
+export type PropValue = number | string | Vec2;
+
+interface Props {
+  entity: DxfEntity | null;
+  layers: string[];
+  edits: number;
+  canUndo: boolean;
+  canRedo: boolean;
+  message: string | null;
+  saving: boolean;
+  onSave(): void;
+  onUndo(): void;
+  onRedo(): void;
+  onDelete(): void;
+  /** Applies a property change; returns false when it was rejected. */
+  onSet(prop: string, value: PropValue): boolean;
+}
+
+const num = (n: number) => String(Number(n.toFixed(6)));
+
+export function PropertiesPanel(props: Props) {
+  const { entity, edits, canUndo, canRedo, message } = props;
+  return (
+    <aside className="panel">
+      <div className="panel-actions">
+        <button type="button" onClick={props.onUndo} disabled={!canUndo} title="Ctrl+Z">
+          Undo
+        </button>
+        <button type="button" onClick={props.onRedo} disabled={!canRedo} title="Ctrl+Shift+Z">
+          Redo
+        </button>
+        <span className="muted">{edits === 1 ? "1 edit" : `${edits} edits`}</span>
+        <button
+          type="button"
+          className="save"
+          onClick={props.onSave}
+          disabled={props.saving}
+          title="Download the drawing with the edits applied (Ctrl+S)"
+        >
+          {props.saving ? "Saving…" : "Save DXF"}
+        </button>
+      </div>
+      {message && <p className="error">{message}</p>}
+      {entity ? (
+        <EntityProps key={entity.handle} {...props} entity={entity} />
+      ) : (
+        <p className="muted">
+          Click an entity to select it. Drag a selected entity to move it; Delete removes it.
+        </p>
+      )}
+    </aside>
+  );
+}
+
+function EntityProps({ entity, layers, onSet, onDelete }: Props & { entity: DxfEntity }) {
+  const kinds = EDITABLE[entity.type] ?? {};
+  const record = entity as unknown as Record<string, PropValue>;
+  return (
+    <>
+      <div className="panel-title">
+        <h2>{entity.type}</h2>
+        <button type="button" onClick={onDelete} title="Delete">
+          Delete
+        </button>
+      </div>
+      <dl>
+        <dt>Handle</dt>
+        <dd>{entity.handle}</dd>
+        {Object.entries(kinds).map(([prop, kind]) => (
+          <div key={prop}>
+            <dt>{LABELS[prop] ?? prop}</dt>
+            <dd>
+              {kind === "name" ? (
+                <select value={entity.layer} onChange={(e) => onSet(prop, e.target.value)}>
+                  {(layers.includes(entity.layer) ? layers : [entity.layer, ...layers]).map((l) => (
+                    <option key={l} value={l}>
+                      {l}
+                    </option>
+                  ))}
+                </select>
+              ) : kind === "vec2" ? (
+                <PointField value={record[prop] as Vec2} onSet={(v) => onSet(prop, v)} />
+              ) : kind === "text" || kind === "mtext" ? (
+                <Field value={String(record[prop])} onSet={(v) => onSet(prop, v)} dir="auto" />
+              ) : (
+                <NumberField value={record[prop] as number} onSet={(v) => onSet(prop, v)} />
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      {entity.type === "DIMENSION" && (
+        <p className="muted">Dimensions can be deleted or moved to another layer.</p>
+      )}
+    </>
+  );
+}
+
+/** A text input that applies its draft on Enter or blur; `onSet` false keeps the draft for fixing. */
+function Field({
+  value,
+  onSet,
+  dir,
+  label,
+}: {
+  value: string;
+  onSet: (v: string) => boolean;
+  dir?: "auto";
+  label?: string;
+}) {
+  const [draft, setDraft] = useState(value);
+  const [shown, setShown] = useState(value);
+  const [bad, setBad] = useState(false);
+  // Set by Escape: the blur that follows must not apply the draft.
+  const cancelled = useRef(false);
+  // A new value from outside (undo, drag) replaces the draft.
+  if (value !== shown) {
+    setShown(value);
+    setDraft(value);
+    setBad(false);
+  }
+  const apply = () => {
+    if (cancelled.current) {
+      cancelled.current = false;
+      return;
+    }
+    setBad(draft !== value && !onSet(draft));
+  };
+  const onKey = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") apply();
+    if (e.key === "Escape") {
+      cancelled.current = true;
+      setDraft(value);
+      setBad(false);
+      e.currentTarget.blur();
+    }
+  };
+  return (
+    <input
+      value={draft}
+      dir={dir}
+      aria-label={label}
+      aria-invalid={bad}
+      onChange={(e) => setDraft(e.target.value)}
+      onBlur={apply}
+      onKeyDown={onKey}
+    />
+  );
+}
+
+function parseNumber(s: string): number | null {
+  const n = Number(s.trim());
+  return s.trim() !== "" && Number.isFinite(n) ? n : null;
+}
+
+function NumberField({ value, onSet }: { value: number; onSet: (v: number) => boolean }) {
+  return (
+    <Field
+      value={num(value)}
+      onSet={(s) => {
+        const n = parseNumber(s);
+        return n !== null && onSet(n);
+      }}
+    />
+  );
+}
+
+function PointField({ value, onSet }: { value: Vec2; onSet: (v: Vec2) => boolean }) {
+  const set = (axis: "x" | "y") => (s: string) => {
+    const n = parseNumber(s);
+    return n !== null && onSet({ ...value, [axis]: n });
+  };
+  return (
+    <span className="point">
+      <Field value={num(value.x)} onSet={set("x")} label="x" />
+      <Field value={num(value.y)} onSet={set("y")} label="y" />
+    </span>
+  );
+}

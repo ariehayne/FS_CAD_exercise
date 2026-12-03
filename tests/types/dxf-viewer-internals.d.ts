@@ -15,6 +15,7 @@ declare module "dxf-viewer/src/parser/DxfParser.js" {
 
 declare module "dxf-viewer/src/DxfScene.js" {
   export interface SerializedChunk {
+    verticesOffset: number;
     verticesSize: number;
     indicesSize: number;
     sourceRanges: Int32Array;

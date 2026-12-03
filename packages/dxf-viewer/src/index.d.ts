@@ -67,6 +67,8 @@ export type EventName = "loaded" | "cleared" | "destroyed" | "resized" | "pointe
  * deliberately untyped here.
  */
 export type ParsedDxf = any
+/** [cad fork] One parsed entity (upstream parser format; fields depend on the type). */
+export type ParsedDxfEntity = {type: string, sourceLine?: number, layer?: string, [key: string]: any}
 
 export declare class DxfViewer {
     constructor(domContainer: HTMLElement, options?: DxfViewerOptions | null)
@@ -92,6 +94,21 @@ export declare class DxfViewer {
     SetSize(width: number, height: number): void
     SetView(center: THREE.Vector3, width: number): void
     ShowLayer(name: string, show: boolean): void
+    /* [cad fork] Single-entity API; entities are identified by their source line (1-based line
+     * of their "0" group code). See FORK.md.
+     */
+    /** The parsed top-level entity starting at this line (upstream parser format). */
+    GetParsedEntity(line: number): ParsedDxfEntity | null
+    /** The camera controls, e.g. to pause panning while dragging. */
+    GetControls(): {enabled: boolean} | null
+    /** Hide or show the loaded geometry of one entity (restored exactly when shown). */
+    SetEntityHidden(line: number, hidden: boolean): void
+    /** Draw entities on top of the drawing, built like the drawing itself; `color` (RGB)
+     *  overrides their colors. Remove the returned group with RemoveOverlay().
+     */
+    AddEntityOverlay(entities: ParsedDxfEntity[],
+                     options?: {color?: number | null, renderOrder?: number}): Promise<THREE.Group>
+    RemoveOverlay(group: THREE.Group | null): void
     Subscribe(eventName: EventName, eventHandler: (event: any) => void): void
     Unsubscribe(eventName: EventName, eventHandler: (event: any) => void): void
     /** Scene coordinates of a point on the canvas. Add GetOrigin() for drawing coordinates. */

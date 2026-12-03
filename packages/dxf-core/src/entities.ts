@@ -83,6 +83,7 @@ class EntityReader {
 function common(r: EntityReader, rec: EntityRecord) {
   const base: {
     handle: string;
+    line: number;
     layer: string;
     linetype?: string;
     lineweight?: number;
@@ -90,6 +91,7 @@ function common(r: EntityReader, rec: EntityRecord) {
     extrusion?: { x: number; y: number; z: number };
   } = {
     handle: rec.handle,
+    line: rec.line,
     layer: rec.layer,
   };
   // LINE (and MTEXT's insert point) are always in world coordinates; these are not.

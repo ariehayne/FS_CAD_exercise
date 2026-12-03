@@ -5,6 +5,7 @@ import type { TextEntity } from "./model";
 const text = (over: Partial<TextEntity>): TextEntity => ({
   type: "TEXT",
   handle: "T1",
+  line: 1,
   layer: "0",
   insert: { x: 0, y: 0 },
   alignPoint: { x: 5, y: 5 },

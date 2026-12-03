@@ -23,6 +23,15 @@ shows exactly what the fork changed. Each change is listed below.
 - Line endings (`parser/DxfParser.js`): lines split on LF or CRLF only, like
   dxf-core. Upstream also split on a lone CR, so a CR inside a text value broke
   parsing or shifted every following source line.
+- Single-entity API (`DxfViewer.js`, `index.d.ts`), by source line:
+  `GetParsedEntity(line)`, `SetEntityHidden(line, hidden)` (collapses the
+  entity's ranges in the GPU buffers and restores them exactly),
+  `AddEntityOverlay(entities, {color, renderOrder})` (builds the entities with
+  the same scene code, origin, tables, blocks and fonts on the main thread;
+  `color` overrides their colors, for highlights) / `RemoveOverlay(group)`, and
+  `GetControls()`. `GetParsedEntity` and `AddEntityOverlay` need the
+  `retainParsedDxf` option. The app shows an edited entity by hiding the original and
+  drawing its edited copy as an overlay.
 
 Known limitation: ATTRIB text after an INSERT is tagged with the ATTRIB's own
 line, not the INSERT's. It matters once INSERTs can be edited (not planned).

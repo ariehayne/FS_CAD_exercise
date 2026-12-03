@@ -1,17 +1,9 @@
 // Two screens: upload (with earlier uploads) and the drawing. The open
 // drawing's id is in the URL hash (#/d/<id>), so a reload keeps it open.
 
-import { useCallback, useEffect, useRef, useState, type DragEvent } from "react";
-import type { DxfDocumentJson } from "@cad/dxf-core";
-import {
-  fileUrl,
-  getDocument,
-  getDrawing,
-  listDrawings,
-  uploadDrawing,
-  type DrawingMeta,
-} from "./api";
-import { Viewer, type ViewerHandle } from "./Viewer";
+import { useCallback, useEffect, useState, type DragEvent } from "react";
+import { listDrawings, uploadDrawing, type DrawingMeta } from "./api";
+import { DrawingPage } from "./DrawingPage";
 
 const idFromHash = () => /^#\/d\/([0-9a-f-]{36})$/.exec(window.location.hash)?.[1] ?? null;
 
@@ -101,61 +93,6 @@ function Home({ onOpen }: { onOpen: (id: string) => void }) {
         </section>
       )}
     </main>
-  );
-}
-
-function DrawingPage({ id, onClose }: { id: string; onClose: () => void }) {
-  const [meta, setMeta] = useState<DrawingMeta | null>(null);
-  const [doc, setDoc] = useState<DxfDocumentJson | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const viewer = useRef<ViewerHandle>(null);
-
-  useEffect(() => {
-    Promise.all([getDrawing(id), getDocument(id)])
-      .then(([m, d]) => {
-        setMeta(m);
-        setDoc(d);
-      })
-      .catch((e: Error) => setError(e.message));
-  }, [id]);
-
-  const skipped = doc ? Object.entries(doc.skipped) : [];
-  return (
-    <div className="drawing">
-      <header className="toolbar">
-        <button type="button" onClick={onClose}>
-          ← Drawings
-        </button>
-        <strong>
-          <bdi>{meta?.name ?? "…"}</bdi>
-        </strong>
-        <button type="button" onClick={() => viewer.current?.fit()} disabled={!doc}>
-          Fit to drawing
-        </button>
-        {doc && (
-          <span className="muted">
-            {doc.entities.length} editable entities
-            {skipped.length > 0 &&
-              ` · not editable: ${skipped.map(([t, n]) => `${n} ${t}`).join(", ")}`}
-          </span>
-        )}
-      </header>
-      {error && <p className="error">{error}</p>}
-      {doc && <Viewer ref={viewer} url={fileUrl(id)} encoding={doc.encoding} />}
-      {doc && doc.warnings.length > 0 && (
-        <details className="warnings">
-          <summary>{doc.warnings.length} warnings while reading the file</summary>
-          <ul>
-            {doc.warnings.map((w, i) => (
-              <li key={i}>
-                {w.line !== undefined && <span className="muted">line {w.line}: </span>}
-                <bdi>{w.message}</bdi>
-              </li>
-            ))}
-          </ul>
-        </details>
-      )}
-    </div>
   );
 }
 

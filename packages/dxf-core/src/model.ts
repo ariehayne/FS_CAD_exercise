@@ -8,6 +8,11 @@ export interface Vec2 {
 export interface EntityBase {
   /** Code 5, or a synthetic "L<line>" when the file has none. */
   handle: string;
+  /**
+   * 1-based line of the entity's 0 group code. The viewer tags what it draws
+   * with this line, so the app can find an entity's geometry on screen.
+   */
+  line: number;
   layer: string;
   /** Code 6; absent means ByLayer. */
   linetype?: string;
