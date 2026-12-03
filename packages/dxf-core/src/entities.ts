@@ -87,6 +87,7 @@ function common(r: EntityReader, rec: EntityRecord) {
     layer: string;
     linetype?: string;
     lineweight?: number;
+    linetypeScale?: number;
     color?: number;
     extrusion?: { x: number; y: number; z: number };
   } = {
@@ -101,6 +102,7 @@ function common(r: EntityReader, rec: EntityRecord) {
   }
   if (r.has(6)) base.linetype = r.str(6);
   if (r.has(370)) base.lineweight = r.num(370);
+  if (r.has(48)) base.linetypeScale = r.num(48);
   if (r.has(62)) base.color = r.num(62);
   return base;
 }

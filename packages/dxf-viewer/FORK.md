@@ -33,6 +33,29 @@ shows exactly what the fork changed. Each change is listed below.
   `retainParsedDxf` option. The app shows an edited entity by hiding the original and
   drawing its edited copy as an overlay.
 
+- Line styles (`DxfScene.js`, `parser/`): each line batch's `lineType` key is
+  now a style id (upstream always used 0). `_GetLineType` resolves the
+  entity's lineweight and linetype (entity, ByLayer, defaults); block content
+  takes ByBlock values from the INSERT and ByLayer from the layer it lands on,
+  as colors do. The scene carries `lineStyles` (width and dash pattern in
+  drawing units, from `$INSUNITS`, `$LWDEFAULT`, `$LTSCALE` and code 48). The
+  parser reads a layer's lineweight (370) and no longer fails on an LTYPE
+  entry whose elements come before their count.
+  `tests/viewer-line-styles.test.ts` checks the styles against dxf-core.
+
+- Styled lines (`StyledLines.js`, `DxfViewer.js`): every line batch outside
+  instanced blocks is also drawn as instanced segment quads with round caps
+  and joins. Lineweights are in screen pixels (96 per inch, at least one
+  device pixel), as AutoCAD shows them in model space; dash patterns are in
+  drawing units, computed per fragment from the distance along the entity.
+  Options `lineWeights` / `lineTypes` and `SetLineStyles()` switch them
+  without reloading (both off: upstream's one-pixel lines). The segment
+  buffers are hidden together with the plain ones by `SetEntityHidden`.
+  Limitations: lines inside instanced (not flattened) blocks stay plain. In
+  flattened blocks, dash patterns are not scaled by the INSERT's scale, run on
+  across block lines that meet end to end, and ByBlock in a nested block takes
+  the outermost INSERT's style (as upstream does for colors).
+
 Known limitation: ATTRIB text after an INSERT is tagged with the ATTRIB's own
 line, not the INSERT's. It matters once INSERTs can be edited (not planned).
 

@@ -35,6 +35,10 @@ export type DxfViewerOptions = {
     pointSize?: number,
     sceneOptions?: DxfSceneOptions,
     retainParsedDxf?: boolean,
+    /** [cad fork] Draw lineweights (in screen pixels, at least one). Default true. */
+    lineWeights?: boolean,
+    /** [cad fork] Draw linetype dash patterns. Default true. */
+    lineTypes?: boolean,
     preserveDrawingBuffer?: boolean,
     fileEncoding?: string
     renderer?: THREE.WebGLRenderer | null,
@@ -103,6 +107,9 @@ export declare class DxfViewer {
     GetControls(): {enabled: boolean} | null
     /** Hide or show the loaded geometry of one entity (restored exactly when shown). */
     SetEntityHidden(line: number, hidden: boolean): void
+    /** [cad fork] Lineweights and/or linetypes on or off (both off: plain one-pixel lines). */
+    SetLineStyles(show: {weights?: boolean, types?: boolean}): void
+    GetLineStyles(): {weights: boolean, types: boolean}
     /** Draw entities on top of the drawing, built like the drawing itself; `color` (RGB)
      *  overrides their colors. Remove the returned group with RemoveOverlay().
      */

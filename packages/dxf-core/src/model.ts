@@ -18,6 +18,8 @@ export interface EntityBase {
   linetype?: string;
   /** Code 370 in 1/100 mm; -1 ByLayer, -2 ByBlock, -3 default; absent means ByLayer. */
   lineweight?: number;
+  /** Code 48: this entity's linetype scale; absent means 1. */
+  linetypeScale?: number;
   /** Code 62 (ACI colour); absent means ByLayer. */
   color?: number;
   /**
@@ -140,6 +142,20 @@ export interface Layer {
   frozen: boolean;
 }
 
+/** An LTYPE table entry. */
+export interface Linetype {
+  name: string;
+  /** Code 3. */
+  description: string;
+  /**
+   * Code 49 elements in drawing units: dash (> 0), gap (< 0), dot (0).
+   * Empty for a continuous line.
+   */
+  pattern: number[];
+  /** Has shape or text elements (code 74 not 0), which this tool draws as gaps. */
+  complex: boolean;
+}
+
 export interface TextStyle {
   name: string;
   /** Code 3: font file, e.g. "arial.ttf" or "txt.shx". */
@@ -163,7 +179,12 @@ export interface DxfDocumentJson {
   encoding: string;
   /** $INSUNITS: 0 unitless, 1 inches, 4 millimetres, 6 metres, ... */
   units?: number;
+  /** $LTSCALE: global linetype scale (1 when absent). */
+  ltscale: number;
+  /** $LWDEFAULT: the default lineweight in 1/100 mm (25 when absent). */
+  lwdefault: number;
   layers: Layer[];
+  linetypes: Linetype[];
   styles: TextStyle[];
   /** Supported model-space entities, in file order. */
   entities: DxfEntity[];

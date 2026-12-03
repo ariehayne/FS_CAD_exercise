@@ -154,6 +154,15 @@ export class DxfScene {
          * every batch, chunk and instance list records which of its parts that entity wrote.
          */
         this.currentSourceLine = null
+        /* [cad fork] Line styles, indexed by the batching key's lineType: {lineweight, linetype,
+         * scale}. lineweight is in 1/100 mm or LW_BYLAYER/LW_BYBLOCK/LW_DEFAULT; linetype is an
+         * upper-case name or "BYLAYER"/"BYBLOCK". Inside block definitions ByLayer and ByBlock
+         * may stay unresolved until the block is flattened into an INSERT. Id 0 is the default
+         * (default lineweight, continuous).
+         */
+        this.lineStyles = []
+        this.lineStyleIds = new Map()
+        this._LineStyleId(LW_DEFAULT, "CONTINUOUS", 1)
     }
 
     /** Build the scene from the provided parsed DXF.
@@ -191,6 +200,9 @@ export class DxfScene {
                 this.dimStyles.set(style.name, style)
             }
         }
+
+        /* [cad fork] Linetype patterns, for the line styles. */
+        this.linetypeTable = dxf.tables?.lineType?.lineTypes ?? {}
 
         if (dxf.tables && dxf.tables.style) {
             for (const [, style] of Object.entries(dxf.tables.style.styles)) {
@@ -485,9 +497,97 @@ export class DxfScene {
      * @param {?BlockContext} blockCtx
      * @returns {number}
      */
+    /** [cad fork] Line style id for an entity (see `lineStyles`). Upstream always returned 0.
+     * ByLayer is resolved here when the entity names a known layer, as for colors; outside a
+     * block, whatever is still unresolved falls back to the defaults.
+     */
     _GetLineType(entity, vertex = null, blockCtx = null) {
-        //XXX lookup
-        return 0
+        let lineweight = entity.lineweight ?? LW_BYLAYER
+        let linetype = (entity.lineType ?? "").trim().toUpperCase() || "BYLAYER"
+        const layer = entity.layer != null ? this.layers.get(entity.layer) : null
+        /* In a block, content on layer 0 takes the INSERT's layer, so its ByLayer values wait
+         * for the INSERT (_CombineLineStyles).
+         */
+        if (!blockCtx || (layer && entity.layer !== "0")) {
+            if (lineweight === LW_BYLAYER) {
+                lineweight = LayerLineweight(layer)
+            }
+            if (linetype === "BYLAYER") {
+                linetype = (layer?.lineType ?? "").trim().toUpperCase() || "CONTINUOUS"
+            }
+        }
+        if (!blockCtx) {
+            if (lineweight === LW_BYBLOCK || lineweight === LW_BYLAYER) {
+                lineweight = LW_DEFAULT
+            }
+            if (linetype === "BYBLOCK" || linetype === "BYLAYER") {
+                linetype = "CONTINUOUS"
+            }
+        }
+        return this._LineStyleId(lineweight, linetype, entity.lineTypeScale ?? 1)
+    }
+
+    /** [cad fork] Interned id of a line style. */
+    _LineStyleId(lineweight, linetype, scale) {
+        const key = `${lineweight}|${linetype}|${scale}`
+        let id = this.lineStyleIds.get(key)
+        if (id === undefined) {
+            id = this.lineStyles.length
+            this.lineStyles.push({lineweight, linetype, scale})
+            this.lineStyleIds.set(key, id)
+        }
+        return id
+    }
+
+    /** [cad fork] Style of block content placed by an INSERT: ByBlock parts come from the INSERT's
+     * style, ByLayer parts from the layer the content ends up on.
+     */
+    _CombineLineStyles(blockStyleId, insertStyleId, layer) {
+        const def = this.lineStyles[blockStyleId ?? 0] ?? this.lineStyles[0]
+        const ins = this.lineStyles[insertStyleId ?? 0] ?? this.lineStyles[0]
+        let {lineweight, linetype, scale} = def
+        if (lineweight === LW_BYBLOCK) {
+            lineweight = ins.lineweight
+        }
+        if (linetype === "BYBLOCK") {
+            linetype = ins.linetype
+            scale = ins.scale
+        }
+        if (layer) {
+            if (lineweight === LW_BYLAYER) {
+                lineweight = LayerLineweight(layer)
+            }
+            if (linetype === "BYLAYER") {
+                linetype = (layer.lineType ?? "").trim().toUpperCase() || "CONTINUOUS"
+            }
+        }
+        return this._LineStyleId(lineweight, linetype, scale)
+    }
+
+    /** [cad fork] The line styles as the viewer draws them: width and dash pattern in drawing
+     * units. Anything still unresolved is drawn with the defaults.
+     */
+    _SerializeLineStyles() {
+        const mm = MmPerUnit(this.vars.get("INSUNITS"))
+        const lwDefault = this.vars.get("LWDEFAULT") ?? 25
+        const ltScale = this.vars.get("LTSCALE") ?? 1
+        const linetypes = new Map()
+        for (const lt of Object.values(this.linetypeTable ?? {})) {
+            if (lt?.name) {
+                linetypes.set(lt.name.trim().toUpperCase(), lt)
+            }
+        }
+        return this.lineStyles.map(({lineweight, linetype, scale}) => {
+            const lw = lineweight >= 0 ? lineweight : (lwDefault >= 0 ? lwDefault : 25)
+            const pattern = linetypes.get(linetype)?.pattern ?? []
+            const k = ltScale * scale
+            const solid = !(k > 0) || !pattern.some(x => x !== 0)
+            return {
+                lineweight: lw,
+                width: lw / 100 / mm,
+                pattern: solid ? [] : pattern.map(x => x * k)
+            }
+        })
     }
 
     /** Check if start/end with are not specified. */
@@ -966,7 +1066,8 @@ export class DxfScene {
         }
 
         if (wireframe) {
-            yield* this._GenerateFaceOutline(corners, entity.invisibleEdges ?? 0, layer, color)
+            yield* this._GenerateFaceOutline(corners, entity.invisibleEdges ?? 0, layer, color,
+                                             this._GetLineType(entity, null, blockCtx))
             return
         }
 
@@ -1189,7 +1290,11 @@ export class DxfScene {
                 extrusionDirection: entity.extrusionDirection,
                 layer: entity.layer,
                 color: entity.color,
-                colorIndex: entity.colorIndex
+                colorIndex: entity.colorIndex,
+                /* [cad fork] The block's ByBlock lines take the dimension's own style. */
+                lineweight: entity.lineweight,
+                lineType: entity.lineType,
+                lineTypeScale: entity.lineTypeScale
             }
             this._ProcessInsert(insert, blockCtx)
             return
@@ -1216,7 +1321,8 @@ export class DxfScene {
                 type: Entity.Type.LINE_SEGMENTS,
                 vertices,
                 layer,
-                color: line.color ?? color
+                color: line.color ?? color,
+                lineType: this._GetLineType(entity, null, blockCtx) /* [cad fork] */
             })
         }
 
@@ -1395,7 +1501,9 @@ export class DxfScene {
             for (const line of pattern.lines) {
                 yield* this._DecomposeHatchPatternLine(line, calc, patTransform,
                                                        pattern.offsetInLineSpace,
-                                                       {layer, color})
+                                                       {layer, color,
+                                                        lineType: this._GetLineType(entity, null,
+                                                                                    blockCtx)})
             }
         }
     }
@@ -1498,7 +1606,7 @@ export class DxfScene {
      * @param {Object} renderParams `layer` and `color` for produced entities.
      */
     *_DecomposeHatchLine(dashes, calc, {y, xBase, xStart, xEnd, ocsTransform, dashPatLength},
-                         {layer, color}) {
+                         {layer, color, lineType}) {
 
         const lineLength = xEnd - xStart
         const start = new Vector2(xStart, y).applyMatrix3(ocsTransform)
@@ -1523,7 +1631,7 @@ export class DxfScene {
             return new Entity({
                 type: Entity.Type.LINE_SEGMENTS,
                 vertices: [p1, p2],
-                layer, color
+                layer, color, lineType
             })
         }
 
@@ -1853,7 +1961,7 @@ export class DxfScene {
          */
         layerName ??= blockBatch.key.layerName
         const layer = layerName ? this.layers.get(layerName) : null
-        let color, lineType = 0
+        let color
         if (blockBatch.key.color === ColorCode.BY_BLOCK) {
             color = blockColor
         } else if (blockBatch.key.color === ColorCode.BY_LAYER) {
@@ -1861,7 +1969,11 @@ export class DxfScene {
         } else {
             color = blockBatch.key.color
         }
-        //XXX line type
+        /* [cad fork] Line style, resolved like the color (upstream always used 0). Non-line
+         * batches carry no style.
+         */
+        const lineType = blockBatch.key.lineType === null ? null :
+            this._CombineLineStyles(blockBatch.key.lineType, blockLineType, layer)
         const key = new BatchingKey(layerName, null, blockBatch.key.geometryType, color, lineType)
         const batch = this._GetBatch(key)
         batch.Merge(blockBatch, transform)
@@ -2061,7 +2173,8 @@ export class DxfScene {
             yield* this._GeneratePolyfaceTriangles(vertices, faces, layer, color)
             return
         }
-        yield* this._GenerateFaceEdges(vertices, faces, layer, color)
+        yield* this._GenerateFaceEdges(vertices, faces, layer, color,
+                                       this._GetLineType(entity, null, blockCtx))
     }
 
     /** The outline of a single face, 3DFACE in wireframe mode, without its invisible edges.
@@ -2075,7 +2188,7 @@ export class DxfScene {
      * @param {number} color
      * @returns {Generator<Entity>}
      */
-    *_GenerateFaceOutline(corners, invisibleEdges, layer, color) {
+    *_GenerateFaceOutline(corners, invisibleEdges, layer, color, lineType = 0) {
         /* A repeated corner is dropped along with the zero-length edge it starts, so that a
          * triangle given as four corners draws as one.
          */
@@ -2097,7 +2210,7 @@ export class DxfScene {
             hiddenEdges[1] = true
         }
         yield* this._GenerateFaceEdges(outline, [{indices: [...outline.keys()], hiddenEdges}],
-                                       layer, color)
+                                       layer, color, lineType)
     }
 
     /** Visible edges of mesh faces, as polylines.
@@ -2109,7 +2222,7 @@ export class DxfScene {
      * @param {number} color
      * @returns {Generator<Entity>}
      */
-    *_GenerateFaceEdges(vertices, faces, layer, color) {
+    *_GenerateFaceEdges(vertices, faces, layer, color, lineType = 0) {
         /* Runs of mesh vertex indices. A face edge extends the previous run when it starts where
          * that one ends, so a face with every edge visible comes out as one run with its first
          * vertex repeated at the end. That repeat is what closes it; flagging the run as a closed
@@ -2139,7 +2252,7 @@ export class DxfScene {
             yield new Entity({
                 type: Entity.Type.POLYLINE,
                 vertices: run.map(vIdx => vertices[vIdx]),
-                layer, color
+                layer, color, lineType
             })
         }
     }
@@ -2626,7 +2739,9 @@ export class DxfScene {
             origin: this.origin,
             bounds: this.bounds,
             hasMissingChars: this.hasMissingChars,
-            numEntitiesSkipped: this.numEntitiesSkipped
+            numEntitiesSkipped: this.numEntitiesSkipped,
+            /* [cad fork] Indexed by a batch key's lineType. */
+            lineStyles: this._SerializeLineStyles()
         }
 
         const buffers = {
@@ -2668,6 +2783,31 @@ export class DxfScene {
  * same entity continues right where it ended.
  * @param {number[]} ranges Flat list of (line, start, end) triplets.
  */
+/* [cad fork] Code 370 values with a special meaning. */
+const LW_BYLAYER = -1
+const LW_BYBLOCK = -2
+const LW_DEFAULT = -3
+
+/** [cad fork] What a ByLayer lineweight comes to on a layer (the default when the layer has none
+ * or an invalid one).
+ */
+function LayerLineweight(layer) {
+    const lw = layer?.lineweight
+    return typeof lw === "number" && lw >= 0 ? lw : LW_DEFAULT
+}
+
+/** [cad fork] Millimetres per drawing unit for $INSUNITS; unitless drawings count as millimetres
+ * (the same table as dxf-core's mmPerUnit).
+ */
+function MmPerUnit(units) {
+    const mm = {
+        1: 25.4, 2: 304.8, 3: 1609344, 4: 1, 5: 10, 6: 1000, 7: 1e6, 8: 25.4e-6, 9: 0.0254,
+        10: 914.4, 11: 1e-7, 12: 1e-6, 13: 1e-3, 14: 100, 15: 1e4, 16: 1e5, 17: 1e12,
+        18: 1.495978707e14, 19: 9.4607304725808e18, 20: 3.085677581491367e19
+    }
+    return mm[units] ?? 1
+}
+
 function AddSourceRange(ranges, line, start, end) {
     const n = ranges.length
     if (n > 0 && ranges[n - 3] === line && ranges[n - 1] === start) {

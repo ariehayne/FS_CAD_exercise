@@ -7,6 +7,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   distanceTo,
   EditError,
+  lineStyle,
   pick,
   type DxfDocumentJson,
   type EditCommand,
@@ -28,6 +29,8 @@ export function DrawingPage({ id, onClose }: { id: string; onClose: () => void }
   const [doc, setDoc] = useState<DxfDocumentJson | null>(null);
   const [error, setError] = useState<string | null>(null);
   const viewerRef = useRef<ViewerHandle>(null);
+  const [lineWeights, setLineWeights] = useState(true);
+  const [lineTypes, setLineTypes] = useState(true);
 
   useEffect(() => {
     Promise.all([getDrawing(id), getDocument(id)])
@@ -51,6 +54,22 @@ export function DrawingPage({ id, onClose }: { id: string; onClose: () => void }
         <button type="button" onClick={() => viewerRef.current?.fit()} disabled={!doc}>
           Fit to drawing
         </button>
+        <label className="toggle" title="Draw lines with their lineweights">
+          <input
+            type="checkbox"
+            checked={lineWeights}
+            onChange={(e) => setLineWeights(e.target.checked)}
+          />
+          Lineweights
+        </label>
+        <label className="toggle" title="Draw lines with their linetypes (dashes, dots)">
+          <input
+            type="checkbox"
+            checked={lineTypes}
+            onChange={(e) => setLineTypes(e.target.checked)}
+          />
+          Linetypes
+        </label>
         {doc && (
           <span className="muted">
             {doc.entities.length} editable entities
@@ -60,7 +79,16 @@ export function DrawingPage({ id, onClose }: { id: string; onClose: () => void }
         )}
       </header>
       {error && <p className="error">{error}</p>}
-      {doc && <Editor id={id} name={meta?.name ?? "drawing.dxf"} doc={doc} viewerRef={viewerRef} />}
+      {doc && (
+        <Editor
+          id={id}
+          name={meta?.name ?? "drawing.dxf"}
+          doc={doc}
+          viewerRef={viewerRef}
+          lineWeights={lineWeights}
+          lineTypes={lineTypes}
+        />
+      )}
       {doc && doc.warnings.length > 0 && (
         <details className="warnings">
           <summary>{doc.warnings.length} warnings while reading the file</summary>
@@ -83,9 +111,11 @@ interface EditorProps {
   name: string;
   doc: DxfDocumentJson;
   viewerRef: React.Ref<ViewerHandle>;
+  lineWeights: boolean;
+  lineTypes: boolean;
 }
 
-function Editor({ id, name, doc, viewerRef }: EditorProps) {
+function Editor({ id, name, doc, viewerRef, lineWeights, lineTypes }: EditorProps) {
   const [viewer, setViewer] = useState<DxfViewer | null>(null);
   const [history, setHistory] = useState<History>(emptyHistory);
   const [message, setMessage] = useState<string | null>(null);
@@ -106,6 +136,14 @@ function Editor({ id, name, doc, viewerRef }: EditorProps) {
   const layers = useMemo(() => doc.layers.map((l) => l.name), [doc]);
   const hoveredEntity = (hovered && byHandle.get(hovered)) || null;
   const selectedEntity = (selected && byHandle.get(selected)) || null;
+  // Lineweight and linetype only mean something for the line-drawn types.
+  const selectedStyle = useMemo(
+    () =>
+      selectedEntity && ["LINE", "CIRCLE", "ARC"].includes(selectedEntity.type)
+        ? lineStyle(doc, selectedEntity)
+        : null,
+    [doc, selectedEntity],
+  );
 
   const sync = useMemo(() => (viewer ? new SceneSync(viewer) : null), [viewer]);
   useEffect(() => () => sync?.dispose(), [sync]);
@@ -206,7 +244,14 @@ function Editor({ id, name, doc, viewerRef }: EditorProps) {
 
   return (
     <div className="workspace">
-      <Viewer ref={viewerRef} url={fileUrl(id)} encoding={doc.encoding} onReady={setViewer}>
+      <Viewer
+        ref={viewerRef}
+        url={fileUrl(id)}
+        encoding={doc.encoding}
+        lineWeights={lineWeights}
+        lineTypes={lineTypes}
+        onReady={setViewer}
+      >
         {viewer && selectedEntity && (
           <SelectionMarks
             viewer={viewer}
@@ -218,6 +263,7 @@ function Editor({ id, name, doc, viewerRef }: EditorProps) {
       </Viewer>
       <PropertiesPanel
         entity={selectedEntity}
+        lineStyle={selectedStyle}
         layers={layers}
         edits={history.done.length}
         canUndo={history.done.length > 0}

@@ -180,3 +180,20 @@ button:disabled {
 .panel-actions .save {
   margin-left: auto;
 }
+.toggle {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.toolbar button {
+  white-space: nowrap;
+}
+/* The entity counts give way first when the window is narrow. */
+.toolbar > .muted {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

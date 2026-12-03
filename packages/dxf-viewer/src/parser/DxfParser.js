@@ -575,7 +575,7 @@ DxfParser.prototype._parse = function(dxfString) {
             case 73: // Number of elements for this line type (dots, dashes, spaces);
                 length = curr.value
                 if (length > 0) {
-                    ltype.pattern = []
+                    ltype.pattern ??= []
                 }
                 curr = scanner.next()
                 break
@@ -584,16 +584,18 @@ DxfParser.prototype._parse = function(dxfString) {
                 curr = scanner.next()
                 break
             case 49:
-                ltype.pattern.push(curr.value)
+                /* [cad fork] Tolerate 49 before 73 (or without it). */
+                (ltype.pattern ??= []).push(curr.value)
                 curr = scanner.next()
                 break
             case 0:
                 log.debug("}")
-                if (length > 0 && length !== ltype.pattern.length) {
+                if (length > 0 && length !== ltype.pattern?.length) {
                     log.warn("lengths do not match on LTYPE pattern")
                 }
                 ltypes[ltypeName] = ltype
                 ltype = {}
+                length = undefined
                 log.debug("LType {")
                 curr = scanner.next()
                 break
@@ -632,6 +634,10 @@ DxfParser.prototype._parse = function(dxfString) {
                 break
             case 6: // linetype name, which a BYLAYER entity inherits
                 layer.lineType = curr.value
+                curr = scanner.next()
+                break
+            case 370: // [cad fork] lineweight, which a BYLAYER entity inherits
+                layer.lineweight = curr.value
                 curr = scanner.next()
                 break
             case 70: // standard flags

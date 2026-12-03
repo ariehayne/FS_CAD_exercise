@@ -127,7 +127,8 @@ export function checkCommonEntityProperties(entity, curr, scanner) {
         //From https://www.woutware.com/Forum/Topic/955/lineweight?returnUrl=%2FForum%2FUserPosts%3FuserId%3D478262319
         // An integer representing 100th of mm, must be one of the following values:
         // 0, 5, 9, 13, 15, 18, 20, 25, 30, 35, 40, 50, 53, 60, 70, 80, 90, 100, 106, 120, 140, 158,
-        // 200, 211. -3 = STANDARD, -2 = BYLAYER, -1 = BYBLOCK
+        // 200, 211. [cad fork] -1 = BYLAYER, -2 = BYBLOCK, -3 = default ($LWDEFAULT); upstream
+        // had the first two swapped in this comment.
         entity.lineweight = curr.value
         break
     case 420: // TrueColor Color

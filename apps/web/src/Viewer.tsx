@@ -22,6 +22,9 @@ interface Props {
   url: string;
   /** Text encoding of the file, as dxf-core determined it (e.g. windows-1255). */
   encoding: string;
+  /** Draw lineweights and linetype dash patterns (both off: plain one-pixel lines). */
+  lineWeights: boolean;
+  lineTypes: boolean;
   /** Called with the viewer once the drawing is shown, and with null when it goes away. */
   onReady?: (viewer: DxfViewer | null) => void;
   children?: ReactNode;
@@ -31,7 +34,7 @@ const createWorker = () =>
   new Worker(new URL("./dxfWorker.ts", import.meta.url), { type: "module" });
 
 export const Viewer = forwardRef<ViewerHandle, Props>(function Viewer(
-  { url, encoding, onReady, children },
+  { url, encoding, lineWeights, lineTypes, onReady, children },
   ref,
 ) {
   const container = useRef<HTMLDivElement>(null);
@@ -41,6 +44,9 @@ export const Viewer = forwardRef<ViewerHandle, Props>(function Viewer(
   // Read through a ref so a new callback does not reload the drawing.
   const ready = useRef(onReady);
   ready.current = onReady;
+  // The settings a new viewer starts with; later changes apply without reloading.
+  const lineStyles = useRef({ weights: lineWeights, types: lineTypes });
+  lineStyles.current = { weights: lineWeights, types: lineTypes };
 
   useImperativeHandle(ref, () => ({
     fit() {
@@ -67,6 +73,8 @@ export const Viewer = forwardRef<ViewerHandle, Props>(function Viewer(
       sceneOptions: { suppressPaperSpace: true },
       // Keep the parsed file: edited entities are drawn again from it.
       retainParsedDxf: true,
+      lineWeights: lineStyles.current.weights,
+      lineTypes: lineStyles.current.types,
     });
     viewer.current = v;
     let cancelled = false;
@@ -106,6 +114,10 @@ export const Viewer = forwardRef<ViewerHandle, Props>(function Viewer(
       v.GetCanvas()?.remove();
     };
   }, [url, encoding]);
+
+  useEffect(() => {
+    viewer.current?.SetLineStyles({ weights: lineWeights, types: lineTypes });
+  }, [lineWeights, lineTypes]);
 
   return (
     <div className="viewer">

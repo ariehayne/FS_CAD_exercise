@@ -21,12 +21,20 @@ declare module "dxf-viewer/src/DxfScene.js" {
     sourceRanges: Int32Array;
   }
   export interface SerializedBatch {
-    key: { blockName: string | null; geometryType: number };
+    key: { blockName: string | null; geometryType: number; lineType: number | null };
     verticesOffset?: number;
     verticesSize?: number;
     transformsSize?: number;
     chunks?: SerializedChunk[];
     sourceRanges?: Int32Array;
+  }
+  export interface SerializedLineStyle {
+    /** 1/100 mm, resolved. */
+    lineweight: number;
+    /** Line width in drawing units. */
+    width: number;
+    /** Dash pattern in drawing units; empty for a solid line. */
+    pattern: number[];
   }
   export class DxfScene {
     constructor(options: { sceneOptions?: object });
@@ -35,6 +43,25 @@ declare module "dxf-viewer/src/DxfScene.js" {
       batches: SerializedBatch[];
       vertices: ArrayBuffer;
       origin: { x: number; y: number } | null;
+      /** [cad fork] Indexed by a batch key's lineType. */
+      lineStyles: SerializedLineStyle[];
     };
   }
+}
+
+declare module "dxf-viewer/src/StyledLines.js" {
+  export const MAX_PATTERN: number;
+  export const PIXELS_PER_MM: number;
+  export function SegmentsFromIndexed(vertices: Float32Array, indices: Uint16Array): Float32Array;
+  export function SegmentDistances(
+    segments: Float32Array,
+    sourceRanges: Int32Array | null | undefined,
+    unitsPerSegment: number,
+  ): Float32Array;
+  export function StyleUniforms(style: { lineweight: number; pattern: number[] } | null): {
+    halfWidth: { value: number };
+    pattern: { value: Float32Array };
+    patternCount: { value: number };
+    patternLength: { value: number };
+  };
 }

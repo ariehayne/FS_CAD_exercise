@@ -6,6 +6,8 @@ import {MaterialKey} from "./MaterialKey.js"
 import {ColorCode, DxfScene} from "./DxfScene.js"
 import {OrbitControls} from "./OrbitControls.js"
 import {RBTree} from "./RBTree.js"
+import {CreateSegmentsGeometry, SegmentDistances, SegmentsFromIndexed, StyledLineShaders,
+        StyleUniforms} from "./StyledLines.js"
 
 /** [cad fork] Where hidden geometry is moved: far outside any view, still a finite float32. */
 const FAR_AWAY = 1e30
@@ -110,6 +112,28 @@ export class DxfViewer {
             this.simpleColorMaterial[i] = this._CreateSimpleColorMaterial(i)
             this.simplePointMaterial[i] = this._CreateSimplePointMaterial(i)
         }
+
+        /* [cad fork] Lines drawn with their lineweight and linetype (StyledLines.js). The
+         * uniforms here are shared by every styled line material.
+         */
+        this.lineUniforms = {
+            pixelSize: {value: 1},
+            minHalfWidth: {value: 0.5},
+            weightsOn: {value: options.lineWeights !== false},
+            typesOn: {value: options.lineTypes !== false}
+        }
+        const lineShaders = StyledLineShaders(this.convertToSrgb)
+        this.styledLineMaterial = new three.RawShaderMaterial({
+            uniforms: {color: {value: new three.Color(0xff00ff)}},
+            vertexShader: lineShaders.vertex,
+            fragmentShader: lineShaders.fragment,
+            depthTest: false,
+            depthWrite: false,
+            glslVersion: three.GLSL3,
+            side: three.DoubleSide
+        })
+        /* Style content ("lineweight|pattern") -> small id for the material cache. */
+        this.lineStyleKeys = new Map()
 
         renderer.setClearColor(options.clearColor, options.clearAlpha)
 
@@ -337,7 +361,80 @@ export class DxfViewer {
      */
     Render() {
         this._EnsureRenderer()
+        /* [cad fork] Drawing units per CSS pixel, for the styled lines' widths. */
+        const cam = this.camera
+        if (this.canvasWidth > 0) {
+            this.lineUniforms.pixelSize.value = (cam.right - cam.left) / cam.zoom / this.canvasWidth
+        }
+        this.lineUniforms.minHalfWidth.value = 0.5 / this.renderer.getPixelRatio()
         this.renderer.render(this.scene, this.camera)
+    }
+
+    /* [cad fork] Lineweights and linetypes. */
+
+    /** Draw lines with their lineweights and/or linetypes, or both off: plain one-pixel lines.
+     * Takes effect at once, without reloading.
+     * @param {{weights?: boolean, types?: boolean}} show
+     */
+    SetLineStyles({weights, types}) {
+        if (weights !== undefined) {
+            this.lineUniforms.weightsOn.value = weights
+        }
+        if (types !== undefined) {
+            this.lineUniforms.typesOn.value = types
+        }
+        this.scene.traverse(obj => {
+            if (obj._dxfViewerLineMode) {
+                obj.visible = this._IsObjectVisible(obj)
+            }
+        })
+        this.Render()
+    }
+
+    /** @returns {{weights: boolean, types: boolean}} */
+    GetLineStyles() {
+        return {weights: this.lineUniforms.weightsOn.value, types: this.lineUniforms.typesOn.value}
+    }
+
+    /** Whether an object should show: its layer is visible and, for lines, it is the kind the
+     * line style setting asks for (styled, or plain when both weights and types are off).
+     */
+    _IsObjectVisible(obj) {
+        /* Objects without a layer of their own are shown with layer "0" (see _LoadBatch). */
+        const layer = obj._dxfViewerLayer ?? this.defaultLayer
+        if (layer && !layer.visible) {
+            return false
+        }
+        if (!obj._dxfViewerLineMode) {
+            return true
+        }
+        const styled = this.lineUniforms.weightsOn.value || this.lineUniforms.typesOn.value
+        return (obj._dxfViewerLineMode === "styled") === styled
+    }
+
+    /** Material for styled lines of a color and style ({width, pattern}). */
+    _GetStyledLineMaterial(color, style) {
+        const styleKey = `${style?.lineweight ?? 0}|${(style?.pattern ?? []).join(",")}`
+        let styleId = this.lineStyleKeys.get(styleKey)
+        if (styleId === undefined) {
+            styleId = this.lineStyleKeys.size
+            this.lineStyleKeys.set(styleKey, styleId)
+        }
+        const key = new MaterialKey(InstanceType.NONE, BatchingKey.GeometryType.LINES, color,
+                                    styleId)
+        let entry = this.materials.find({key})
+        if (entry !== null) {
+            return entry.material
+        }
+        const m = this.styledLineMaterial.clone()
+        m.uniforms = {
+            ...this.lineUniforms,
+            ...StyleUniforms(style),
+            color: {value: new three.Color(this._TransformColor(color))}
+        }
+        entry = {key, material: m}
+        this.materials.insert(entry)
+        return m
     }
 
     /* ---------------------------------------------------------------------------------------- */
@@ -429,9 +526,7 @@ export class DxfViewer {
                     obj.material = this._OverlayMaterial(obj, color)
                 }
                 obj.renderOrder = renderOrder
-                if (obj._dxfViewerLayer && !obj._dxfViewerLayer.visible) {
-                    obj.visible = false
-                }
+                obj.visible = this._IsObjectVisible(obj)
                 group.add(obj)
             }
         }
@@ -478,6 +573,10 @@ export class DxfViewer {
             rawBatch.chunks.forEach((rawChunk, i) => {
                 const chunk = batchObj.chunks[i]
                 add(rawChunk.sourceRanges ?? [], attrPlace("indices", [chunk.indices], 1))
+                if (chunk.segments) {
+                    /* Styled lines: 4 floats per index pair, so 2 per index. */
+                    add(rawChunk.sourceRanges ?? [], attrPlace("vertices", [chunk.segments], 2))
+                }
             })
         } else if (batchObj.transforms0) {
             /* Block instances: 6 floats per instance, in one interleaved buffer. */
@@ -485,7 +584,9 @@ export class DxfViewer {
                 attrPlace("instances", [batchObj.transforms0.data], 6))
         } else if (rawBatch.sourceRanges) {
             /* Plain vertices, or point instances (the same array serves both). */
-            const attrs = [batchObj.vertices, batchObj.transforms].filter(a => a)
+            /* Styled lines read the same array (segmentBuffer), so it is updated with them. */
+            const attrs = [batchObj.vertices, batchObj.transforms, batchObj.segmentBuffer]
+                .filter(a => a)
             if (attrs.length > 0) {
                 add(rawBatch.sourceRanges, attrPlace("vertices", attrs, 2))
             }
@@ -521,6 +622,9 @@ export class DxfViewer {
     }
 
     _OverlayMaterial(obj, color) {
+        if (obj._dxfViewerLineMode === "styled") {
+            return this._GetStyledLineMaterial(color, obj._dxfViewerLineStyle)
+        }
         const geometry = obj.geometry
         const instanceType = geometry.getAttribute("instanceTransform0") ? InstanceType.FULL :
             geometry.getAttribute("instanceTransform") ? InstanceType.POINT : InstanceType.NONE
@@ -562,7 +666,7 @@ export class DxfViewer {
         }
         layer.visible = show
         for (const obj of layer.objects) {
-            obj.visible = show
+            obj.visible = this._IsObjectVisible(obj) /* [cad fork] line style objects */
         }
         this.Render()
     }
@@ -848,9 +952,8 @@ export class DxfViewer {
             this.scene.add(obj)
             const layer = obj._dxfViewerLayer ?? this.defaultLayer
             layer.PushObject(obj)
-            if (!layer.visible) {
-                obj.visible = false
-            }
+            /* [cad fork] Also picks plain or styled lines. */
+            obj.visible = layer.visible && this._IsObjectVisible(obj)
         }
     }
 
@@ -1078,6 +1181,16 @@ DxfViewer.DefaultOptions = {
      * @default
      */
     antialias: true,
+    /** [cad fork] Draw lines with their lineweights (in screen pixels, at least one). Can be changed
+     *  later with SetLineStyles().
+     * @default
+     */
+    lineWeights: true,
+    /** [cad fork] Draw lines with their linetypes' dash patterns. Can be changed later with
+     *  SetLineStyles().
+     * @default
+     */
+    lineTypes: true,
     /** Correct entities colors to ensure that they are always visible with the current background
      * color.
      * @default
@@ -1203,6 +1316,25 @@ class Batch {
         }
 
         this.layer = this.key.layerName !== null ? this.viewer.layers.get(this.key.layerName) : null
+
+        /* [cad fork] Styled lines: each segment as an instance, for lines outside block
+         * definitions (instanced blocks keep plain lines).
+         */
+        const isLines = this.key.geometryType === BatchingKey.GeometryType.LINES ||
+                        this.key.geometryType === BatchingKey.GeometryType.INDEXED_LINES
+        this.lineStyle = scene.lineStyles?.[this.key.lineType] ?? null
+        if (isLines && this.key.blockName === null && this.lineStyle) {
+            if (this.vertices) {
+                const array = this.vertices.array
+                this.segmentBuffer = new three.InstancedInterleavedBuffer(array, 4)
+                this.segmentDistances = SegmentDistances(array, batch.sourceRanges, 2)
+            }
+            this.chunks?.forEach((chunk, i) => {
+                const array = SegmentsFromIndexed(chunk.vertices.array, chunk.indices.array)
+                chunk.segments = new three.InstancedInterleavedBuffer(array, 4)
+                chunk.segmentDistances = SegmentDistances(array, batch.chunks[i].sourceRanges, 2)
+            })
+        }
     }
 
     GetInstanceType() {
@@ -1285,12 +1417,43 @@ class Batch {
             return obj
         }
 
+        /* [cad fork] Lines come twice: plain, and styled (StyledLines.js); the viewer shows one
+         * of them, see _IsObjectVisible().
+         */
+        const styled = !instanceBatch && (this.segmentBuffer || this.chunks?.[0]?.segments)
+        const viewer = this.viewer
+        const lineStyle = this.lineStyle
+        function CreateStyled(buffer, distances) {
+            const obj = new three.Mesh(CreateSegmentsGeometry(buffer, distances),
+                                       viewer._GetStyledLineMaterial(color, lineStyle))
+            obj.frustumCulled = false
+            obj.matrixAutoUpdate = false
+            obj._dxfViewerLayer = layer
+            obj._dxfViewerLineMode = "styled"
+            obj._dxfViewerLineStyle = lineStyle
+            return obj
+        }
+
         if (this.chunks) {
             for (const chunk of this.chunks) {
-                yield CreateObject(chunk.vertices, chunk.indices)
+                const obj = CreateObject(chunk.vertices, chunk.indices)
+                if (styled) {
+                    obj._dxfViewerLineMode = "plain"
+                }
+                yield obj
+                if (styled && chunk.segments.count > 0) {
+                    yield CreateStyled(chunk.segments, chunk.segmentDistances)
+                }
             }
         } else {
-            yield CreateObject(this.vertices)
+            const obj = CreateObject(this.vertices)
+            if (styled) {
+                obj._dxfViewerLineMode = "plain"
+            }
+            yield obj
+            if (styled && this.segmentBuffer.count > 0) {
+                yield CreateStyled(this.segmentBuffer, this.segmentDistances)
+            }
         }
     }
 

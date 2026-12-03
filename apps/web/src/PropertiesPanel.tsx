@@ -3,7 +3,7 @@
 // Enter or when it loses focus; Escape puts the value back.
 
 import { useRef, useState, type KeyboardEvent } from "react";
-import { EDITABLE, type DxfEntity, type Vec2 } from "@cad/dxf-core";
+import { EDITABLE, type DxfEntity, type LineStyle, type Vec2 } from "@cad/dxf-core";
 
 const LABELS: Record<string, string> = {
   layer: "Layer",
@@ -22,6 +22,8 @@ export type PropValue = number | string | Vec2;
 
 interface Props {
   entity: DxfEntity | null;
+  /** The selected entity's resolved lineweight and linetype. */
+  lineStyle: LineStyle | null;
   layers: string[];
   edits: number;
   canUndo: boolean;
@@ -72,7 +74,15 @@ export function PropertiesPanel(props: Props) {
   );
 }
 
-function EntityProps({ entity, layers, onSet, onDelete }: Props & { entity: DxfEntity }) {
+const FROM = { entity: "", layer: " (ByLayer)", default: " (default)" } as const;
+
+function EntityProps({
+  entity,
+  lineStyle,
+  layers,
+  onSet,
+  onDelete,
+}: Props & { entity: DxfEntity }) {
   const kinds = EDITABLE[entity.type] ?? {};
   const record = entity as unknown as Record<string, PropValue>;
   return (
@@ -86,6 +96,19 @@ function EntityProps({ entity, layers, onSet, onDelete }: Props & { entity: DxfE
       <dl>
         <dt>Handle</dt>
         <dd>{entity.handle}</dd>
+        {lineStyle && (
+          <>
+            <dt>Lineweight</dt>
+            <dd>
+              {(lineStyle.lineweight / 100).toFixed(2)} mm{FROM[lineStyle.lineweightFrom]}
+            </dd>
+            <dt>Linetype</dt>
+            <dd>
+              <bdi>{lineStyle.linetype}</bdi>
+              {FROM[lineStyle.linetypeFrom]}
+            </dd>
+          </>
+        )}
         {Object.entries(kinds).map(([prop, kind]) => (
           <div key={prop}>
             <dt>{LABELS[prop] ?? prop}</dt>
