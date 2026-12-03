@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { DXF_CORE_VERSION } from "@cad/dxf-core";
+import { SUPPORTED_TYPES } from "@cad/dxf-core";
 import { buildApp } from "../apps/server/src/app";
 
 describe("workspace wiring", () => {
   it("imports dxf-core across workspaces", () => {
-    expect(DXF_CORE_VERSION).toBe("0.0.0");
+    expect(SUPPORTED_TYPES).toContain("LINE");
   });
 
   it("server answers /health", async () => {

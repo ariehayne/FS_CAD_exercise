@@ -16,272 +16,913 @@
     {
       "handle": "2E",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          11.05,
+          317.371347
+        ],
+        "end": [
+          47.05,
+          317.371347
+        ]
+      }
     },
     {
       "handle": "2F",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          47.05,
+          317.371347
+        ],
+        "end": [
+          47.05,
+          285.371347
+        ]
+      }
     },
     {
       "handle": "30",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          47.05,
+          285.371347
+        ],
+        "end": [
+          11.05,
+          285.371347
+        ]
+      }
     },
     {
       "handle": "31",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          47.05,
+          310.371347
+        ],
+        "end": [
+          79.05,
+          310.371347
+        ]
+      }
     },
     {
       "handle": "32",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          79.05,
+          310.371347
+        ],
+        "end": [
+          79.05,
+          292.371347
+        ]
+      }
     },
     {
       "handle": "33",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          79.05,
+          292.371347
+        ],
+        "end": [
+          47.05,
+          292.371347
+        ]
+      }
     },
     {
       "handle": "34",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          47.05,
+          341.939267
+        ],
+        "end": [
+          47.05,
+          381.939267
+        ]
+      }
     },
     {
       "handle": "35",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          47.05,
+          370.939267
+        ],
+        "end": [
+          79.05,
+          370.939267
+        ]
+      }
     },
     {
       "handle": "36",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          79.05,
+          370.939267
+        ],
+        "end": [
+          79.05,
+          352.939267
+        ]
+      }
     },
     {
       "handle": "37",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          79.05,
+          352.939267
+        ],
+        "end": [
+          47.05,
+          352.939267
+        ]
+      }
     },
     {
       "handle": "38",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          139.649859,
+          363.439267
+        ],
+        "end": [
+          170.826774,
+          381.439267
+        ]
+      }
     },
     {
       "handle": "39",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          170.826774,
+          381.439267
+        ],
+        "end": [
+          170.826774,
+          349.439267
+        ]
+      }
     },
     {
       "handle": "3A",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          170.826774,
+          349.439267
+        ],
+        "end": [
+          139.649859,
+          331.439267
+        ]
+      }
     },
     {
       "handle": "3D",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          170.826774,
+          381.439267
+        ],
+        "end": [
+          136.185758,
+          401.439267
+        ]
+      }
     },
     {
       "handle": "3E",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          151.774215,
+          381.439267
+        ],
+        "end": [
+          130.12358,
+          368.939267
+        ]
+      }
     },
     {
       "handle": "3F",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          136.185758,
+          390.439267
+        ],
+        "end": [
+          151.774215,
+          381.439267
+        ]
+      }
     },
     {
       "handle": "40",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          136.185758,
+          390.439267
+        ],
+        "end": [
+          114.535122,
+          377.939267
+        ]
+      }
     },
     {
       "handle": "41",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          105.008843,
+          383.439267
+        ],
+        "end": [
+          136.185758,
+          401.439267
+        ]
+      }
     },
     {
       "handle": "44",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          129.8519,
+          330.468705
+        ],
+        "end": [
+          120.325621,
+          335.968705
+        ]
+      }
     },
     {
       "handle": "46",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          136.185758,
+          390.439267
+        ],
+        "end": [
+          136.185758,
+          372.439267
+        ]
+      }
     },
     {
       "handle": "47",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          104.737161,
+          344.968703
+        ],
+        "end": [
+          95.210881,
+          350.468703
+        ]
+      }
     },
     {
       "handle": "4A",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          175.707727,
+          400.985209
+        ],
+        "end": [
+          156.339968,
+          389.803228
+        ]
+      }
     },
     {
       "handle": "4B",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          186.73043,
+          381.893326
+        ],
+        "end": [
+          170.826774,
+          372.711345
+        ]
+      }
     },
     {
       "handle": "4C",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          36.05,
+          352.939267
+        ],
+        "end": [
+          36.05,
+          370.939267
+        ]
+      }
     },
     {
       "handle": "4D",
       "type": "LINE",
-      "layer": "hidden"
+      "layer": "hidden",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          19.05,
+          370.939267
+        ],
+        "end": [
+          19.05,
+          381.939267
+        ]
+      }
     },
     {
       "handle": "4E",
       "type": "LINE",
-      "layer": "hidden"
+      "layer": "hidden",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          19.05,
+          352.939267
+        ],
+        "end": [
+          19.05,
+          341.939267
+        ]
+      }
     },
     {
       "handle": "4F",
       "type": "LINE",
-      "layer": "hidden"
+      "layer": "hidden",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          3.05,
+          352.939267
+        ],
+        "end": [
+          3.05,
+          341.939267
+        ]
+      }
     },
     {
       "handle": "50",
       "type": "LINE",
-      "layer": "hidden"
+      "layer": "hidden",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          3.05,
+          370.939267
+        ],
+        "end": [
+          3.05,
+          381.939267
+        ]
+      }
     },
     {
       "handle": "51",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          -4.95,
+          341.939267
+        ],
+        "end": [
+          -4.95,
+          352.939267
+        ]
+      }
     },
     {
       "handle": "52",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          -4.95,
+          352.939267
+        ],
+        "end": [
+          36.05,
+          352.939267
+        ]
+      }
     },
     {
       "handle": "53",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          36.05,
+          370.939267
+        ],
+        "end": [
+          -4.95,
+          370.939267
+        ]
+      }
     },
     {
       "handle": "54",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          -4.95,
+          370.939267
+        ],
+        "end": [
+          -4.95,
+          381.939267
+        ]
+      }
     },
     {
       "handle": "55",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          -4.95,
+          381.939267
+        ],
+        "end": [
+          47.05,
+          381.939267
+        ]
+      }
     },
     {
       "handle": "56",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          -4.95,
+          341.939267
+        ],
+        "end": [
+          47.05,
+          341.939267
+        ]
+      }
     },
     {
       "handle": "57",
       "type": "ARC",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "center": [
+          11.05,
+          301.371347
+        ],
+        "radius": 16.0,
+        "start_angle": 90.0,
+        "end_angle": -90.0
+      }
     },
     {
       "handle": "58",
       "type": "CIRCLE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "center": [
+          11.05,
+          301.371347
+        ],
+        "radius": 8.0
+      }
     },
     {
       "handle": "59",
       "type": "LINE",
-      "layer": "hidden"
+      "layer": "hidden",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          36.05,
+          317.371347
+        ],
+        "end": [
+          36.05,
+          285.371347
+        ]
+      }
     },
     {
       "handle": "5A",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          119.649859,
+          317.371347
+        ],
+        "end": [
+          119.649859,
+          285.371347
+        ]
+      }
     },
     {
       "handle": "5B",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          119.649859,
+          317.371347
+        ],
+        "end": [
+          159.649859,
+          317.371347
+        ]
+      }
     },
     {
       "handle": "5C",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          159.649859,
+          317.371347
+        ],
+        "end": [
+          159.649859,
+          285.371347
+        ]
+      }
     },
     {
       "handle": "5D",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          159.649859,
+          285.371347
+        ],
+        "end": [
+          119.649859,
+          285.371347
+        ]
+      }
     },
     {
       "handle": "5E",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          148.649859,
+          317.371347
+        ],
+        "end": [
+          148.649859,
+          285.371347
+        ]
+      }
     },
     {
       "handle": "5F",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          130.649859,
+          317.371347
+        ],
+        "end": [
+          130.649859,
+          285.371347
+        ]
+      }
     },
     {
       "handle": "60",
       "type": "LINE",
-      "layer": "center"
+      "layer": "center",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          108.645957,
+          301.371347
+        ],
+        "end": [
+          170.221318,
+          301.371347
+        ]
+      }
     },
     {
       "handle": "61",
       "type": "LINE",
-      "layer": "center"
+      "layer": "center",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          139.649859,
+          326.185884
+        ],
+        "end": [
+          139.649859,
+          275.129878
+        ]
+      }
     },
     {
       "handle": "62",
       "type": "CIRCLE",
-      "layer": "hidden"
+      "layer": "hidden",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "center": [
+          139.649859,
+          301.371347
+        ],
+        "radius": 9.0
+      }
     },
     {
       "handle": "63",
       "type": "LINE",
-      "layer": "center"
+      "layer": "center",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          -11.394024,
+          301.371347
+        ],
+        "end": [
+          93.573096,
+          301.371347
+        ]
+      }
     },
     {
       "handle": "64",
       "type": "LINE",
-      "layer": "center"
+      "layer": "center",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          11.05,
+          389.164719
+        ],
+        "end": [
+          11.05,
+          278.710854
+        ]
+      }
     },
     {
       "handle": "65",
       "type": "LINE",
-      "layer": "center"
+      "layer": "center",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          30.381597,
+          361.939267
+        ],
+        "end": [
+          86.205805,
+          361.939267
+        ]
+      }
     },
     {
       "handle": "66",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          114.535121,
+          345.93927
+        ],
+        "end": [
+          116.374597,
+          346.989745
+        ]
+      }
     },
     {
       "handle": "69",
       "type": "LINE",
-      "layer": "hidden"
+      "layer": "hidden",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          119.649859,
+          309.371347
+        ],
+        "end": [
+          130.649859,
+          309.371347
+        ]
+      }
     },
     {
       "handle": "6B",
       "type": "LINE",
-      "layer": "hidden"
+      "layer": "hidden",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          119.649859,
+          293.371347
+        ],
+        "end": [
+          130.649859,
+          293.371347
+        ]
+      }
     },
     {
       "handle": "6C",
       "type": "LINE",
-      "layer": "hidden"
+      "layer": "hidden",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          159.649859,
+          293.371347
+        ],
+        "end": [
+          148.649859,
+          293.371347
+        ]
+      }
     },
     {
       "handle": "6D",
       "type": "LINE",
-      "layer": "hidden"
+      "layer": "hidden",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          159.649859,
+          309.371347
+        ],
+        "end": [
+          148.649859,
+          309.371347
+        ]
+      }
     }
   ]
 }

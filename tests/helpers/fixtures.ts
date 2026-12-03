@@ -11,6 +11,8 @@ export interface ExpectedEntity {
   handle: string;
   type: string;
   layer: string;
+  /** ezdxf DXF attributes the file sets (points as [x, y]); MTEXT text is all chunks joined. */
+  props: Record<string, number | string | [number, number]>;
 }
 
 export interface Expected {

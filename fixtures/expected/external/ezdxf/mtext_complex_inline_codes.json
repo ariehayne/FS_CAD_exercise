@@ -17,62 +17,182 @@
     {
       "handle": "9A",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          140.384228047865,
+          294.188335304255
+        ],
+        "char_height": 2.5,
+        "width": 64.443844838667,
+        "attachment_point": 1,
+        "text": "{\\A1;Complex MTEXT content:}\\P\\P{\\C1;\\fTimes New Roman|b0|i0;\\H1.4x;\\A1;HEADLINE}{\\fTimes New Roman|b0|i0;\\H1.4x;\\P}\\P{\\C3;\\A1;Left aligned paragraph:}\\P\\pi0;{\\A1;Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. }\\P\\pi*;\\P{\\C3;\\A1;Right aligned paragraph:}\\P\\pxqr;{\\A1;Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. }\\P\\pq*;\\P{\\C3;\\A1;Center aligned paragraph:}\\P\\pxqc;{\\A1;Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. }\\P\\pq*;{\\C3;\\P\\A1;Justified aligned paragraph:}\\P\\pxi0,qj;{\\A1;Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. }\\P\\pi1,q*;\\P\\pi*;{\\C3;\\A1;Bullet list:}\\P\\pxi-3,l4t4;{\\A1;•^Ifirst item}\\P{\\A1;•^Isecond item}\\P{\\A1;•^Ithird item}\\P\\pi*,l*,t;\\P{\\C3;\\A1;Text styling:}\\P{\\A1;bold: \\C1;\\fArial|b1|i0|c0|p0;test test test}\\P{\\A1;italic: \\C2;\\fArial|b0|i1|c0|p0;test test test}\\P{\\A1;overstrike: \\O\\C3;test test test}\\P{\\A1;strike through: \\K\\C4;test test test}\\P{\\A1;underline: \\L\\C5;test test test}\\Pwidth factor: {\\W2;wide} {\\W0.7;narrow}\\Poblique angle: {\\Q15;slanted text 15°}\\Ptracking: {\\T1.5;is not supported!}\\P\\P{\\C3;\\A1;Fields are static:}\\P\\PFilename: mtext_complex_inline_codes.dxf\\P\\P\"static\" means {\\fArial|b0|i1|c0|p0;ezdxf} does not evaluate fields, only the stored content is shown!\\P\\P{\\C3;\\A1;Changing font size:}\\P\\P{\\A1;Lorem ipsum {\\C1;\\H2x;dolor} sit amet, {\\C5;\\H1.4x;consetetur} sadipscing elitr, sed diam nonumy eirmod {\\C3;\\H0.4x;tempor} invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua}\\P\\P{\\C3;{\\A1;Fractions:}\\P\\P}{\\A1;Including fractions: {\\H0.7x;\\S1/2;} and {\\H0.7x;\\S1#2;} and \\H0.7x;\\S1^ 2;}\\C3;\\P"
+      }
     },
     {
       "handle": "D8",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          133.911096696716,
+          25.433691854621
+        ],
+        "end": [
+          133.911096696716,
+          588.888307768772
+        ]
+      }
     },
     {
       "handle": "D9",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          227.692429615043,
+          298.754176165671
+        ],
+        "end": [
+          50.430705862098,
+          298.754176165671
+        ]
+      }
     },
     {
       "handle": "DA",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          127.437965345567,
+          294.188335304255
+        ],
+        "char_height": 2.5,
+        "width": 64.443844838667,
+        "attachment_point": 1,
+        "text": "{\\A1;Complex MTEXT content:}\\P\\P{\\C1;\\fTimes New Roman|b0|i0;\\H1.4x;\\A1;HEADLINE}{\\fTimes New Roman|b0|i0;\\H1.4x;\\P}\\P{\\C3;\\A1;Left aligned paragraph:}\\P\\pi0;{\\A1;Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. }\\P\\pi*;\\P{\\C3;\\A1;Right aligned paragraph:}\\P\\pxqr;{\\A1;Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. }\\P\\pq*;\\P{\\C3;\\A1;Center aligned paragraph:}\\P\\pxqc;{\\A1;Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. }\\P\\pq*;{\\C3;\\P\\A1;Justified aligned paragraph:}\\P\\pxi0,qj;{\\A1;Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. }\\P\\pi1,q*;\\P\\pi*;{\\C3;\\A1;Bullet list:}\\P\\pxi-3,l4t4;{\\A1;•^Ifirst item}\\P{\\A1;•^Isecond item}\\P{\\A1;•^Ithird item}\\P\\pi*,l*,t;\\P{\\C3;\\A1;Text styling:}\\P{\\A1;bold: \\C1;\\fArial|b1|i0|c0|p0;test test test}\\P{\\A1;italic: \\C2;\\fArial|b0|i1|c0|p0;test test test}\\P{\\A1;overstrike: \\O\\C3;test test test}\\P{\\A1;strike through: \\K\\C4;test test test}\\P{\\A1;underline: \\L\\C5;test test test}\\Pwidth factor: {\\W2;wide} {\\W0.7;narrow}\\Poblique angle: {\\Q15;slanted text 15°}\\Ptracking: {\\T1.5;is not supported!}\\P\\P{\\C3;\\A1;Fields are static:}\\P\\PFilename: mtext_complex_inline_codes.dxf\\P\\P\"static\" means {\\fArial|b0|i1|c0|p0;ezdxf} does not evaluate fields, only the stored content is shown!\\P\\P{\\C3;\\A1;Changing font size:}\\P\\P{\\A1;Lorem ipsum {\\C1;\\H2x;dolor} sit amet, {\\C5;\\H1.4x;consetetur} sadipscing elitr, sed diam nonumy eirmod {\\C3;\\H0.4x;tempor} invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua}\\P\\P{\\C3;{\\A1;Fractions:}\\P\\P}{\\A1;Including fractions: {\\H0.7x;\\S1/2;} and {\\H0.7x;\\S1#2;} and \\H0.7x;\\S1^ 2;}\\C3;\\P"
+      }
     },
     {
       "handle": "E1",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          140.384228047865,
+          303.320017027086
+        ],
+        "char_height": 2.5,
+        "width": 64.443844838667,
+        "attachment_point": 1,
+        "text": "{\\A1;Complex MTEXT content:}\\P\\P{\\C1;\\fTimes New Roman|b0|i0;\\H1.4x;\\A1;HEADLINE}{\\fTimes New Roman|b0|i0;\\H1.4x;\\P}\\P{\\C3;\\A1;Left aligned paragraph:}\\P\\pi0;{\\A1;Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. }\\P\\pi*;\\P{\\C3;\\A1;Right aligned paragraph:}\\P\\pxqr;{\\A1;Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. }\\P\\pq*;\\P{\\C3;\\A1;Center aligned paragraph:}\\P\\pxqc;{\\A1;Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. }\\P\\pq*;{\\C3;\\P\\A1;Justified aligned paragraph:}\\P\\pxi0,qj;{\\A1;Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. }\\P\\pi1,q*;\\P\\pi*;{\\C3;\\A1;Bullet list:}\\P\\pxi-3,l4t4;{\\A1;•^Ifirst item}\\P{\\A1;•^Isecond item}\\P{\\A1;•^Ithird item}\\P\\pi*,l*,t;\\P{\\C3;\\A1;Text styling:}\\P{\\A1;bold: \\C1;\\fArial|b1|i0|c0|p0;test test test}\\P{\\A1;italic: \\C2;\\fArial|b0|i1|c0|p0;test test test}\\P{\\A1;overstrike: \\O\\C3;test test test}\\P{\\A1;strike through: \\K\\C4;test test test}\\P{\\A1;underline: \\L\\C5;test test test}\\Pwidth factor: {\\W2;wide} {\\W0.7;narrow}\\Poblique angle: {\\Q15;slanted text 15°}\\Ptracking: {\\T1.5;is not supported!}\\P\\P{\\C3;\\A1;Fields are static:}\\P\\PFilename: mtext_complex_inline_codes.dxf\\P\\P\"static\" means {\\fArial|b0|i1|c0|p0;ezdxf} does not evaluate fields, only the stored content is shown!\\P\\P{\\C3;\\A1;Changing font size:}\\P\\P{\\A1;Lorem ipsum {\\C1;\\H2x;dolor} sit amet, {\\C5;\\H1.4x;consetetur} sadipscing elitr, sed diam nonumy eirmod {\\C3;\\H0.4x;tempor} invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua}\\P\\P{\\C3;{\\A1;Fractions:}\\P\\P}{\\A1;Including fractions: {\\H0.7x;\\S1/2;} and {\\H0.7x;\\S1#2;} and \\H0.7x;\\S1^ 2;}\\C3;\\P"
+      }
     },
     {
       "handle": "E8",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          127.437965345567,
+          303.320017027086
+        ],
+        "char_height": 2.5,
+        "width": 64.443844838667,
+        "attachment_point": 1,
+        "text": "{\\A1;Complex MTEXT content:}\\P\\P{\\C1;\\fTimes New Roman|b0|i0;\\H1.4x;\\A1;HEADLINE}{\\fTimes New Roman|b0|i0;\\H1.4x;\\P}\\P{\\C3;\\A1;Left aligned paragraph:}\\P\\pi0;{\\A1;Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. }\\P\\pi*;\\P{\\C3;\\A1;Right aligned paragraph:}\\P\\pxqr;{\\A1;Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. }\\P\\pq*;\\P{\\C3;\\A1;Center aligned paragraph:}\\P\\pxqc;{\\A1;Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. }\\P\\pq*;{\\C3;\\P\\A1;Justified aligned paragraph:}\\P\\pxi0,qj;{\\A1;Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. }\\P\\pi1,q*;\\P\\pi*;{\\C3;\\A1;Bullet list:}\\P\\pxi-3,l4t4;{\\A1;•^Ifirst item}\\P{\\A1;•^Isecond item}\\P{\\A1;•^Ithird item}\\P\\pi*,l*,t;\\P{\\C3;\\A1;Text styling:}\\P{\\A1;bold: \\C1;\\fArial|b1|i0|c0|p0;test test test}\\P{\\A1;italic: \\C2;\\fArial|b0|i1|c0|p0;test test test}\\P{\\A1;overstrike: \\O\\C3;test test test}\\P{\\A1;strike through: \\K\\C4;test test test}\\P{\\A1;underline: \\L\\C5;test test test}\\Pwidth factor: {\\W2;wide} {\\W0.7;narrow}\\Poblique angle: {\\Q15;slanted text 15°}\\Ptracking: {\\T1.5;is not supported!}\\P\\P{\\C3;\\A1;Fields are static:}\\P\\PFilename: mtext_complex_inline_codes.dxf\\P\\P\"static\" means {\\fArial|b0|i1|c0|p0;ezdxf} does not evaluate fields, only the stored content is shown!\\P\\P{\\C3;\\A1;Changing font size:}\\P\\P{\\A1;Lorem ipsum {\\C1;\\H2x;dolor} sit amet, {\\C5;\\H1.4x;consetetur} sadipscing elitr, sed diam nonumy eirmod {\\C3;\\H0.4x;tempor} invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua}\\P\\P{\\C3;{\\A1;Fractions:}\\P\\P}{\\A1;Including fractions: {\\H0.7x;\\S1/2;} and {\\H0.7x;\\S1#2;} and \\H0.7x;\\S1^ 2;}\\C3;\\P"
+      }
     },
     {
       "handle": "F4",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          682.418532740828,
+          300.102834204654
+        ],
+        "char_height": 2.5,
+        "width": 64.443844838667,
+        "attachment_point": 1,
+        "text": "{\\A1;Complex MTEXT content:}\\P\\P{\\C1;\\fTimes New Roman|b0|i0;\\H1.4x;\\A1;HEADLINE}{\\fTimes New Roman|b0|i0;\\H1.4x;\\P}\\P{\\C3;\\A1;Left aligned paragraph:}\\P\\pi0;{\\A1;Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. }\\P\\pi*;\\P{\\C3;\\A1;Right aligned paragraph:}\\P\\pxqr;{\\A1;Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. }\\P\\pq*;\\P{\\C3;\\A1;Center aligned paragraph:}\\P\\pxqc;{\\A1;Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. }\\P\\pq*;{\\C3;\\P\\A1;Justified aligned paragraph:}\\P\\pxi0,qj;{\\A1;Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. }\\P\\pi1,q*;\\P\\pi*;{\\C3;\\A1;Bullet list:}\\P\\pxi-3,l4t4;{\\A1;•^Ifirst item}\\P{\\A1;•^Isecond item}\\P{\\A1;•^Ithird item}\\P\\pi*,l*,t;\\P{\\C3;\\A1;Text styling:}\\P{\\A1;bold: \\C1;\\fArial|b1|i0|c0|p0;test test test}\\P{\\A1;italic: \\C2;\\fArial|b0|i1|c0|p0;test test test}\\P{\\A1;overstrike: \\O\\C3;test test test}\\P{\\A1;strike through: \\K\\C4;test test test}\\P{\\A1;underline: \\L\\C5;test test test}\\Pwidth factor: {\\W2;wide} {\\W0.7;narrow}\\Poblique angle: {\\Q15;slanted text 15°}\\Ptracking: {\\T1.5;is not supported!}\\P\\P{\\C3;\\A1;Fields are static:}\\P\\PFilename: mtext_complex_inline_codes.dxf\\P\\P\"static\" means {\\fArial|b0|i1|c0|p0;ezdxf} does not evaluate fields, only the stored content is shown!\\P\\P{\\C3;\\A1;Changing font size:}\\P\\P{\\A1;Lorem ipsum {\\C1;\\H2x;dolor} sit amet, {\\C5;\\H1.4x;consetetur} sadipscing elitr, sed diam nonumy eirmod {\\C3;\\H0.4x;tempor} invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua}\\P\\P{\\C3;{\\A1;Fractions:}\\P\\P}{\\A1;Including fractions: {\\H0.7x;\\S1/2;} and {\\H0.7x;\\S1#2;} and \\H0.7x;\\S1^ 2;}\\C3;\\P"
+      }
     },
     {
       "handle": "FB",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          867.879568525528,
+          105.487408272136
+        ],
+        "end": [
+          469.456988721771,
+          503.909988075894
+        ]
+      }
     },
     {
       "handle": "FC",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          740.926217087256,
+          365.067592620933
+        ],
+        "end": [
+          615.583250176732,
+          239.724625710409
+        ]
+      }
     },
     {
       "handle": "FD",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          673.26414259301,
+          290.948444056836
+        ],
+        "char_height": 2.5,
+        "width": 64.443844838667,
+        "attachment_point": 1,
+        "text": "{\\A1;Complex MTEXT content:}\\P\\P{\\C1;\\fTimes New Roman|b0|i0;\\H1.4x;\\A1;HEADLINE}{\\fTimes New Roman|b0|i0;\\H1.4x;\\P}\\P{\\C3;\\A1;Left aligned paragraph:}\\P\\pi0;{\\A1;Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. }\\P\\pi*;\\P{\\C3;\\A1;Right aligned paragraph:}\\P\\pxqr;{\\A1;Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. }\\P\\pq*;\\P{\\C3;\\A1;Center aligned paragraph:}\\P\\pxqc;{\\A1;Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. }\\P\\pq*;{\\C3;\\P\\A1;Justified aligned paragraph:}\\P\\pxi0,qj;{\\A1;Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. }\\P\\pi1,q*;\\P\\pi*;{\\C3;\\A1;Bullet list:}\\P\\pxi-3,l4t4;{\\A1;•^Ifirst item}\\P{\\A1;•^Isecond item}\\P{\\A1;•^Ithird item}\\P\\pi*,l*,t;\\P{\\C3;\\A1;Text styling:}\\P{\\A1;bold: \\C1;\\fArial|b1|i0|c0|p0;test test test}\\P{\\A1;italic: \\C2;\\fArial|b0|i1|c0|p0;test test test}\\P{\\A1;overstrike: \\O\\C3;test test test}\\P{\\A1;strike through: \\K\\C4;test test test}\\P{\\A1;underline: \\L\\C5;test test test}\\Pwidth factor: {\\W2;wide} {\\W0.7;narrow}\\Poblique angle: {\\Q15;slanted text 15°}\\Ptracking: {\\T1.5;is not supported!}\\P\\P{\\C3;\\A1;Fields are static:}\\P\\PFilename: mtext_complex_inline_codes.dxf\\P\\P\"static\" means {\\fArial|b0|i1|c0|p0;ezdxf} does not evaluate fields, only the stored content is shown!\\P\\P{\\C3;\\A1;Changing font size:}\\P\\P{\\A1;Lorem ipsum {\\C1;\\H2x;dolor} sit amet, {\\C5;\\H1.4x;consetetur} sadipscing elitr, sed diam nonumy eirmod {\\C3;\\H0.4x;tempor} invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua}\\P\\P{\\C3;{\\A1;Fractions:}\\P\\P}{\\A1;Including fractions: {\\H0.7x;\\S1/2;} and {\\H0.7x;\\S1#2;} and \\H0.7x;\\S1^ 2;}\\C3;\\P"
+      }
     },
     {
       "handle": "104",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          675.961458670977,
+          306.559908274505
+        ],
+        "char_height": 2.5,
+        "width": 64.443844838667,
+        "attachment_point": 1,
+        "text": "{\\A1;Complex MTEXT content:}\\P\\P{\\C1;\\fTimes New Roman|b0|i0;\\H1.4x;\\A1;HEADLINE}{\\fTimes New Roman|b0|i0;\\H1.4x;\\P}\\P{\\C3;\\A1;Left aligned paragraph:}\\P\\pi0;{\\A1;Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. }\\P\\pi*;\\P{\\C3;\\A1;Right aligned paragraph:}\\P\\pxqr;{\\A1;Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. }\\P\\pq*;\\P{\\C3;\\A1;Center aligned paragraph:}\\P\\pxqc;{\\A1;Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. }\\P\\pq*;{\\C3;\\P\\A1;Justified aligned paragraph:}\\P\\pxi0,qj;{\\A1;Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. }\\P\\pi1,q*;\\P\\pi*;{\\C3;\\A1;Bullet list:}\\P\\pxi-3,l4t4;{\\A1;•^Ifirst item}\\P{\\A1;•^Isecond item}\\P{\\A1;•^Ithird item}\\P\\pi*,l*,t;\\P{\\C3;\\A1;Text styling:}\\P{\\A1;bold: \\C1;\\fArial|b1|i0|c0|p0;test test test}\\P{\\A1;italic: \\C2;\\fArial|b0|i1|c0|p0;test test test}\\P{\\A1;overstrike: \\O\\C3;test test test}\\P{\\A1;strike through: \\K\\C4;test test test}\\P{\\A1;underline: \\L\\C5;test test test}\\Pwidth factor: {\\W2;wide} {\\W0.7;narrow}\\Poblique angle: {\\Q15;slanted text 15°}\\Ptracking: {\\T1.5;is not supported!}\\P\\P{\\C3;\\A1;Fields are static:}\\P\\PFilename: mtext_complex_inline_codes.dxf\\P\\P\"static\" means {\\fArial|b0|i1|c0|p0;ezdxf} does not evaluate fields, only the stored content is shown!\\P\\P{\\C3;\\A1;Changing font size:}\\P\\P{\\A1;Lorem ipsum {\\C1;\\H2x;dolor} sit amet, {\\C5;\\H1.4x;consetetur} sadipscing elitr, sed diam nonumy eirmod {\\C3;\\H0.4x;tempor} invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua}\\P\\P{\\C3;{\\A1;Fractions:}\\P\\P}{\\A1;Including fractions: {\\H0.7x;\\S1/2;} and {\\H0.7x;\\S1#2;} and \\H0.7x;\\S1^ 2;}\\C3;\\P"
+      }
     },
     {
       "handle": "10B",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          666.807068523159,
+          297.405518126687
+        ],
+        "char_height": 2.5,
+        "width": 64.443844838667,
+        "attachment_point": 1,
+        "text": "{\\A1;Complex MTEXT content:}\\P\\P{\\C1;\\fTimes New Roman|b0|i0;\\H1.4x;\\A1;HEADLINE}{\\fTimes New Roman|b0|i0;\\H1.4x;\\P}\\P{\\C3;\\A1;Left aligned paragraph:}\\P\\pi0;{\\A1;Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. }\\P\\pi*;\\P{\\C3;\\A1;Right aligned paragraph:}\\P\\pxqr;{\\A1;Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. }\\P\\pq*;\\P{\\C3;\\A1;Center aligned paragraph:}\\P\\pxqc;{\\A1;Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. }\\P\\pq*;{\\C3;\\P\\A1;Justified aligned paragraph:}\\P\\pxi0,qj;{\\A1;Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. }\\P\\pi1,q*;\\P\\pi*;{\\C3;\\A1;Bullet list:}\\P\\pxi-3,l4t4;{\\A1;•^Ifirst item}\\P{\\A1;•^Isecond item}\\P{\\A1;•^Ithird item}\\P\\pi*,l*,t;\\P{\\C3;\\A1;Text styling:}\\P{\\A1;bold: \\C1;\\fArial|b1|i0|c0|p0;test test test}\\P{\\A1;italic: \\C2;\\fArial|b0|i1|c0|p0;test test test}\\P{\\A1;overstrike: \\O\\C3;test test test}\\P{\\A1;strike through: \\K\\C4;test test test}\\P{\\A1;underline: \\L\\C5;test test test}\\Pwidth factor: {\\W2;wide} {\\W0.7;narrow}\\Poblique angle: {\\Q15;slanted text 15°}\\Ptracking: {\\T1.5;is not supported!}\\P\\P{\\C3;\\A1;Fields are static:}\\P\\PFilename: mtext_complex_inline_codes.dxf\\P\\P\"static\" means {\\fArial|b0|i1|c0|p0;ezdxf} does not evaluate fields, only the stored content is shown!\\P\\P{\\C3;\\A1;Changing font size:}\\P\\P{\\A1;Lorem ipsum {\\C1;\\H2x;dolor} sit amet, {\\C5;\\H1.4x;consetetur} sadipscing elitr, sed diam nonumy eirmod {\\C3;\\H0.4x;tempor} invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua}\\P\\P{\\C3;{\\A1;Fractions:}\\P\\P}{\\A1;Including fractions: {\\H0.7x;\\S1/2;} and {\\H0.7x;\\S1#2;} and \\H0.7x;\\S1^ 2;}\\C3;\\P"
+      }
     }
   ],
   "layers": [

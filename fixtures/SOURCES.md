@@ -20,7 +20,7 @@ repository's GPLv3 and ship `LICENSE.txt` and `gpl-3.0.txt` with them. They are 
 
 | Task | Files (from the exercise) | Extra files we added |
 |---|---|---|
-| Text: fonts, alignment, rotation | ezdxf `text_alignments`, `text_fonts`, `text_oblique_rotate` | ezdxf `text` (R2018, CRLF), `caret_encoding` (`^J`-style escapes) |
+| Text: fonts, alignment, rotation | ezdxf `text_alignments`, `text_fonts`, `text_oblique_rotate` | ezdxf `text` (R2018, CRLF), `caret_encoding` (`^J`-style escapes), `text_negative_extrusion` (mirrored TEXT, extrusion 0,0,-1) |
 | MTEXT formatting | ezdxf `mtext_complex_inline_codes`, `mtext_columns_R2018` | ezdxf `mtext_columns_R2000` |
 | Writing systems | CadZinho `script_world`, `shx_fonts` | generated Hebrew and mixed-language files |
 | Lineweights | ezdxf `valid_lineweights`, QCAD `lineweights` | |

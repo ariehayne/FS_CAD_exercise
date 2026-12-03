@@ -1,4 +1,11 @@
 {
   "extends": "../../tsconfig.base.json",
-  "include": ["src"]
+  "compilerOptions": {
+    // Runs in both Node and the browser: TextEncoder/TextDecoder come from the
+    // DOM lib; no Node types, so Node-only APIs cannot slip in.
+    "lib": ["ES2022", "DOM"]
+  },
+  "include": ["src"],
+  // Tests use Node APIs; the root tsconfig typechecks them.
+  "exclude": ["src/**/*.test.ts"]
 }

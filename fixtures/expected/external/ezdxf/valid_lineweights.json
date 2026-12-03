@@ -17,252 +17,827 @@
     {
       "handle": "2D",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "lineweight": 0,
+        "start": [
+          0.0,
+          0.0
+        ],
+        "end": [
+          10.0,
+          0.0
+        ]
+      }
     },
     {
       "handle": "2E",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          0.3
+        ],
+        "align_point": [
+          0.0,
+          0.3
+        ],
+        "height": 0.18,
+        "text": "Lineweight: 0.00"
+      }
     },
     {
       "handle": "2F",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "lineweight": 5,
+        "start": [
+          0.0,
+          1.0
+        ],
+        "end": [
+          10.0,
+          1.0
+        ]
+      }
     },
     {
       "handle": "30",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          1.3
+        ],
+        "align_point": [
+          0.0,
+          1.3
+        ],
+        "height": 0.18,
+        "text": "Lineweight: 0.05"
+      }
     },
     {
       "handle": "31",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "lineweight": 9,
+        "start": [
+          0.0,
+          2.0
+        ],
+        "end": [
+          10.0,
+          2.0
+        ]
+      }
     },
     {
       "handle": "32",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          2.3
+        ],
+        "align_point": [
+          0.0,
+          2.3
+        ],
+        "height": 0.18,
+        "text": "Lineweight: 0.09"
+      }
     },
     {
       "handle": "33",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "lineweight": 13,
+        "start": [
+          0.0,
+          3.0
+        ],
+        "end": [
+          10.0,
+          3.0
+        ]
+      }
     },
     {
       "handle": "34",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          3.3
+        ],
+        "align_point": [
+          0.0,
+          3.3
+        ],
+        "height": 0.18,
+        "text": "Lineweight: 0.10"
+      }
     },
     {
       "handle": "35",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "lineweight": 13,
+        "start": [
+          0.0,
+          4.0
+        ],
+        "end": [
+          10.0,
+          4.0
+        ]
+      }
     },
     {
       "handle": "36",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          4.3
+        ],
+        "align_point": [
+          0.0,
+          4.3
+        ],
+        "height": 0.18,
+        "text": "Lineweight: 0.13"
+      }
     },
     {
       "handle": "37",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "lineweight": 15,
+        "start": [
+          0.0,
+          5.0
+        ],
+        "end": [
+          10.0,
+          5.0
+        ]
+      }
     },
     {
       "handle": "38",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          5.3
+        ],
+        "align_point": [
+          0.0,
+          5.3
+        ],
+        "height": 0.18,
+        "text": "Lineweight: 0.15"
+      }
     },
     {
       "handle": "39",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "lineweight": 18,
+        "start": [
+          0.0,
+          6.0
+        ],
+        "end": [
+          10.0,
+          6.0
+        ]
+      }
     },
     {
       "handle": "3A",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          6.3
+        ],
+        "align_point": [
+          0.0,
+          6.3
+        ],
+        "height": 0.18,
+        "text": "Lineweight: 0.18"
+      }
     },
     {
       "handle": "3B",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "lineweight": 20,
+        "start": [
+          0.0,
+          7.0
+        ],
+        "end": [
+          10.0,
+          7.0
+        ]
+      }
     },
     {
       "handle": "3C",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          7.3
+        ],
+        "align_point": [
+          0.0,
+          7.3
+        ],
+        "height": 0.18,
+        "text": "Lineweight: 0.20"
+      }
     },
     {
       "handle": "3D",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "lineweight": 25,
+        "start": [
+          0.0,
+          8.0
+        ],
+        "end": [
+          10.0,
+          8.0
+        ]
+      }
     },
     {
       "handle": "3E",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          8.3
+        ],
+        "align_point": [
+          0.0,
+          8.3
+        ],
+        "height": 0.18,
+        "text": "Lineweight: 0.25"
+      }
     },
     {
       "handle": "3F",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "lineweight": 30,
+        "start": [
+          0.0,
+          9.0
+        ],
+        "end": [
+          10.0,
+          9.0
+        ]
+      }
     },
     {
       "handle": "40",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          9.3
+        ],
+        "align_point": [
+          0.0,
+          9.3
+        ],
+        "height": 0.18,
+        "text": "Lineweight: 0.30"
+      }
     },
     {
       "handle": "41",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "lineweight": 35,
+        "start": [
+          0.0,
+          10.0
+        ],
+        "end": [
+          10.0,
+          10.0
+        ]
+      }
     },
     {
       "handle": "42",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          10.3
+        ],
+        "align_point": [
+          0.0,
+          10.3
+        ],
+        "height": 0.18,
+        "text": "Lineweight: 0.35"
+      }
     },
     {
       "handle": "43",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "lineweight": 40,
+        "start": [
+          0.0,
+          11.0
+        ],
+        "end": [
+          10.0,
+          11.0
+        ]
+      }
     },
     {
       "handle": "44",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          11.3
+        ],
+        "align_point": [
+          0.0,
+          11.3
+        ],
+        "height": 0.18,
+        "text": "Lineweight: 0.40"
+      }
     },
     {
       "handle": "45",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "lineweight": 50,
+        "start": [
+          0.0,
+          12.0
+        ],
+        "end": [
+          10.0,
+          12.0
+        ]
+      }
     },
     {
       "handle": "46",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          12.3
+        ],
+        "align_point": [
+          0.0,
+          12.3
+        ],
+        "height": 0.18,
+        "text": "Lineweight: 0.50"
+      }
     },
     {
       "handle": "47",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "lineweight": 53,
+        "start": [
+          0.0,
+          13.0
+        ],
+        "end": [
+          10.0,
+          13.0
+        ]
+      }
     },
     {
       "handle": "48",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          13.3
+        ],
+        "align_point": [
+          0.0,
+          13.3
+        ],
+        "height": 0.18,
+        "text": "Lineweight: 0.53"
+      }
     },
     {
       "handle": "49",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "lineweight": 60,
+        "start": [
+          0.0,
+          14.0
+        ],
+        "end": [
+          10.0,
+          14.0
+        ]
+      }
     },
     {
       "handle": "4A",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          14.3
+        ],
+        "align_point": [
+          0.0,
+          14.3
+        ],
+        "height": 0.18,
+        "text": "Lineweight: 0.60"
+      }
     },
     {
       "handle": "4B",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "lineweight": 70,
+        "start": [
+          0.0,
+          15.0
+        ],
+        "end": [
+          10.0,
+          15.0
+        ]
+      }
     },
     {
       "handle": "4C",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          15.3
+        ],
+        "align_point": [
+          0.0,
+          15.3
+        ],
+        "height": 0.18,
+        "text": "Lineweight: 0.70"
+      }
     },
     {
       "handle": "4D",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "lineweight": 80,
+        "start": [
+          0.0,
+          16.0
+        ],
+        "end": [
+          10.0,
+          16.0
+        ]
+      }
     },
     {
       "handle": "4E",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          16.3
+        ],
+        "align_point": [
+          0.0,
+          16.3
+        ],
+        "height": 0.18,
+        "text": "Lineweight: 0.80"
+      }
     },
     {
       "handle": "4F",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "lineweight": 90,
+        "start": [
+          0.0,
+          17.0
+        ],
+        "end": [
+          10.0,
+          17.0
+        ]
+      }
     },
     {
       "handle": "50",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          17.3
+        ],
+        "align_point": [
+          0.0,
+          17.3
+        ],
+        "height": 0.18,
+        "text": "Lineweight: 0.90"
+      }
     },
     {
       "handle": "51",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "lineweight": 100,
+        "start": [
+          0.0,
+          18.0
+        ],
+        "end": [
+          10.0,
+          18.0
+        ]
+      }
     },
     {
       "handle": "52",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          18.3
+        ],
+        "align_point": [
+          0.0,
+          18.3
+        ],
+        "height": 0.18,
+        "text": "Lineweight: 1.00"
+      }
     },
     {
       "handle": "53",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "lineweight": 106,
+        "start": [
+          0.0,
+          19.0
+        ],
+        "end": [
+          10.0,
+          19.0
+        ]
+      }
     },
     {
       "handle": "54",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          19.3
+        ],
+        "align_point": [
+          0.0,
+          19.3
+        ],
+        "height": 0.18,
+        "text": "Lineweight: 1.06"
+      }
     },
     {
       "handle": "55",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "lineweight": 120,
+        "start": [
+          0.0,
+          20.0
+        ],
+        "end": [
+          10.0,
+          20.0
+        ]
+      }
     },
     {
       "handle": "56",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          20.3
+        ],
+        "align_point": [
+          0.0,
+          20.3
+        ],
+        "height": 0.18,
+        "text": "Lineweight: 1.20"
+      }
     },
     {
       "handle": "57",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "lineweight": 140,
+        "start": [
+          0.0,
+          21.0
+        ],
+        "end": [
+          10.0,
+          21.0
+        ]
+      }
     },
     {
       "handle": "58",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          21.3
+        ],
+        "align_point": [
+          0.0,
+          21.3
+        ],
+        "height": 0.18,
+        "text": "Lineweight: 1.40"
+      }
     },
     {
       "handle": "59",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "lineweight": 158,
+        "start": [
+          0.0,
+          22.0
+        ],
+        "end": [
+          10.0,
+          22.0
+        ]
+      }
     },
     {
       "handle": "5A",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          22.3
+        ],
+        "align_point": [
+          0.0,
+          22.3
+        ],
+        "height": 0.18,
+        "text": "Lineweight: 1.58"
+      }
     },
     {
       "handle": "5B",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "lineweight": 200,
+        "start": [
+          0.0,
+          23.0
+        ],
+        "end": [
+          10.0,
+          23.0
+        ]
+      }
     },
     {
       "handle": "5C",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          23.3
+        ],
+        "align_point": [
+          0.0,
+          23.3
+        ],
+        "height": 0.18,
+        "text": "Lineweight: 2.00"
+      }
     },
     {
       "handle": "5D",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "lineweight": 211,
+        "start": [
+          0.0,
+          24.0
+        ],
+        "end": [
+          10.0,
+          24.0
+        ]
+      }
     },
     {
       "handle": "5E",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          24.3
+        ],
+        "align_point": [
+          0.0,
+          24.3
+        ],
+        "height": 0.18,
+        "text": "Lineweight: 2.11"
+      }
     }
   ],
   "layers": [

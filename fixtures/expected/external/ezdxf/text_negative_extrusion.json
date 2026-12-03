@@ -1,0 +1,2353 @@
+{
+  "file": "external/ezdxf/text_negative_extrusion.dxf",
+  "sha256": "6c183742a7c226e3196ba03b50eb8c32ab6a0dfbf12256d349ce2fc4b078b310",
+  "size": 228688,
+  "lineEnding": "CRLF",
+  "readable": true,
+  "reader": "ezdxf",
+  "dxfversion": "AC1032",
+  "encoding": "utf-8",
+  "dwgCodepage": "ANSI_1252",
+  "auditErrors": 0,
+  "modelspaceCounts": {
+    "ATTDEF": 4,
+    "INSERT": 1,
+    "LINE": 47,
+    "LWPOLYLINE": 78,
+    "MTEXT": 30,
+    "TEXT": 62
+  },
+  "entities": [
+    {
+      "handle": "38B",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          1802.865402314086,
+          2617.682527475733
+        ],
+        "end": [
+          1803.272339502802,
+          2717.86771115919
+        ]
+      }
+    },
+    {
+      "handle": "38C",
+      "type": "MTEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          1657.956251725807,
+          2717.727336589698
+        ],
+        "char_height": 100.0,
+        "width": 86.47421666845366,
+        "attachment_point": 1,
+        "style": "Simplex_100",
+        "text": "X"
+      }
+    },
+    {
+      "handle": "38D",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          1953.459352241828,
+          2819.354903505873
+        ],
+        "end": [
+          1953.459352241828,
+          2719.338511285612
+        ]
+      }
+    },
+    {
+      "handle": "38E",
+      "type": "MTEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          1807.888382900017,
+          2717.691951178837
+        ],
+        "char_height": 100.0,
+        "width": 0.0210836213409493,
+        "attachment_point": 1,
+        "style": "Simplex_100",
+        "text": "x"
+      }
+    },
+    {
+      "handle": "38F",
+      "type": "MTEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          1957.361438604223,
+          2717.874238630954
+        ],
+        "char_height": 100.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "Simplex_100",
+        "text": "Xxp"
+      }
+    },
+    {
+      "handle": "396",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          1809.437592542346,
+          2834.560076175391
+        ],
+        "end": [
+          1809.437592542346,
+          2734.543683955135
+        ]
+      }
+    },
+    {
+      "handle": "39E",
+      "type": "MTEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          1657.857229838041,
+          2517.670227396427
+        ],
+        "char_height": 100.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "Simplex_100",
+        "text": "Xxp\\PXxp\\PXxp"
+      }
+    },
+    {
+      "handle": "3A5",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          1657.89470049368,
+          2985.465058734792
+        ],
+        "end": [
+          1657.140669542595,
+          2519.249969202615
+        ]
+      }
+    },
+    {
+      "handle": "3A6",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          1657.140669542595,
+          2519.249969202615
+        ],
+        "end": [
+          1891.190563171374,
+          2519.249969202615
+        ]
+      }
+    },
+    {
+      "handle": "3A7",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          1891.190563171374,
+          2519.249969202615
+        ],
+        "end": [
+          1891.190563171374,
+          2985.504201522206
+        ]
+      }
+    },
+    {
+      "handle": "3A8",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          1891.190563171374,
+          2985.504201522206
+        ],
+        "end": [
+          1657.89470049368,
+          2985.465058734792
+        ]
+      }
+    },
+    {
+      "handle": "3A9",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          1657.857229838041,
+          2885.386500491934
+        ],
+        "end": [
+          1891.190563171374,
+          2885.386500491934
+        ]
+      }
+    },
+    {
+      "handle": "3AA",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          1656.295752470493,
+          2718.598007592162
+        ],
+        "end": [
+          1891.190563171374,
+          2718.598007592162
+        ]
+      }
+    },
+    {
+      "handle": "3AC",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          1891.190563171374,
+          2785.369638438178
+        ],
+        "end": [
+          1657.140669542595,
+          2785.369638438178
+        ]
+      }
+    },
+    {
+      "handle": "3AE",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          1657.140669542595,
+          2818.871193097724
+        ],
+        "end": [
+          1891.190563171374,
+          2818.871193097724
+        ]
+      }
+    },
+    {
+      "handle": "3AF",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          1657.840817726582,
+          2952.14950444552
+        ],
+        "end": [
+          1891.190563171374,
+          2952.14950444552
+        ]
+      }
+    },
+    {
+      "handle": "3B0",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          1657.355606491389,
+          2652.144843983794
+        ],
+        "end": [
+          1891.190563171374,
+          2652.144843983794
+        ]
+      }
+    },
+    {
+      "handle": "3B1",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          1657.301750394173,
+          2618.845779602159
+        ],
+        "end": [
+          1891.190563171374,
+          2618.845779602159
+        ]
+      }
+    },
+    {
+      "handle": "3B2",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          1657.193684257101,
+          2552.028809161721
+        ],
+        "end": [
+          1891.190563171374,
+          2552.028809161721
+        ]
+      }
+    },
+    {
+      "handle": "3C8",
+      "type": "MTEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          2307.993506796552,
+          2717.902126953613
+        ],
+        "char_height": 100.0,
+        "width": 0.0367325728966534,
+        "attachment_point": 1,
+        "style": "Simplex_100",
+        "text": "p"
+      }
+    },
+    {
+      "handle": "3CF",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          2306.18349896838,
+          2851.316605533159
+        ],
+        "end": [
+          2306.18349896838,
+          2751.3002133129
+        ]
+      }
+    },
+    {
+      "handle": "3D0",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          2306.18349896838,
+          2751.3002133129
+        ],
+        "end": [
+          2366.225378010123,
+          2751.3002133129
+        ]
+      }
+    },
+    {
+      "handle": "3D1",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          2366.225378010123,
+          2751.430995948567
+        ],
+        "end": [
+          2366.225378010123,
+          2819.12296032019
+        ]
+      }
+    },
+    {
+      "handle": "3D2",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          2366.225378010123,
+          2818.992177684523
+        ],
+        "end": [
+          2306.18349896838,
+          2818.992177684523
+        ]
+      }
+    },
+    {
+      "handle": "3DA",
+      "type": "MTEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          2236.060066515477,
+          2573.744660715452
+        ],
+        "char_height": 100.0,
+        "width": 2.181033879291135,
+        "attachment_point": 1,
+        "style": "Simplex_100",
+        "text": "Xxp\\Pabc"
+      }
+    },
+    {
+      "handle": "3DB",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          2358.009446766735,
+          2849.055389432297
+        ],
+        "end": [
+          2246.231334869841,
+          2593.431791557096
+        ]
+      }
+    },
+    {
+      "handle": "3DC",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          2235.140505731919,
+          2612.92050002146
+        ],
+        "end": [
+          2482.939472061866,
+          2502.375984495657
+        ]
+      }
+    },
+    {
+      "handle": "404",
+      "type": "MTEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          1477.953675521465,
+          2534.117706311416
+        ],
+        "char_height": 100.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "Simplex_100",
+        "text": "bxp\\Paxp\\Paxc"
+      }
+    },
+    {
+      "handle": "405",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          1852.876118447453,
+          2816.161251535987
+        ],
+        "end": [
+          1478.731966237116,
+          2538.000809278325
+        ]
+      }
+    },
+    {
+      "handle": "406",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          1478.731966237116,
+          2538.000809278325
+        ],
+        "end": [
+          1618.677843342049,
+          2350.398825842719
+        ]
+      }
+    },
+    {
+      "handle": "407",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          1618.677843342049,
+          2350.398825842719
+        ],
+        "end": [
+          1992.402511241859,
+          2629.18706404352
+        ]
+      }
+    },
+    {
+      "handle": "408",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          1992.402511241859,
+          2629.18706404352
+        ],
+        "end": [
+          1852.876118447453,
+          2816.161251535987
+        ]
+      }
+    },
+    {
+      "handle": "409",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          1772.636048271253,
+          2756.351132307403
+        ],
+        "end": [
+          1912.15347117999,
+          2569.32350560656
+        ]
+      }
+    },
+    {
+      "handle": "40A",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          1263.149656784452,
+          2375.827944912222
+        ],
+        "end": [
+          1403.600736685691,
+          2187.54872075624
+        ]
+      }
+    },
+    {
+      "handle": "40B",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          1831.985258294364,
+          2509.520242001595
+        ],
+        "end": [
+          1692.039381189432,
+          2697.122225437201
+        ]
+      }
+    },
+    {
+      "handle": "40C",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          1718.892450869846,
+          2717.153870735212
+        ],
+        "end": [
+          1858.838327974779,
+          2529.551887299608
+        ]
+      }
+    },
+    {
+      "handle": "40D",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          1826.139918579951,
+          2796.28401134528
+        ],
+        "end": [
+          1965.667154812237,
+          2609.243229566203
+        ]
+      }
+    },
+    {
+      "handle": "40E",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          1585.381968295172,
+          2617.290600563293
+        ],
+        "end": [
+          1725.199327760746,
+          2429.860899188072
+        ]
+      }
+    },
+    {
+      "handle": "40F",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          1558.659001809967,
+          2597.423198835785
+        ],
+        "end": [
+          1698.508563549365,
+          2409.95032926894
+        ]
+      }
+    },
+    {
+      "handle": "410",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          1505.037445322411,
+          2557.557826681746
+        ],
+        "end": [
+          1644.951623243013,
+          2369.99833703
+        ]
+      }
+    },
+    {
+      "handle": "432",
+      "type": "MTEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          2688.192266549584,
+          2579.783481531604
+        ],
+        "char_height": 100.0,
+        "width": 1217.828758992508,
+        "attachment_point": 1,
+        "style": "Simplex_100",
+        "text": "a word wrap example a b c d e"
+      }
+    },
+    {
+      "handle": "43C",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          3630.866472263445,
+          2735.184654199754
+        ],
+        "end": [
+          3630.866472263445,
+          2580.126701346185
+        ]
+      }
+    },
+    {
+      "handle": "43D",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          3817.578372801737,
+          2906.909790109887
+        ],
+        "end": [
+          3817.578372801737,
+          2744.673231393675
+        ]
+      }
+    },
+    {
+      "handle": "43E",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          2931.703371289929,
+          3043.184059091974
+        ],
+        "end": [
+          2931.703371289929,
+          2921.147711318143
+        ]
+      }
+    },
+    {
+      "handle": "43F",
+      "type": "MTEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          2257.881940800732,
+          1764.814915590845
+        ],
+        "char_height": 20.0,
+        "width": 249.8489551780949,
+        "attachment_point": 1,
+        "style": "Simplex_100",
+        "text": "a\\Pab\\PXpc\\Pabcdef"
+      }
+    },
+    {
+      "handle": "441",
+      "type": "MTEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          2683.179295660045,
+          1764.814915590845
+        ],
+        "char_height": 20.0,
+        "width": 249.8489551780949,
+        "attachment_point": 2,
+        "style": "Simplex_100",
+        "text": "a\\Pab\\PXpc\\Pabcdef"
+      }
+    },
+    {
+      "handle": "443",
+      "type": "MTEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          3106.431251414182,
+          1764.445612324292
+        ],
+        "char_height": 20.0,
+        "width": 249.8489551780949,
+        "attachment_point": 3,
+        "style": "Simplex_100",
+        "text": "a\\Pab\\PXpc\\Pabcdef"
+      }
+    },
+    {
+      "handle": "445",
+      "type": "MTEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          2683.179295660045,
+          1571.534672962973
+        ],
+        "char_height": 20.0,
+        "width": 249.8489551780949,
+        "attachment_point": 5,
+        "style": "Simplex_100",
+        "text": "Xxp\\Pab\\PXpc"
+      }
+    },
+    {
+      "handle": "447",
+      "type": "MTEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          1259.427599269086,
+          1964.841469146787
+        ],
+        "char_height": 100.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "Simplex_100",
+        "text": "Xxp\\PXxp\\PXxp"
+      }
+    },
+    {
+      "handle": "448",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          1259.465069924726,
+          2599.467070364277
+        ],
+        "end": [
+          1258.71103897364,
+          1998.703999812766
+        ]
+      }
+    },
+    {
+      "handle": "449",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          1258.71103897364,
+          1998.703999812766
+        ],
+        "end": [
+          1492.760932602419,
+          1998.703999812766
+        ]
+      }
+    },
+    {
+      "handle": "44A",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          1492.760932602419,
+          1998.703999812766
+        ],
+        "end": [
+          1492.760932602419,
+          2599.506213151691
+        ]
+      }
+    },
+    {
+      "handle": "44B",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          1492.760932602419,
+          2599.506213151691
+        ],
+        "end": [
+          1259.465069924726,
+          2599.467070364277
+        ]
+      }
+    },
+    {
+      "handle": "44C",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          1259.427599269086,
+          2499.388512121419
+        ],
+        "end": [
+          1492.760932602419,
+          2499.388512121419
+        ]
+      }
+    },
+    {
+      "handle": "44D",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          1257.866121901539,
+          2315.289092765758
+        ],
+        "end": [
+          1492.760932602419,
+          2315.289092765758
+        ]
+      }
+    },
+    {
+      "handle": "44E",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          1492.760932602419,
+          2348.723664129386
+        ],
+        "end": [
+          1258.71103897364,
+          2348.723664129386
+        ]
+      }
+    },
+    {
+      "handle": "450",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          1259.411187157628,
+          2566.151516075005
+        ],
+        "end": [
+          1492.760932602419,
+          2566.151516075005
+        ]
+      }
+    },
+    {
+      "handle": "451",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          1258.925975922435,
+          2248.791446502178
+        ],
+        "end": [
+          1492.760932602419,
+          2248.791446502178
+        ]
+      }
+    },
+    {
+      "handle": "452",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          1258.872119825218,
+          2099.44082647184
+        ],
+        "end": [
+          1492.760932602419,
+          2099.44082647184
+        ]
+      }
+    },
+    {
+      "handle": "453",
+      "type": "LINE",
+      "layer": "0",
+      "props": {
+        "start": [
+          1258.764053688146,
+          2065.746560759122
+        ],
+        "end": [
+          1492.760932602419,
+          2065.746560759122
+        ]
+      }
+    },
+    {
+      "handle": "454",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          2119.039179846062,
+          1686.084739531371
+        ],
+        "align_point": [
+          2235.705846512729,
+          1686.084739531371
+        ],
+        "height": 50.0,
+        "text": "Top",
+        "style": "Simplex_100",
+        "halign": 2
+      }
+    },
+    {
+      "handle": "486",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          2258.790133445919,
+          1816.074683850911
+        ],
+        "height": 50.0,
+        "text": "Left",
+        "style": "Simplex_100"
+      }
+    },
+    {
+      "handle": "487",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          2555.897813380733,
+          1818.061301616002
+        ],
+        "height": 50.0,
+        "text": "Center",
+        "style": "Simplex_100"
+      }
+    },
+    {
+      "handle": "488",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          2884.680183217371,
+          1816.074683850911
+        ],
+        "height": 50.0,
+        "text": "Right",
+        "style": "Simplex_100"
+      }
+    },
+    {
+      "handle": "489",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          2021.420132227015,
+          1520.02891970844
+        ],
+        "align_point": [
+          2235.705846512729,
+          1520.02891970844
+        ],
+        "height": 50.0,
+        "text": "Middle",
+        "style": "Simplex_100",
+        "halign": 2
+      }
+    },
+    {
+      "handle": "48A",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          1976.182036988919,
+          1339.968384560472
+        ],
+        "align_point": [
+          2235.705846512729,
+          1339.968384560472
+        ],
+        "height": 50.0,
+        "text": "Bottom",
+        "style": "Simplex_100",
+        "halign": 2
+      }
+    },
+    {
+      "handle": "48C",
+      "type": "MTEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          2256.741463572284,
+          1571.534672962973
+        ],
+        "char_height": 20.0,
+        "width": 249.8489551780949,
+        "attachment_point": 4,
+        "style": "Simplex_100",
+        "text": "a\\Pab\\PXpc"
+      }
+    },
+    {
+      "handle": "48E",
+      "type": "MTEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          3110.013202604922,
+          1571.534672962973
+        ],
+        "char_height": 20.0,
+        "width": 249.8489551780949,
+        "attachment_point": 6,
+        "style": "Simplex_100",
+        "text": "a\\Pab\\PXpc"
+      }
+    },
+    {
+      "handle": "490",
+      "type": "MTEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          2256.741463572284,
+          1332.724471131083
+        ],
+        "char_height": 20.0,
+        "width": 249.8489551780949,
+        "attachment_point": 7,
+        "style": "Simplex_100",
+        "text": "a\\Pab\\PXpc"
+      }
+    },
+    {
+      "handle": "492",
+      "type": "MTEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          2683.179295660045,
+          1332.724471131083
+        ],
+        "char_height": 20.0,
+        "width": 249.8489551780949,
+        "attachment_point": 8,
+        "style": "Simplex_100",
+        "text": "a\\Pab\\PXpc"
+      }
+    },
+    {
+      "handle": "494",
+      "type": "MTEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          3108.011805519378,
+          1331.724130552999
+        ],
+        "char_height": 20.0,
+        "width": 249.8489551780949,
+        "attachment_point": 9,
+        "style": "Simplex_100",
+        "text": "a\\Pab\\PXpc"
+      }
+    },
+    {
+      "handle": "49C",
+      "type": "MTEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          4011.655765948253,
+          2809.43893331339
+        ],
+        "char_height": 100.0,
+        "width": 1170.066941715115,
+        "attachment_point": 1,
+        "style": "Simplex_100",
+        "text": "vertical\\PText"
+      }
+    },
+    {
+      "handle": "49D",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          4488.817654111234,
+          2847.17610147805
+        ],
+        "height": 20.0,
+        "text": "(line stretch 2)",
+        "style": "Simplex_100"
+      }
+    },
+    {
+      "handle": "49E",
+      "type": "MTEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          4478.848742025235,
+          2809.43893331339
+        ],
+        "char_height": 100.0,
+        "width": 1170.066941715115,
+        "attachment_point": 1,
+        "style": "Simplex_100",
+        "text": "vertical\\PText"
+      }
+    },
+    {
+      "handle": "4BC",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          3314.992442091547,
+          1689.210892754812
+        ],
+        "height": 25.0,
+        "text": "left align",
+        "style": "Simplex_100"
+      }
+    },
+    {
+      "handle": "4BD",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          3283.276029059502,
+          1639.997236064009
+        ],
+        "align_point": [
+          3392.799838583311,
+          1639.997236064009
+        ],
+        "height": 25.0,
+        "text": "center align",
+        "style": "Simplex_100",
+        "halign": 1
+      }
+    },
+    {
+      "handle": "4BE",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          3300.34694341822,
+          1589.998261399696
+        ],
+        "align_point": [
+          3487.251705322982,
+          1589.998261399696
+        ],
+        "height": 25.0,
+        "text": "right align",
+        "style": "Simplex_100",
+        "halign": 2
+      }
+    },
+    {
+      "handle": "4C0",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          3297.480113550878,
+          1481.29405126365
+        ],
+        "align_point": [
+          3399.265827836592,
+          1489.627384596983
+        ],
+        "height": 25.0,
+        "text": "Xxp middle",
+        "style": "Simplex_100",
+        "halign": 4
+      }
+    },
+    {
+      "handle": "4C1",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          3281.14388321865,
+          1411.901421372236
+        ],
+        "align_point": [
+          3489.996736095314,
+          1411.901421372236
+        ],
+        "height": 41.45887507515481,
+        "text": "fit aligned blah blah blah",
+        "style": "Simplex_100",
+        "halign": 5,
+        "width": 0.2599248389285538
+      }
+    },
+    {
+      "handle": "4CD",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          3284.836180972535,
+          1540.098204370256
+        ],
+        "align_point": [
+          3455.734959595829,
+          1540.098204370256
+        ],
+        "height": 12.90961996794668,
+        "text": "aligned align blah",
+        "style": "Simplex_100",
+        "halign": 3
+      }
+    },
+    {
+      "handle": "4CE",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          3211.161018592502,
+          1091.499482730302
+        ],
+        "align_point": [
+          3327.827685259169,
+          1091.499482730302
+        ],
+        "height": 50.0,
+        "text": "Top",
+        "style": "Simplex_100",
+        "halign": 2
+      }
+    },
+    {
+      "handle": "4CF",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          3390.334149606296,
+          1221.489427049843
+        ],
+        "height": 50.0,
+        "text": "Left",
+        "style": "Simplex_100"
+      }
+    },
+    {
+      "handle": "4D0",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          3648.019652127173,
+          1223.476044814933
+        ],
+        "height": 50.0,
+        "text": "Center",
+        "style": "Simplex_100"
+      }
+    },
+    {
+      "handle": "4D1",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          3976.802021963811,
+          1221.489427049843
+        ],
+        "height": 50.0,
+        "text": "Right",
+        "style": "Simplex_100"
+      }
+    },
+    {
+      "handle": "4D2",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          3113.541970973455,
+          925.4436629073712
+        ],
+        "align_point": [
+          3327.827685259169,
+          925.4436629073712
+        ],
+        "height": 50.0,
+        "text": "Middle",
+        "style": "Simplex_100",
+        "halign": 2
+      }
+    },
+    {
+      "handle": "4D3",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          3068.30387573536,
+          745.3831277594031
+        ],
+        "align_point": [
+          3327.827685259169,
+          745.3831277594031
+        ],
+        "height": 50.0,
+        "text": "Bottom",
+        "style": "Simplex_100",
+        "halign": 2
+      }
+    },
+    {
+      "handle": "4E3",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          3673.856502720369,
+          1102.192497110538
+        ],
+        "align_point": [
+          3764.927931291797,
+          1127.192497110538
+        ],
+        "height": 25.0,
+        "text": "Xpba text",
+        "style": "Simplex_100",
+        "halign": 1,
+        "valign": 3
+      }
+    },
+    {
+      "handle": "4E4",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          3967.334083858744,
+          1102.192497110538
+        ],
+        "align_point": [
+          4149.476941001601,
+          1127.192497110538
+        ],
+        "height": 25.0,
+        "text": "Xpba text",
+        "style": "Simplex_100",
+        "halign": 2,
+        "valign": 3
+      }
+    },
+    {
+      "handle": "4E5",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          3377.741341962508,
+          946.0751311817377
+        ],
+        "align_point": [
+          3377.741341962508,
+          958.5751311817377
+        ],
+        "height": 25.0,
+        "text": "Xpba text",
+        "style": "Simplex_100",
+        "valign": 2
+      }
+    },
+    {
+      "handle": "4E6",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          3674.063120083396,
+          942.1986936556514
+        ],
+        "align_point": [
+          3765.134548654824,
+          954.6986936556514
+        ],
+        "height": 25.0,
+        "text": "Xpba text",
+        "style": "Simplex_100",
+        "halign": 1,
+        "valign": 2
+      }
+    },
+    {
+      "handle": "4E7",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          3960.951725777603,
+          949.5637681584758
+        ],
+        "align_point": [
+          4143.09458292046,
+          962.0637681584758
+        ],
+        "height": 25.0,
+        "text": "Xpba text",
+        "style": "Simplex_100",
+        "halign": 2,
+        "valign": 2
+      }
+    },
+    {
+      "handle": "4E8",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          3377.741341962508,
+          762.0068167710797
+        ],
+        "align_point": [
+          3377.741341962508,
+          753.6734834377463
+        ],
+        "height": 25.0,
+        "text": "Xpba text",
+        "style": "Simplex_100",
+        "valign": 1
+      }
+    },
+    {
+      "handle": "4E9",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          3677.782325706725,
+          764.4097356076066
+        ],
+        "align_point": [
+          3768.853754278153,
+          756.0764022742732
+        ],
+        "height": 25.0,
+        "text": "Xpba text",
+        "style": "Simplex_100",
+        "halign": 1,
+        "valign": 1
+      }
+    },
+    {
+      "handle": "4EA",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          3966.181005509432,
+          767.3480838762002
+        ],
+        "align_point": [
+          4148.323862652289,
+          759.0147505428668
+        ],
+        "height": 25.0,
+        "text": "Xpba text",
+        "style": "Simplex_100",
+        "halign": 2,
+        "valign": 1
+      }
+    },
+    {
+      "handle": "506",
+      "type": "MTEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          1234.939240235164,
+          1196.425607100072
+        ],
+        "char_height": 50.0,
+        "width": 566.3821378430966,
+        "attachment_point": 1,
+        "text": "Standard Style"
+      }
+    },
+    {
+      "handle": "517",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          1243.915239996197,
+          990.0833227518242
+        ],
+        "height": 100.0,
+        "text": "width factor",
+        "style": "Simplex_100",
+        "width": 0.2
+      }
+    },
+    {
+      "handle": "51A",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          1507.297841265833,
+          1073.70742606991
+        ],
+        "height": 58.39749658275742,
+        "text": "upside down",
+        "style": "Simplex_100"
+      }
+    },
+    {
+      "handle": "51B",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          1935.567949204471,
+          917.5885492330627
+        ],
+        "height": 58.39749658275742,
+        "text": "backwards",
+        "style": "Simplex_100"
+      }
+    },
+    {
+      "handle": "51C",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          2496.878068249389,
+          823.8005574037337
+        ],
+        "height": 58.39749658275742,
+        "text": "upside down and backwards",
+        "style": "Simplex_100"
+      }
+    },
+    {
+      "handle": "534",
+      "type": "MTEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          1330.6418723613,
+          714.786041316159
+        ],
+        "char_height": 58.39749658275742,
+        "width": 1012.405116539754,
+        "attachment_point": 1,
+        "style": "Simplex_100",
+        "text": "Xxp     pxX"
+      }
+    },
+    {
+      "handle": "538",
+      "type": "MTEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          739.9760566629482,
+          1784.827723619615
+        ],
+        "char_height": 100.0,
+        "width": 360.1617244432873,
+        "attachment_point": 1,
+        "style": "Simplex_100",
+        "text": " abc     def            b"
+      }
+    },
+    {
+      "handle": "53A",
+      "type": "MTEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          678.222248980659,
+          1784.827723619615
+        ],
+        "char_height": 100.0,
+        "width": 360.1617244432873,
+        "attachment_point": 3,
+        "style": "Simplex_100",
+        "text": " abc      def                       b"
+      }
+    },
+    {
+      "handle": "53B",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          487.8659541514862,
+          1841.684218077993
+        ],
+        "height": 20.0,
+        "text": "(many spaces between lines)",
+        "style": "Simplex_100"
+      }
+    },
+    {
+      "handle": "567",
+      "type": "MTEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          173.7497513071648,
+          589.3281388171526
+        ],
+        "char_height": 100.0,
+        "width": 83.47565242968267,
+        "attachment_point": 1,
+        "style": "Simplex_100",
+        "text": " abc\\Pabcd"
+      }
+    },
+    {
+      "handle": "591",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          3377.980924457821,
+          1102.192497110538
+        ],
+        "align_point": [
+          3377.980924457821,
+          1127.192497110538
+        ],
+        "height": 25.0,
+        "text": "Xpba text",
+        "style": "Simplex_100",
+        "valign": 3
+      }
+    },
+    {
+      "handle": "5E1",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          3879.774386159,
+          1709.76767154828
+        ],
+        "height": 25.0,
+        "rotation": 314.4436325050769,
+        "text": "left align",
+        "style": "Simplex_100"
+      }
+    },
+    {
+      "handle": "5E2",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          3822.430743234486,
+          1697.951518339874
+        ],
+        "align_point": [
+          3899.120106584565,
+          1619.758127304779
+        ],
+        "height": 25.0,
+        "rotation": 314.4436325050769,
+        "text": "center align",
+        "style": "Simplex_100",
+        "halign": 1
+      }
+    },
+    {
+      "handle": "5E3",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          3798.687670065174,
+          1650.754272011289
+        ],
+        "align_point": [
+          3929.559735782156,
+          1517.315550353572
+        ],
+        "height": 25.0,
+        "rotation": 314.4436325050769,
+        "text": "right align",
+        "style": "Simplex_100",
+        "halign": 2
+      }
+    },
+    {
+      "handle": "5E4",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          3719.072048534106,
+          1576.685541611655
+        ],
+        "align_point": [
+          3796.292638791469,
+          1509.85174389372
+        ],
+        "height": 25.0,
+        "rotation": 314.4436325050769,
+        "text": "Xxp middle",
+        "style": "Simplex_100",
+        "halign": 4
+      }
+    },
+    {
+      "handle": "5E5",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          3662.923323790244,
+          1533.827229839492
+        ],
+        "align_point": [
+          3793.321390102767,
+          1401.202336349621
+        ],
+        "height": 41.45887507515481,
+        "rotation": 314.514929226017,
+        "text": "fit aligned blah blah blah",
+        "style": "Simplex_100",
+        "halign": 5,
+        "width": 0.231473670522922
+      }
+    },
+    {
+      "handle": "5E6",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          3752.201292435068,
+          1626.887639697097
+        ],
+        "align_point": [
+          3871.840001780707,
+          1503.957047539828
+        ],
+        "height": 12.95792096683523,
+        "rotation": 314.2224926522487,
+        "text": "aligned align blah",
+        "style": "Simplex_100",
+        "halign": 3
+      }
+    },
+    {
+      "handle": "5EE",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          1.107931123235174,
+          456.4096060164536
+        ],
+        "height": 20.0,
+        "text": "(very thin column. Starting with space)",
+        "style": "Simplex_100"
+      }
+    },
+    {
+      "handle": "613",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          4489.70539342113,
+          924.5516917553842
+        ],
+        "align_point": [
+          4601.207122539638,
+          958.8806229169247
+        ],
+        "height": 50.0,
+        "rotation": 17.11244853087239,
+        "text": "Top",
+        "style": "Simplex_100",
+        "halign": 2
+      }
+    },
+    {
+      "handle": "614",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          4622.697091158641,
+          1101.508197242965
+        ],
+        "height": 50.0,
+        "rotation": 17.11244853087239,
+        "text": "Left",
+        "style": "Simplex_100"
+      }
+    },
+    {
+      "handle": "615",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          4868.390068033046,
+          1179.230304613872
+        ],
+        "height": 50.0,
+        "rotation": 17.11244853087239,
+        "text": "Center",
+        "style": "Simplex_100"
+      }
+    },
+    {
+      "handle": "616",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          5183.201506932771,
+          1274.075184831129
+        ],
+        "height": 50.0,
+        "rotation": 17.11244853087239,
+        "text": "Right",
+        "style": "Simplex_100"
+      }
+    },
+    {
+      "handle": "617",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          4445.269618020411,
+          737.123103702091
+        ],
+        "align_point": [
+          4650.068712319713,
+          800.1762425702267
+        ],
+        "height": 50.0,
+        "rotation": 17.11244853087239,
+        "text": "Middle",
+        "style": "Simplex_100",
+        "halign": 2
+      }
+    },
+    {
+      "handle": "618",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          4455.016702662669,
+          551.7227910822915
+        ],
+        "align_point": [
+          4703.051161314045,
+          628.0871481559223
+        ],
+        "height": 50.0,
+        "rotation": 17.11244853087239,
+        "text": "Bottom",
+        "style": "Simplex_100",
+        "halign": 2
+      }
+    },
+    {
+      "handle": "619",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          4928.770537258387,
+          1070.918529037686
+        ],
+        "align_point": [
+          5008.453952800975,
+          1121.609340724896
+        ],
+        "height": 25.0,
+        "rotation": 17.11244853087239,
+        "text": "Xpba text",
+        "style": "Simplex_100",
+        "halign": 1,
+        "valign": 3
+      }
+    },
+    {
+      "handle": "61A",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          5209.255603725065,
+          1157.273714869313
+        ],
+        "align_point": [
+          5375.978634344856,
+          1234.76211057548
+        ],
+        "height": 25.0,
+        "rotation": 17.11244853087239,
+        "text": "Xpba text",
+        "style": "Simplex_100",
+        "halign": 2,
+        "valign": 3
+      }
+    },
+    {
+      "handle": "61B",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          4691.70187896169,
+          834.5813300431018
+        ],
+        "align_point": [
+          4688.023779194383,
+          846.5279438772277
+        ],
+        "height": 25.0,
+        "rotation": 17.11244853087239,
+        "text": "Xpba text",
+        "style": "Simplex_100",
+        "valign": 2
+      }
+    },
+    {
+      "handle": "61C",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          4976.045861186843,
+          918.068590921392
+        ],
+        "align_point": [
+          5059.407376496739,
+          956.8127887744758
+        ],
+        "height": 25.0,
+        "rotation": 17.11244853087239,
+        "text": "Xpba text",
+        "style": "Simplex_100",
+        "halign": 1,
+        "valign": 2
+      }
+    },
+    {
+      "handle": "61D",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          5248.066493732797,
+          1009.524000104764
+        ],
+        "align_point": [
+          5418.467624119897,
+          1075.065781976806
+        ],
+        "height": 25.0,
+        "rotation": 17.11244853087239,
+        "text": "Xpba text",
+        "style": "Simplex_100",
+        "halign": 2,
+        "valign": 2
+      }
+    },
+    {
+      "handle": "61E",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          4745.863608913906,
+          658.6618843340954
+        ],
+        "align_point": [
+          4748.315675425446,
+          650.6974751113447
+        ],
+        "height": 25.0,
+        "rotation": 17.11244853087239,
+        "text": "Xpba text",
+        "style": "Simplex_100",
+        "valign": 1
+      }
+    },
+    {
+      "handle": "61F",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          5031.914456273096,
+          749.2448776066853
+        ],
+        "align_point": [
+          5121.406137861838,
+          768.0780524028924
+        ],
+        "height": 25.0,
+        "rotation": 17.11244853087239,
+        "text": "Xpba text",
+        "style": "Simplex_100",
+        "halign": 1,
+        "valign": 1
+      }
+    },
+    {
+      "handle": "620",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          5306.680865856429,
+          836.913871938645
+        ],
+        "align_point": [
+          5483.212162522375,
+          882.5446307538095
+        ],
+        "height": 25.0,
+        "rotation": 17.11244853087239,
+        "text": "Xpba text",
+        "style": "Simplex_100",
+        "halign": 2,
+        "valign": 1
+      }
+    },
+    {
+      "handle": "62A",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          4645.99363514228,
+          983.8577373929052
+        ],
+        "align_point": [
+          4638.637435607665,
+          1007.750965061157
+        ],
+        "height": 25.0,
+        "rotation": 17.11244853087239,
+        "text": "Xpba text",
+        "style": "Simplex_100",
+        "valign": 3
+      }
+    },
+    {
+      "handle": "636",
+      "type": "MTEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          45.26480838027054,
+          1531.657933648663
+        ],
+        "char_height": 100.0,
+        "width": 360.1617244432873,
+        "attachment_point": 1,
+        "style": "Simplex_100",
+        "text": "\\Pabc  \\Pabcabcabc\\Pa\\P\\Pb"
+      }
+    },
+    {
+      "handle": "63B",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          -147.9274678532601,
+          1383.793667408752
+        ],
+        "height": 20.0,
+        "text": "(mtext with explicit newlines)",
+        "style": "Simplex_100"
+      }
+    },
+    {
+      "handle": "63E",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          1271.847558544109,
+          125.6416643466247
+        ],
+        "height": 100.0,
+        "rotation": 28.03489209232101,
+        "text": "width factor",
+        "style": "Simplex_100",
+        "width": 0.2
+      }
+    },
+    {
+      "handle": "640",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          1465.021152423128,
+          323.2456823603734
+        ],
+        "height": 58.39749658275742,
+        "rotation": 28.03489209232101,
+        "text": "upside down",
+        "style": "Simplex_100"
+      }
+    },
+    {
+      "handle": "641",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          1916.416005394991,
+          386.7364357744011
+        ],
+        "height": 58.39749658275742,
+        "rotation": 28.03489209232101,
+        "text": "backwards",
+        "style": "Simplex_100"
+      }
+    },
+    {
+      "handle": "642",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          2455.944070224022,
+          567.7742893173536
+        ],
+        "height": 58.39749658275742,
+        "rotation": 28.03489209232101,
+        "text": "upside down and backwards",
+        "style": "Simplex_100"
+      }
+    },
+    {
+      "handle": "646",
+      "type": "MTEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          1477.79006858452,
+          -76.59034223372544
+        ],
+        "char_height": 58.39749658275742,
+        "width": 1012.405116539754,
+        "attachment_point": 1,
+        "style": "Simplex_100",
+        "text": "Xxp     pxX"
+      }
+    },
+    {
+      "handle": "65B",
+      "type": "MTEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          295.9263634883281,
+          2547.839036974598
+        ],
+        "char_height": 100.0,
+        "width": 375.0425161308194,
+        "attachment_point": 1,
+        "style": "Simplex_100",
+        "text": "                       spc                       def"
+      }
+    },
+    {
+      "handle": "681",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          227.5183216000696,
+          2430.977029871989
+        ],
+        "height": 20.0,
+        "text": "(first line contains spaces > width)",
+        "style": "Simplex_100"
+      }
+    },
+    {
+      "handle": "6D3",
+      "type": "TEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          4270.621336326672,
+          295.6119270883919
+        ],
+        "height": 100.0,
+        "text": "text-to-fit",
+        "style": "Simplex_100",
+        "width": 1.5
+      }
+    },
+    {
+      "handle": "743",
+      "type": "MTEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          5726.663807413615,
+          2541.881748486917
+        ],
+        "char_height": 100.0,
+        "width": 1002.188754193198,
+        "attachment_point": 1,
+        "text": "ATTDEF RAW"
+      }
+    },
+    {
+      "handle": "744",
+      "type": "MTEXT",
+      "layer": "0",
+      "props": {
+        "insert": [
+          -8388.344056654736,
+          2551.810977794746
+        ],
+        "char_height": 100.0,
+        "width": 1325.238611038596,
+        "attachment_point": 1,
+        "text": "ATTDEF IN BLOCK"
+      }
+    }
+  ],
+  "layers": [
+    {
+      "name": "0",
+      "lineweight": -3,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "Defpoints",
+      "lineweight": -3,
+      "linetype": "Continuous"
+    }
+  ],
+  "styles": [
+    {
+      "name": "Standard",
+      "font": ""
+    },
+    {
+      "name": "Simplex_2.5",
+      "font": "simplex.shx"
+    },
+    {
+      "name": "Simplex_3.5",
+      "font": "simplex.shx"
+    },
+    {
+      "name": "Simplex_5",
+      "font": "simplex.shx"
+    },
+    {
+      "name": "Simplex_7",
+      "font": "simplex.shx"
+    },
+    {
+      "name": "Simplex_10",
+      "font": "simplex.shx"
+    },
+    {
+      "name": "Annotative",
+      "font": "txt"
+    },
+    {
+      "name": "Simplex_25",
+      "font": "simplex.shx"
+    },
+    {
+      "name": "Simplex_50",
+      "font": "simplex.shx"
+    },
+    {
+      "name": "Simplex_100",
+      "font": "simplex.shx"
+    }
+  ]
+}

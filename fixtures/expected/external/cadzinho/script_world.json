@@ -14,252 +14,1152 @@
     {
       "handle": "2F",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": 18,
+        "insert": [
+          27.2691,
+          18.6944
+        ],
+        "align_point": [
+          27.2691,
+          18.6944
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "World most used writing systems",
+        "style": "Standard",
+        "halign": 1,
+        "valign": 2
+      }
     },
     {
       "handle": "31",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          11.2293,
+          12.8144
+        ],
+        "align_point": [
+          11.2293,
+          12.8144
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "计算机辅助设计",
+        "style": "Regular",
+        "halign": 0,
+        "valign": 2
+      }
     },
     {
       "handle": "32",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          43.2293,
+          10.8144
+        ],
+        "align_point": [
+          43.2293,
+          10.8144
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "التصميم بمساعدة الحاسوب",
+        "style": "Backwards",
+        "halign": 0,
+        "valign": 2
+      }
     },
     {
       "handle": "33",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          11.2293,
+          4.8144
+        ],
+        "align_point": [
+          11.2293,
+          4.8144
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "системы автоматизированного проектирования",
+        "style": "Regular",
+        "halign": 0,
+        "valign": 2
+      }
     },
     {
       "handle": "34",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          11.2293,
+          2.8144
+        ],
+        "align_point": [
+          11.2293,
+          2.8144
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "コンピューター支援設計",
+        "style": "Regular",
+        "halign": 0,
+        "valign": 2
+      }
     },
     {
       "handle": "36",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          11.2293,
+          -1.18561
+        ],
+        "align_point": [
+          11.2293,
+          -1.18561
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "컴퓨터 지원 설계",
+        "style": "Regular",
+        "halign": 0,
+        "valign": 2
+      }
     },
     {
       "handle": "37",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          11.2293,
+          8.81439
+        ],
+        "align_point": [
+          11.2293,
+          8.81439
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "कंप्यूटर एडेड डिजाइन",
+        "style": "Regular",
+        "halign": 0,
+        "valign": 2
+      }
     },
     {
       "handle": "38",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          11.2293,
+          -13.1856
+        ],
+        "align_point": [
+          11.2293,
+          -13.1856
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "σχεδιασμός με υπολογιστή",
+        "style": "Regular",
+        "halign": 0,
+        "valign": 2
+      }
     },
     {
       "handle": "39",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          11.2293,
+          -11.1856
+        ],
+        "align_point": [
+          11.2293,
+          -11.1856
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "máy tính hỗ trợ thiết kế",
+        "style": "Regular",
+        "halign": 0,
+        "valign": 2
+      }
     },
     {
       "handle": "3A",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          11.2293,
+          6.8144
+        ],
+        "align_point": [
+          11.2293,
+          6.8144
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "কম্পিউটার এর সাহায্যে নকশা",
+        "style": "Regular",
+        "halign": 0,
+        "valign": 2
+      }
     },
     {
       "handle": "3B",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          11.2293,
+          -3.1856
+        ],
+        "align_point": [
+          11.2293,
+          -3.1856
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "కంప్యూటర్ సహాయక రూపకల్పన",
+        "style": "Regular",
+        "halign": 0,
+        "valign": 2
+      }
     },
     {
       "handle": "3C",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          9.72932,
+          12.8144
+        ],
+        "align_point": [
+          9.72932,
+          12.8144
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "Chinese",
+        "style": "Standard",
+        "halign": 2,
+        "valign": 2
+      }
     },
     {
       "handle": "3D",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          9.72932,
+          14.8144
+        ],
+        "align_point": [
+          9.72932,
+          14.8144
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "Latin",
+        "style": "Standard",
+        "halign": 2,
+        "valign": 2
+      }
     },
     {
       "handle": "3E",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          9.72932,
+          10.8144
+        ],
+        "align_point": [
+          9.72932,
+          10.8144
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "Arabic",
+        "style": "Standard",
+        "halign": 2,
+        "valign": 2
+      }
     },
     {
       "handle": "3F",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          9.72932,
+          8.81439
+        ],
+        "align_point": [
+          9.72932,
+          8.81439
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "Devanagari",
+        "style": "Standard",
+        "halign": 2,
+        "valign": 2
+      }
     },
     {
       "handle": "40",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          9.72932,
+          6.8144
+        ],
+        "align_point": [
+          9.72932,
+          6.8144
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "Bengali-Assamese",
+        "style": "Standard",
+        "halign": 2,
+        "valign": 2
+      }
     },
     {
       "handle": "41",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          9.72932,
+          4.8144
+        ],
+        "align_point": [
+          9.72932,
+          4.8144
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "Cyrillic",
+        "style": "Standard",
+        "halign": 2,
+        "valign": 2
+      }
     },
     {
       "handle": "42",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          9.72932,
+          2.8144
+        ],
+        "align_point": [
+          9.72932,
+          2.8144
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "Kana",
+        "style": "Standard",
+        "halign": 2,
+        "valign": 2
+      }
     },
     {
       "handle": "43",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          9.72932,
+          0.814395
+        ],
+        "align_point": [
+          9.72932,
+          0.814395
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "Javanese",
+        "style": "Standard",
+        "halign": 2,
+        "valign": 2
+      }
     },
     {
       "handle": "44",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          9.72932,
+          -1.18561
+        ],
+        "align_point": [
+          9.72932,
+          -1.18561
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "Hangul",
+        "style": "Standard",
+        "halign": 2,
+        "valign": 2
+      }
     },
     {
       "handle": "45",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          9.72932,
+          -3.1856
+        ],
+        "align_point": [
+          9.72932,
+          -3.1856
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "Telugu",
+        "style": "Standard",
+        "halign": 2,
+        "valign": 2
+      }
     },
     {
       "handle": "47",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          43.2293,
+          -15.1856
+        ],
+        "align_point": [
+          43.2293,
+          -15.1856
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "תכנון בעזרת מחשב",
+        "style": "Backwards",
+        "halign": 0,
+        "valign": 2
+      }
     },
     {
       "handle": "48",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          9.72932,
+          -13.1856
+        ],
+        "align_point": [
+          9.72932,
+          -13.1856
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "Greek",
+        "style": "Standard",
+        "halign": 2,
+        "valign": 2
+      }
     },
     {
       "handle": "49",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          9.72932,
+          -15.1856
+        ],
+        "align_point": [
+          9.72932,
+          -15.1856
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "Hebrew",
+        "style": "Standard",
+        "halign": 2,
+        "valign": 2
+      }
     },
     {
       "handle": "4C",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          11.2293,
+          0.814395
+        ],
+        "align_point": [
+          11.2293,
+          0.814395
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "ꦢꦼꦱꦄꦶꦤ ꦢꦶꦧꦄꦤꦠꦸ ꦏꦺꦴꦩꦥꦸꦠꦼꦫ",
+        "style": "java",
+        "halign": 0,
+        "valign": 2
+      }
     },
     {
       "handle": "4D",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          11.2293,
+          -5.1856
+        ],
+        "align_point": [
+          11.2293,
+          -5.1856
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "கணினி உதவி வடிவமைப்பு",
+        "style": "Regular",
+        "halign": 0,
+        "valign": 2
+      }
     },
     {
       "handle": "4E",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          9.72932,
+          -5.1856
+        ],
+        "align_point": [
+          9.72932,
+          -5.1856
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "Tamil",
+        "style": "Standard",
+        "halign": 2,
+        "valign": 2
+      }
     },
     {
       "handle": "4F",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          11.2293,
+          14.8144
+        ],
+        "align_point": [
+          11.2293,
+          14.8144
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "diseño asistido por ordenador",
+        "style": "Regular",
+        "halign": 0,
+        "valign": 2
+      }
     },
     {
       "handle": "54",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          45.2293,
+          14.8144
+        ],
+        "align_point": [
+          45.2293,
+          14.8144
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "Spanish",
+        "style": "Standard",
+        "halign": 0,
+        "valign": 2
+      }
     },
     {
       "handle": "55",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          45.2293,
+          12.8144
+        ],
+        "align_point": [
+          45.2293,
+          12.8144
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "Chinese",
+        "style": "Standard",
+        "halign": 0,
+        "valign": 2
+      }
     },
     {
       "handle": "56",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          45.2293,
+          10.8144
+        ],
+        "align_point": [
+          45.2293,
+          10.8144
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "Arabic",
+        "style": "Standard",
+        "halign": 0,
+        "valign": 2
+      }
     },
     {
       "handle": "57",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          45.2293,
+          8.81439
+        ],
+        "align_point": [
+          45.2293,
+          8.81439
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "Hindi",
+        "style": "Standard",
+        "halign": 0,
+        "valign": 2
+      }
     },
     {
       "handle": "58",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          45.2293,
+          6.8144
+        ],
+        "align_point": [
+          45.2293,
+          6.8144
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "Bengali",
+        "style": "Standard",
+        "halign": 0,
+        "valign": 2
+      }
     },
     {
       "handle": "59",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          45.2293,
+          4.8144
+        ],
+        "align_point": [
+          45.2293,
+          4.8144
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "Russian",
+        "style": "Standard",
+        "halign": 0,
+        "valign": 2
+      }
     },
     {
       "handle": "5A",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          45.2293,
+          2.8144
+        ],
+        "align_point": [
+          45.2293,
+          2.8144
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "Japanese",
+        "style": "Standard",
+        "halign": 0,
+        "valign": 2
+      }
     },
     {
       "handle": "5B",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          45.2293,
+          0.814395
+        ],
+        "align_point": [
+          45.2293,
+          0.814395
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "Javanese",
+        "style": "Standard",
+        "halign": 0,
+        "valign": 2
+      }
     },
     {
       "handle": "5C",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          45.2293,
+          -1.18561
+        ],
+        "align_point": [
+          45.2293,
+          -1.18561
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "Korean",
+        "style": "Standard",
+        "halign": 0,
+        "valign": 2
+      }
     },
     {
       "handle": "5D",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          45.2293,
+          -3.1856
+        ],
+        "align_point": [
+          45.2293,
+          -3.1856
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "Telugu",
+        "style": "Standard",
+        "halign": 0,
+        "valign": 2
+      }
     },
     {
       "handle": "5E",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          45.2293,
+          -5.1856
+        ],
+        "align_point": [
+          45.2293,
+          -5.1856
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "Tamil",
+        "style": "Standard",
+        "halign": 0,
+        "valign": 2
+      }
     },
     {
       "handle": "5F",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          45.2293,
+          -11.1856
+        ],
+        "align_point": [
+          45.2293,
+          -11.1856
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "Vietnamese",
+        "style": "Standard",
+        "halign": 0,
+        "valign": 2
+      }
     },
     {
       "handle": "60",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          45.2293,
+          -13.1856
+        ],
+        "align_point": [
+          45.2293,
+          -13.1856
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "Greek",
+        "style": "Standard",
+        "halign": 0,
+        "valign": 2
+      }
     },
     {
       "handle": "61",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          45.2293,
+          -15.1856
+        ],
+        "align_point": [
+          45.2293,
+          -15.1856
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "Hebrew",
+        "style": "Standard",
+        "halign": 0,
+        "valign": 2
+      }
     },
     {
       "handle": "62",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          45.2293,
+          -17.1856
+        ],
+        "align_point": [
+          45.2293,
+          -17.1856
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "Georgian",
+        "style": "Standard",
+        "halign": 0,
+        "valign": 2
+      }
     },
     {
       "handle": "63",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          9.72932,
+          -17.1856
+        ],
+        "align_point": [
+          9.72932,
+          -17.1856
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "Georgian",
+        "style": "Standard",
+        "halign": 2,
+        "valign": 2
+      }
     },
     {
       "handle": "64",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          11.2293,
+          -17.1856
+        ],
+        "align_point": [
+          11.2293,
+          -17.1856
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "კომპიუტერიზებული დიზაინი",
+        "style": "Regular",
+        "halign": 0,
+        "valign": 2
+      }
     },
     {
       "handle": "9D",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          9.72932,
+          -11.1856
+        ],
+        "align_point": [
+          9.72932,
+          -11.1856
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "Latin",
+        "style": "Standard",
+        "halign": 2,
+        "valign": 2
+      }
     },
     {
       "handle": "9E",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          9.72932,
+          16.8144
+        ],
+        "align_point": [
+          9.72932,
+          16.8144
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "Script",
+        "style": "Standard",
+        "halign": 2,
+        "valign": 2
+      }
     },
     {
       "handle": "9F",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          45.2293,
+          16.8144
+        ],
+        "align_point": [
+          45.2293,
+          16.8144
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "Language",
+        "style": "Standard",
+        "halign": 0,
+        "valign": 2
+      }
     },
     {
       "handle": "A0",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "insert": [
+          27.8374,
+          22.2177
+        ],
+        "align_point": [
+          27.8374,
+          22.2177
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "Expression to translate = computer aided design",
+        "style": "Standard",
+        "halign": 1,
+        "valign": 2
+      }
     },
     {
       "handle": "A1",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": 18,
+        "insert": [
+          25.2691,
+          -9.09365
+        ],
+        "align_point": [
+          25.2691,
+          -9.09365
+        ],
+        "height": 1.0,
+        "rotation": 0.0,
+        "text": "Other writing systems and languages",
+        "style": "Standard",
+        "halign": 1,
+        "valign": 2
+      }
     }
   ]
 }

@@ -16,42 +16,138 @@
     {
       "handle": "2E",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          5.0,
+          328.3
+        ],
+        "end": [
+          39.7,
+          328.3
+        ]
+      }
     },
     {
       "handle": "32",
       "type": "LINE",
-      "layer": "fence0"
+      "layer": "fence0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          5.0,
+          305.505113
+        ],
+        "end": [
+          39.7,
+          305.505113
+        ]
+      }
     },
     {
       "handle": "36",
       "type": "LINE",
-      "layer": "fence_x"
+      "layer": "fence_x",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          50.842657,
+          328.3
+        ],
+        "end": [
+          85.542657,
+          328.3
+        ]
+      }
     },
     {
       "handle": "3A",
       "type": "LINE",
-      "layer": "fence_sq"
+      "layer": "fence_sq",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          50.842657,
+          305.505113
+        ],
+        "end": [
+          85.542657,
+          305.505113
+        ]
+      }
     },
     {
       "handle": "3E",
       "type": "LINE",
-      "layer": "bat"
+      "layer": "bat",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          5.0,
+          235.158603
+        ],
+        "end": [
+          39.7,
+          235.158603
+        ]
+      }
     },
     {
       "handle": "42",
       "type": "LINE",
-      "layer": "tracks"
+      "layer": "tracks",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          5.0,
+          257.95349
+        ],
+        "end": [
+          39.7,
+          257.95349
+        ]
+      }
     },
     {
       "handle": "46",
       "type": "LINE",
-      "layer": "zigzag"
+      "layer": "zigzag",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          50.842657,
+          235.158603
+        ],
+        "end": [
+          85.542657,
+          235.158603
+        ]
+      }
     },
     {
       "handle": "4A",
       "type": "LINE",
-      "layer": "gas"
+      "layer": "gas",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          50.842657,
+          257.95349
+        ],
+        "end": [
+          85.542657,
+          257.95349
+        ]
+      }
     }
   ]
 }

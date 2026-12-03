@@ -18,62 +18,158 @@
     {
       "handle": "F5",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          -0.548604433172,
+          12.93901977386
+        ],
+        "height": 0.1,
+        "text": "scale = (1, 1, 1)"
+      }
     },
     {
       "handle": "F6",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          -0.565672830157,
+          12.722820078712
+        ],
+        "height": 0.1,
+        "text": "rotation = 0"
+      }
     },
     {
       "handle": "F9",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          4.477319980797,
+          12.93901977386
+        ],
+        "height": 0.1,
+        "text": "scale = (-1, 1, 1)"
+      }
     },
     {
       "handle": "FA",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          4.460251583812,
+          12.722820078712
+        ],
+        "height": 0.1,
+        "text": "rotation = 0"
+      }
     },
     {
       "handle": "FD",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          9.80160023416,
+          12.93901977386
+        ],
+        "height": 0.1,
+        "text": "scale = (1, -1, 1)"
+      }
     },
     {
       "handle": "FE",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          9.784531837175,
+          12.722820078712
+        ],
+        "height": 0.1,
+        "text": "rotation = 0"
+      }
     },
     {
       "handle": "119",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          -1.750768309166,
+          18.902134202834
+        ],
+        "height": 0.1,
+        "text": "scale = (1, 1, 1)"
+      }
     },
     {
       "handle": "11A",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          -1.767836706151,
+          18.685934507686
+        ],
+        "height": 0.1,
+        "text": "rotation = 90"
+      }
     },
     {
       "handle": "11D",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          4.257612385058,
+          19.041048196433
+        ],
+        "height": 0.1,
+        "text": "scale = (-1, 1, 1)"
+      }
     },
     {
       "handle": "11E",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          4.240543988073,
+          18.824848501285
+        ],
+        "height": 0.1,
+        "text": "rotation = 90"
+      }
     },
     {
       "handle": "121",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          10.474245688336,
+          19.00404156518
+        ],
+        "height": 0.1,
+        "text": "scale = (1, -1, 1)"
+      }
     },
     {
       "handle": "122",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          10.457177291351,
+          18.787841870032
+        ],
+        "height": 0.1,
+        "text": "rotation = 90"
+      }
     }
   ],
   "layers": [

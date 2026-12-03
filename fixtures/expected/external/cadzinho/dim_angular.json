@@ -14,47 +14,233 @@
     {
       "handle": "2F",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          7.95,
+          7.4
+        ],
+        "end": [
+          27.95,
+          7.4
+        ]
+      }
     },
     {
       "handle": "30",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          27.95,
+          7.4
+        ],
+        "end": [
+          27.95,
+          22.4
+        ]
+      }
     },
     {
       "handle": "31",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "start": [
+          27.95,
+          22.4
+        ],
+        "end": [
+          7.95,
+          7.4
+        ]
+      }
     },
     {
       "handle": "3D",
       "type": "DIMENSION",
-      "layer": "dim"
+      "layer": "dim",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "dimtype": 34,
+        "defpoint": [
+          11.1462,
+          7.4
+        ],
+        "text_midpoint": [
+          15.2574,
+          9.83581
+        ],
+        "defpoint2": [
+          7.95,
+          7.4
+        ],
+        "defpoint3": [
+          10.5901,
+          9.38007
+        ],
+        "defpoint4": [
+          7.95,
+          7.4
+        ],
+        "text": "<>",
+        "geometry": "*D1"
+      }
     },
     {
       "handle": "49",
       "type": "DIMENSION",
-      "layer": "dim"
+      "layer": "dim",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "dimtype": 34,
+        "defpoint": [
+          26.4846,
+          21.3009
+        ],
+        "text_midpoint": [
+          24.4871,
+          15.4741
+        ],
+        "defpoint2": [
+          27.95,
+          22.4
+        ],
+        "defpoint3": [
+          27.95,
+          21.2027
+        ],
+        "defpoint4": [
+          27.95,
+          22.4
+        ],
+        "text": "<>",
+        "geometry": "*D2"
+      }
     },
     {
       "handle": "55",
       "type": "DIMENSION",
-      "layer": "dim"
+      "layer": "dim",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "dimtype": 34,
+        "defpoint": [
+          27.95,
+          10.2687
+        ],
+        "text_midpoint": [
+          23.024,
+          12.326
+        ],
+        "defpoint2": [
+          27.95,
+          7.4
+        ],
+        "defpoint3": [
+          25.6516,
+          7.4
+        ],
+        "defpoint4": [
+          27.95,
+          7.4
+        ],
+        "text": "<>",
+        "geometry": "*D3"
+      }
     },
     {
       "handle": "61",
       "type": "DIMENSION",
-      "layer": "dim"
+      "layer": "dim",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "dimtype": 32,
+        "defpoint": [
+          26.3258,
+          24.5655
+        ],
+        "text_midpoint": [
+          15.7258,
+          17.8655
+        ],
+        "defpoint2": [
+          7.95,
+          7.4
+        ],
+        "defpoint3": [
+          27.95,
+          22.4
+        ],
+        "text": "<>",
+        "geometry": "*D4"
+      }
     },
     {
       "handle": "6D",
       "type": "DIMENSION",
-      "layer": "dim"
+      "layer": "dim",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "dimtype": 32,
+        "defpoint": [
+          30.8714,
+          7.4
+        ],
+        "text_midpoint": [
+          31.8714,
+          14.9
+        ],
+        "defpoint2": [
+          27.95,
+          22.4
+        ],
+        "defpoint3": [
+          27.95,
+          7.4
+        ],
+        "text": "<>",
+        "geometry": "*D5"
+      }
     },
     {
       "handle": "79",
       "type": "DIMENSION",
-      "layer": "dim"
+      "layer": "dim",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": -1,
+        "dimtype": 32,
+        "defpoint": [
+          27.95,
+          4.33462
+        ],
+        "text_midpoint": [
+          17.95,
+          3.33462
+        ],
+        "defpoint2": [
+          7.95,
+          7.4
+        ],
+        "defpoint3": [
+          27.95,
+          7.4
+        ],
+        "text": "<>",
+        "geometry": "*D6"
+      }
     }
   ]
 }

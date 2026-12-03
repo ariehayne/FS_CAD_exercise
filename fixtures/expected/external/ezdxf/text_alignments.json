@@ -18,292 +18,828 @@
     {
       "handle": "2F",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          0.0,
+          0.0
+        ],
+        "end": [
+          0.0,
+          10.0
+        ]
+      }
     },
     {
       "handle": "30",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          5.0,
+          0.0
+        ],
+        "end": [
+          5.0,
+          10.0
+        ]
+      }
     },
     {
       "handle": "31",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          10.0,
+          0.0
+        ],
+        "end": [
+          10.0,
+          10.0
+        ]
+      }
     },
     {
       "handle": "32",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          0.0,
+          -1.0
+        ],
+        "end": [
+          10.0,
+          -1.0
+        ]
+      }
     },
     {
       "handle": "33",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          -1.5
+        ],
+        "align_point": [
+          0.0,
+          -1.5
+        ],
+        "height": 0.2,
+        "text": "BASELINE ADJUSTMENTS"
+      }
     },
     {
       "handle": "34",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          -1.0
+        ],
+        "align_point": [
+          0.0,
+          -1.0
+        ],
+        "height": 0.2,
+        "text": "LEFT"
+      }
     },
     {
       "handle": "35",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          5.0,
+          -1.0
+        ],
+        "align_point": [
+          5.0,
+          -1.0
+        ],
+        "height": 0.2,
+        "text": "CENTER",
+        "halign": 1
+      }
     },
     {
       "handle": "36",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          10.0,
+          -1.0
+        ],
+        "align_point": [
+          10.0,
+          -1.0
+        ],
+        "height": 0.2,
+        "text": "RIGHT",
+        "halign": 2
+      }
     },
     {
       "handle": "37",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          0.0,
+          0.0
+        ],
+        "end": [
+          10.0,
+          0.0
+        ]
+      }
     },
     {
       "handle": "38",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          0.0
+        ],
+        "align_point": [
+          0.0,
+          0.0
+        ],
+        "height": 0.2,
+        "text": "BOTTOM_LEFT",
+        "valign": 1
+      }
     },
     {
       "handle": "39",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          5.0,
+          0.0
+        ],
+        "align_point": [
+          5.0,
+          0.0
+        ],
+        "height": 0.2,
+        "text": "BOTTOM_CENTER",
+        "halign": 1,
+        "valign": 1
+      }
     },
     {
       "handle": "3A",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          10.0,
+          0.0
+        ],
+        "align_point": [
+          10.0,
+          0.0
+        ],
+        "height": 0.2,
+        "text": "BOTTOM_RIGHT",
+        "halign": 2,
+        "valign": 1
+      }
     },
     {
       "handle": "3B",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          0.0,
+          5.0
+        ],
+        "end": [
+          10.0,
+          5.0
+        ]
+      }
     },
     {
       "handle": "3C",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          5.0
+        ],
+        "align_point": [
+          0.0,
+          5.0
+        ],
+        "height": 0.2,
+        "text": "MIDDLE_LEFT",
+        "valign": 2
+      }
     },
     {
       "handle": "3D",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          5.0,
+          5.0
+        ],
+        "align_point": [
+          5.0,
+          5.0
+        ],
+        "height": 0.2,
+        "text": "MIDDLE_CENTER",
+        "halign": 1,
+        "valign": 2
+      }
     },
     {
       "handle": "3E",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          10.0,
+          5.0
+        ],
+        "align_point": [
+          10.0,
+          5.0
+        ],
+        "height": 0.2,
+        "text": "MIDDLE_RIGHT",
+        "halign": 2,
+        "valign": 2
+      }
     },
     {
       "handle": "3F",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          0.0,
+          10.0
+        ],
+        "end": [
+          10.0,
+          10.0
+        ]
+      }
     },
     {
       "handle": "40",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          10.0
+        ],
+        "align_point": [
+          0.0,
+          10.0
+        ],
+        "height": 0.2,
+        "text": "TOP_LEFT",
+        "valign": 3
+      }
     },
     {
       "handle": "41",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          5.0,
+          10.0
+        ],
+        "align_point": [
+          5.0,
+          10.0
+        ],
+        "height": 0.2,
+        "text": "TOP_CENTER",
+        "halign": 1,
+        "valign": 3
+      }
     },
     {
       "handle": "42",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          10.0,
+          10.0
+        ],
+        "align_point": [
+          10.0,
+          10.0
+        ],
+        "height": 0.2,
+        "text": "TOP_RIGHT",
+        "halign": 2,
+        "valign": 3
+      }
     },
     {
       "handle": "43",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          15.0,
+          0.0
+        ],
+        "align_point": [
+          35.0,
+          5.0
+        ],
+        "height": 2.5,
+        "text": "ALIGNED-TEXT-ALIGNED-TEXT-ALIGNED-TEXT-ALIGNED-TEXT",
+        "halign": 3
+      }
     },
     {
       "handle": "44",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          15.0,
+          0.0
+        ],
+        "end": [
+          35.0,
+          5.0
+        ]
+      }
     },
     {
       "handle": "45",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          15.0,
+          10.0
+        ],
+        "align_point": [
+          35.0,
+          5.0
+        ],
+        "height": 2.5,
+        "text": "FITTED-TEXT-FITTED-TEXT-FITTED-TEXT-FITTED-TEXT",
+        "halign": 5
+      }
     },
     {
       "handle": "46",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          15.0,
+          10.0
+        ],
+        "end": [
+          35.0,
+          5.0
+        ]
+      }
     },
     {
       "handle": "47",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          15.0,
+          15.0
+        ],
+        "align_point": [
+          15.0,
+          15.0
+        ],
+        "height": 2.5,
+        "text": "MIDDLE",
+        "halign": 4
+      }
     },
     {
       "handle": "48",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          15.0,
+          15.0
+        ],
+        "end": [
+          35.0,
+          10.0
+        ]
+      }
     },
     {
       "handle": "49",
       "type": "CIRCLE",
-      "layer": "INSERT_POINTS"
+      "layer": "INSERT_POINTS",
+      "props": {
+        "center": [
+          0.0,
+          -1.5
+        ],
+        "radius": 0.1
+      }
     },
     {
       "handle": "4A",
       "type": "CIRCLE",
-      "layer": "INSERT_POINTS"
+      "layer": "INSERT_POINTS",
+      "props": {
+        "center": [
+          0.0,
+          -1.5
+        ],
+        "radius": 0.075
+      }
     },
     {
       "handle": "4B",
       "type": "CIRCLE",
-      "layer": "INSERT_POINTS"
+      "layer": "INSERT_POINTS",
+      "props": {
+        "center": [
+          0.0,
+          -1.0
+        ],
+        "radius": 0.1
+      }
     },
     {
       "handle": "4C",
       "type": "CIRCLE",
-      "layer": "INSERT_POINTS"
+      "layer": "INSERT_POINTS",
+      "props": {
+        "center": [
+          0.0,
+          -1.0
+        ],
+        "radius": 0.075
+      }
     },
     {
       "handle": "4D",
       "type": "CIRCLE",
-      "layer": "INSERT_POINTS"
+      "layer": "INSERT_POINTS",
+      "props": {
+        "center": [
+          5.0,
+          -1.0
+        ],
+        "radius": 0.1
+      }
     },
     {
       "handle": "4E",
       "type": "CIRCLE",
-      "layer": "INSERT_POINTS"
+      "layer": "INSERT_POINTS",
+      "props": {
+        "center": [
+          5.0,
+          -1.0
+        ],
+        "radius": 0.075
+      }
     },
     {
       "handle": "4F",
       "type": "CIRCLE",
-      "layer": "INSERT_POINTS"
+      "layer": "INSERT_POINTS",
+      "props": {
+        "center": [
+          10.0,
+          -1.0
+        ],
+        "radius": 0.1
+      }
     },
     {
       "handle": "50",
       "type": "CIRCLE",
-      "layer": "INSERT_POINTS"
+      "layer": "INSERT_POINTS",
+      "props": {
+        "center": [
+          10.0,
+          -1.0
+        ],
+        "radius": 0.075
+      }
     },
     {
       "handle": "51",
       "type": "CIRCLE",
-      "layer": "INSERT_POINTS"
+      "layer": "INSERT_POINTS",
+      "props": {
+        "center": [
+          0.0,
+          0.0
+        ],
+        "radius": 0.1
+      }
     },
     {
       "handle": "52",
       "type": "CIRCLE",
-      "layer": "INSERT_POINTS"
+      "layer": "INSERT_POINTS",
+      "props": {
+        "center": [
+          0.0,
+          0.0
+        ],
+        "radius": 0.075
+      }
     },
     {
       "handle": "53",
       "type": "CIRCLE",
-      "layer": "INSERT_POINTS"
+      "layer": "INSERT_POINTS",
+      "props": {
+        "center": [
+          5.0,
+          0.0
+        ],
+        "radius": 0.1
+      }
     },
     {
       "handle": "54",
       "type": "CIRCLE",
-      "layer": "INSERT_POINTS"
+      "layer": "INSERT_POINTS",
+      "props": {
+        "center": [
+          5.0,
+          0.0
+        ],
+        "radius": 0.075
+      }
     },
     {
       "handle": "55",
       "type": "CIRCLE",
-      "layer": "INSERT_POINTS"
+      "layer": "INSERT_POINTS",
+      "props": {
+        "center": [
+          10.0,
+          0.0
+        ],
+        "radius": 0.1
+      }
     },
     {
       "handle": "56",
       "type": "CIRCLE",
-      "layer": "INSERT_POINTS"
+      "layer": "INSERT_POINTS",
+      "props": {
+        "center": [
+          10.0,
+          0.0
+        ],
+        "radius": 0.075
+      }
     },
     {
       "handle": "57",
       "type": "CIRCLE",
-      "layer": "INSERT_POINTS"
+      "layer": "INSERT_POINTS",
+      "props": {
+        "center": [
+          0.0,
+          5.0
+        ],
+        "radius": 0.1
+      }
     },
     {
       "handle": "58",
       "type": "CIRCLE",
-      "layer": "INSERT_POINTS"
+      "layer": "INSERT_POINTS",
+      "props": {
+        "center": [
+          0.0,
+          5.0
+        ],
+        "radius": 0.075
+      }
     },
     {
       "handle": "59",
       "type": "CIRCLE",
-      "layer": "INSERT_POINTS"
+      "layer": "INSERT_POINTS",
+      "props": {
+        "center": [
+          5.0,
+          5.0
+        ],
+        "radius": 0.1
+      }
     },
     {
       "handle": "5A",
       "type": "CIRCLE",
-      "layer": "INSERT_POINTS"
+      "layer": "INSERT_POINTS",
+      "props": {
+        "center": [
+          5.0,
+          5.0
+        ],
+        "radius": 0.075
+      }
     },
     {
       "handle": "5B",
       "type": "CIRCLE",
-      "layer": "INSERT_POINTS"
+      "layer": "INSERT_POINTS",
+      "props": {
+        "center": [
+          10.0,
+          5.0
+        ],
+        "radius": 0.1
+      }
     },
     {
       "handle": "5C",
       "type": "CIRCLE",
-      "layer": "INSERT_POINTS"
+      "layer": "INSERT_POINTS",
+      "props": {
+        "center": [
+          10.0,
+          5.0
+        ],
+        "radius": 0.075
+      }
     },
     {
       "handle": "5D",
       "type": "CIRCLE",
-      "layer": "INSERT_POINTS"
+      "layer": "INSERT_POINTS",
+      "props": {
+        "center": [
+          0.0,
+          10.0
+        ],
+        "radius": 0.1
+      }
     },
     {
       "handle": "5E",
       "type": "CIRCLE",
-      "layer": "INSERT_POINTS"
+      "layer": "INSERT_POINTS",
+      "props": {
+        "center": [
+          0.0,
+          10.0
+        ],
+        "radius": 0.075
+      }
     },
     {
       "handle": "5F",
       "type": "CIRCLE",
-      "layer": "INSERT_POINTS"
+      "layer": "INSERT_POINTS",
+      "props": {
+        "center": [
+          5.0,
+          10.0
+        ],
+        "radius": 0.1
+      }
     },
     {
       "handle": "60",
       "type": "CIRCLE",
-      "layer": "INSERT_POINTS"
+      "layer": "INSERT_POINTS",
+      "props": {
+        "center": [
+          5.0,
+          10.0
+        ],
+        "radius": 0.075
+      }
     },
     {
       "handle": "61",
       "type": "CIRCLE",
-      "layer": "INSERT_POINTS"
+      "layer": "INSERT_POINTS",
+      "props": {
+        "center": [
+          10.0,
+          10.0
+        ],
+        "radius": 0.1
+      }
     },
     {
       "handle": "62",
       "type": "CIRCLE",
-      "layer": "INSERT_POINTS"
+      "layer": "INSERT_POINTS",
+      "props": {
+        "center": [
+          10.0,
+          10.0
+        ],
+        "radius": 0.075
+      }
     },
     {
       "handle": "63",
       "type": "CIRCLE",
-      "layer": "INSERT_POINTS"
+      "layer": "INSERT_POINTS",
+      "props": {
+        "center": [
+          15.0,
+          0.0
+        ],
+        "radius": 0.1
+      }
     },
     {
       "handle": "64",
       "type": "CIRCLE",
-      "layer": "INSERT_POINTS"
+      "layer": "INSERT_POINTS",
+      "props": {
+        "center": [
+          35.0,
+          5.0
+        ],
+        "radius": 0.075
+      }
     },
     {
       "handle": "65",
       "type": "CIRCLE",
-      "layer": "INSERT_POINTS"
+      "layer": "INSERT_POINTS",
+      "props": {
+        "center": [
+          15.0,
+          10.0
+        ],
+        "radius": 0.1
+      }
     },
     {
       "handle": "66",
       "type": "CIRCLE",
-      "layer": "INSERT_POINTS"
+      "layer": "INSERT_POINTS",
+      "props": {
+        "center": [
+          35.0,
+          5.0
+        ],
+        "radius": 0.075
+      }
     },
     {
       "handle": "67",
       "type": "CIRCLE",
-      "layer": "INSERT_POINTS"
+      "layer": "INSERT_POINTS",
+      "props": {
+        "center": [
+          15.0,
+          15.0
+        ],
+        "radius": 0.1
+      }
     },
     {
       "handle": "68",
       "type": "CIRCLE",
-      "layer": "INSERT_POINTS"
+      "layer": "INSERT_POINTS",
+      "props": {
+        "center": [
+          15.0,
+          15.0
+        ],
+        "radius": 0.075
+      }
     }
   ],
   "layers": [

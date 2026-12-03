@@ -16,12 +16,26 @@
     {
       "handle": "2D",
       "type": "CIRCLE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "center": [
+          0.0,
+          0.0
+        ],
+        "radius": 0.0
+      }
     },
     {
       "handle": "2E",
       "type": "CIRCLE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "center": [
+          1.0,
+          0.0
+        ],
+        "radius": -1.0
+      }
     }
   ],
   "layers": [

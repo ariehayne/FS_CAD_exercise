@@ -18,362 +18,1130 @@
     {
       "handle": "8E",
       "type": "TEXT",
-      "layer": "TEXT"
+      "layer": "TEXT",
+      "props": {
+        "insert": [
+          0.0,
+          0.0
+        ],
+        "align_point": [
+          0.0,
+          0.0
+        ],
+        "height": 3.5,
+        "text": "קומה 3 – Level 3",
+        "style": "HEBREW"
+      }
     },
     {
       "handle": "8F",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          -1.0,
+          0.0
+        ],
+        "end": [
+          1.0,
+          0.0
+        ]
+      }
     },
     {
       "handle": "90",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          0.0,
+          -1.0
+        ],
+        "end": [
+          0.0,
+          1.0
+        ]
+      }
     },
     {
       "handle": "91",
       "type": "MTEXT",
-      "layer": "MTEXT"
+      "layer": "MTEXT",
+      "props": {
+        "insert": [
+          120.0,
+          0.0
+        ],
+        "char_height": 3.5,
+        "width": 100.0,
+        "attachment_point": 7,
+        "style": "HEBREW",
+        "text": "קומה 3 – Level 3"
+      }
     },
     {
       "handle": "92",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          119.0,
+          0.0
+        ],
+        "end": [
+          121.0,
+          0.0
+        ]
+      }
     },
     {
       "handle": "93",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          120.0,
+          -1.0
+        ],
+        "end": [
+          120.0,
+          1.0
+        ]
+      }
     },
     {
       "handle": "94",
       "type": "TEXT",
-      "layer": "TEXT"
+      "layer": "TEXT",
+      "props": {
+        "insert": [
+          0.0,
+          -12.0
+        ],
+        "align_point": [
+          0.0,
+          -12.0
+        ],
+        "height": 3.5,
+        "text": "חדר 12",
+        "style": "HEBREW"
+      }
     },
     {
       "handle": "95",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          -1.0,
+          -12.0
+        ],
+        "end": [
+          1.0,
+          -12.0
+        ]
+      }
     },
     {
       "handle": "96",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          0.0,
+          -13.0
+        ],
+        "end": [
+          0.0,
+          -11.0
+        ]
+      }
     },
     {
       "handle": "97",
       "type": "MTEXT",
-      "layer": "MTEXT"
+      "layer": "MTEXT",
+      "props": {
+        "insert": [
+          120.0,
+          -12.0
+        ],
+        "char_height": 3.5,
+        "width": 100.0,
+        "attachment_point": 7,
+        "style": "HEBREW",
+        "text": "חדר 12"
+      }
     },
     {
       "handle": "98",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          119.0,
+          -12.0
+        ],
+        "end": [
+          121.0,
+          -12.0
+        ]
+      }
     },
     {
       "handle": "99",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          120.0,
+          -13.0
+        ],
+        "end": [
+          120.0,
+          -11.0
+        ]
+      }
     },
     {
       "handle": "9A",
       "type": "TEXT",
-      "layer": "TEXT"
+      "layer": "TEXT",
+      "props": {
+        "insert": [
+          0.0,
+          -24.0
+        ],
+        "align_point": [
+          0.0,
+          -24.0
+        ],
+        "height": 3.5,
+        "text": "שטח: 25.5 מ״ר",
+        "style": "HEBREW"
+      }
     },
     {
       "handle": "9B",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          -1.0,
+          -24.0
+        ],
+        "end": [
+          1.0,
+          -24.0
+        ]
+      }
     },
     {
       "handle": "9C",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          0.0,
+          -25.0
+        ],
+        "end": [
+          0.0,
+          -23.0
+        ]
+      }
     },
     {
       "handle": "9D",
       "type": "MTEXT",
-      "layer": "MTEXT"
+      "layer": "MTEXT",
+      "props": {
+        "insert": [
+          120.0,
+          -24.0
+        ],
+        "char_height": 3.5,
+        "width": 100.0,
+        "attachment_point": 7,
+        "style": "HEBREW",
+        "text": "שטח: 25.5 מ״ר"
+      }
     },
     {
       "handle": "9E",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          119.0,
+          -24.0
+        ],
+        "end": [
+          121.0,
+          -24.0
+        ]
+      }
     },
     {
       "handle": "9F",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          120.0,
+          -25.0
+        ],
+        "end": [
+          120.0,
+          -23.0
+        ]
+      }
     },
     {
       "handle": "A0",
       "type": "TEXT",
-      "layer": "TEXT"
+      "layer": "TEXT",
+      "props": {
+        "insert": [
+          0.0,
+          -36.0
+        ],
+        "align_point": [
+          0.0,
+          -36.0
+        ],
+        "height": 3.5,
+        "text": "קוטר Ø50 מ״מ",
+        "style": "HEBREW"
+      }
     },
     {
       "handle": "A1",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          -1.0,
+          -36.0
+        ],
+        "end": [
+          1.0,
+          -36.0
+        ]
+      }
     },
     {
       "handle": "A2",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          0.0,
+          -37.0
+        ],
+        "end": [
+          0.0,
+          -35.0
+        ]
+      }
     },
     {
       "handle": "A3",
       "type": "MTEXT",
-      "layer": "MTEXT"
+      "layer": "MTEXT",
+      "props": {
+        "insert": [
+          120.0,
+          -36.0
+        ],
+        "char_height": 3.5,
+        "width": 100.0,
+        "attachment_point": 7,
+        "style": "HEBREW",
+        "text": "קוטר Ø50 מ״מ"
+      }
     },
     {
       "handle": "A4",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          119.0,
+          -36.0
+        ],
+        "end": [
+          121.0,
+          -36.0
+        ]
+      }
     },
     {
       "handle": "A5",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          120.0,
+          -37.0
+        ],
+        "end": [
+          120.0,
+          -35.0
+        ]
+      }
     },
     {
       "handle": "A6",
       "type": "TEXT",
-      "layer": "TEXT"
+      "layer": "TEXT",
+      "props": {
+        "insert": [
+          0.0,
+          -48.0
+        ],
+        "align_point": [
+          0.0,
+          -48.0
+        ],
+        "height": 3.5,
+        "text": "גובה -1.20 מ׳",
+        "style": "HEBREW"
+      }
     },
     {
       "handle": "A7",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          -1.0,
+          -48.0
+        ],
+        "end": [
+          1.0,
+          -48.0
+        ]
+      }
     },
     {
       "handle": "A8",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          0.0,
+          -49.0
+        ],
+        "end": [
+          0.0,
+          -47.0
+        ]
+      }
     },
     {
       "handle": "A9",
       "type": "MTEXT",
-      "layer": "MTEXT"
+      "layer": "MTEXT",
+      "props": {
+        "insert": [
+          120.0,
+          -48.0
+        ],
+        "char_height": 3.5,
+        "width": 100.0,
+        "attachment_point": 7,
+        "style": "HEBREW",
+        "text": "גובה -1.20 מ׳"
+      }
     },
     {
       "handle": "AA",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          119.0,
+          -48.0
+        ],
+        "end": [
+          121.0,
+          -48.0
+        ]
+      }
     },
     {
       "handle": "AB",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          120.0,
+          -49.0
+        ],
+        "end": [
+          120.0,
+          -47.0
+        ]
+      }
     },
     {
       "handle": "AC",
       "type": "TEXT",
-      "layer": "TEXT"
+      "layer": "TEXT",
+      "props": {
+        "insert": [
+          0.0,
+          -60.0
+        ],
+        "align_point": [
+          0.0,
+          -60.0
+        ],
+        "height": 3.5,
+        "text": "(הערה) Note: see detail 4",
+        "style": "HEBREW"
+      }
     },
     {
       "handle": "AD",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          -1.0,
+          -60.0
+        ],
+        "end": [
+          1.0,
+          -60.0
+        ]
+      }
     },
     {
       "handle": "AE",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          0.0,
+          -61.0
+        ],
+        "end": [
+          0.0,
+          -59.0
+        ]
+      }
     },
     {
       "handle": "AF",
       "type": "MTEXT",
-      "layer": "MTEXT"
+      "layer": "MTEXT",
+      "props": {
+        "insert": [
+          120.0,
+          -60.0
+        ],
+        "char_height": 3.5,
+        "width": 100.0,
+        "attachment_point": 7,
+        "style": "HEBREW",
+        "text": "(הערה) Note: see detail 4"
+      }
     },
     {
       "handle": "B0",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          119.0,
+          -60.0
+        ],
+        "end": [
+          121.0,
+          -60.0
+        ]
+      }
     },
     {
       "handle": "B1",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          120.0,
+          -61.0
+        ],
+        "end": [
+          120.0,
+          -59.0
+        ]
+      }
     },
     {
       "handle": "B2",
       "type": "TEXT",
-      "layer": "TEXT"
+      "layer": "TEXT",
+      "props": {
+        "insert": [
+          0.0,
+          -72.0
+        ],
+        "align_point": [
+          0.0,
+          -72.0
+        ],
+        "height": 3.5,
+        "text": "תאריך 2026-12-03",
+        "style": "HEBREW"
+      }
     },
     {
       "handle": "B3",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          -1.0,
+          -72.0
+        ],
+        "end": [
+          1.0,
+          -72.0
+        ]
+      }
     },
     {
       "handle": "B4",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          0.0,
+          -73.0
+        ],
+        "end": [
+          0.0,
+          -71.0
+        ]
+      }
     },
     {
       "handle": "B5",
       "type": "MTEXT",
-      "layer": "MTEXT"
+      "layer": "MTEXT",
+      "props": {
+        "insert": [
+          120.0,
+          -72.0
+        ],
+        "char_height": 3.5,
+        "width": 100.0,
+        "attachment_point": 7,
+        "style": "HEBREW",
+        "text": "תאריך 2026-12-03"
+      }
     },
     {
       "handle": "B6",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          119.0,
+          -72.0
+        ],
+        "end": [
+          121.0,
+          -72.0
+        ]
+      }
     },
     {
       "handle": "B7",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          120.0,
+          -73.0
+        ],
+        "end": [
+          120.0,
+          -71.0
+        ]
+      }
     },
     {
       "handle": "B8",
       "type": "TEXT",
-      "layer": "TEXT"
+      "layer": "TEXT",
+      "props": {
+        "insert": [
+          0.0,
+          -84.0
+        ],
+        "align_point": [
+          0.0,
+          -84.0
+        ],
+        "height": 3.5,
+        "text": "טלפון 03-1234567",
+        "style": "HEBREW"
+      }
     },
     {
       "handle": "B9",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          -1.0,
+          -84.0
+        ],
+        "end": [
+          1.0,
+          -84.0
+        ]
+      }
     },
     {
       "handle": "BA",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          0.0,
+          -85.0
+        ],
+        "end": [
+          0.0,
+          -83.0
+        ]
+      }
     },
     {
       "handle": "BB",
       "type": "MTEXT",
-      "layer": "MTEXT"
+      "layer": "MTEXT",
+      "props": {
+        "insert": [
+          120.0,
+          -84.0
+        ],
+        "char_height": 3.5,
+        "width": 100.0,
+        "attachment_point": 7,
+        "style": "HEBREW",
+        "text": "טלפון 03-1234567"
+      }
     },
     {
       "handle": "BC",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          119.0,
+          -84.0
+        ],
+        "end": [
+          121.0,
+          -84.0
+        ]
+      }
     },
     {
       "handle": "BD",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          120.0,
+          -85.0
+        ],
+        "end": [
+          120.0,
+          -83.0
+        ]
+      }
     },
     {
       "handle": "BE",
       "type": "TEXT",
-      "layer": "TEXT"
+      "layer": "TEXT",
+      "props": {
+        "insert": [
+          0.0,
+          -96.0
+        ],
+        "align_point": [
+          0.0,
+          -96.0
+        ],
+        "height": 3.5,
+        "text": "מידות 120x80 ס״מ",
+        "style": "HEBREW"
+      }
     },
     {
       "handle": "BF",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          -1.0,
+          -96.0
+        ],
+        "end": [
+          1.0,
+          -96.0
+        ]
+      }
     },
     {
       "handle": "C0",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          0.0,
+          -97.0
+        ],
+        "end": [
+          0.0,
+          -95.0
+        ]
+      }
     },
     {
       "handle": "C1",
       "type": "MTEXT",
-      "layer": "MTEXT"
+      "layer": "MTEXT",
+      "props": {
+        "insert": [
+          120.0,
+          -96.0
+        ],
+        "char_height": 3.5,
+        "width": 100.0,
+        "attachment_point": 7,
+        "style": "HEBREW",
+        "text": "מידות 120x80 ס״מ"
+      }
     },
     {
       "handle": "C2",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          119.0,
+          -96.0
+        ],
+        "end": [
+          121.0,
+          -96.0
+        ]
+      }
     },
     {
       "handle": "C3",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          120.0,
+          -97.0
+        ],
+        "end": [
+          120.0,
+          -95.0
+        ]
+      }
     },
     {
       "handle": "C4",
       "type": "TEXT",
-      "layer": "TEXT"
+      "layer": "TEXT",
+      "props": {
+        "insert": [
+          0.0,
+          -108.0
+        ],
+        "align_point": [
+          0.0,
+          -108.0
+        ],
+        "height": 3.5,
+        "text": "ABC שלום 123 xyz",
+        "style": "HEBREW"
+      }
     },
     {
       "handle": "C5",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          -1.0,
+          -108.0
+        ],
+        "end": [
+          1.0,
+          -108.0
+        ]
+      }
     },
     {
       "handle": "C6",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          0.0,
+          -109.0
+        ],
+        "end": [
+          0.0,
+          -107.0
+        ]
+      }
     },
     {
       "handle": "C7",
       "type": "MTEXT",
-      "layer": "MTEXT"
+      "layer": "MTEXT",
+      "props": {
+        "insert": [
+          120.0,
+          -108.0
+        ],
+        "char_height": 3.5,
+        "width": 100.0,
+        "attachment_point": 7,
+        "style": "HEBREW",
+        "text": "ABC שלום 123 xyz"
+      }
     },
     {
       "handle": "C8",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          119.0,
+          -108.0
+        ],
+        "end": [
+          121.0,
+          -108.0
+        ]
+      }
     },
     {
       "handle": "C9",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          120.0,
+          -109.0
+        ],
+        "end": [
+          120.0,
+          -107.0
+        ]
+      }
     },
     {
       "handle": "CA",
       "type": "TEXT",
-      "layer": "TEXT"
+      "layer": "TEXT",
+      "props": {
+        "insert": [
+          0.0,
+          -120.0
+        ],
+        "align_point": [
+          0.0,
+          -120.0
+        ],
+        "height": 3.5,
+        "text": "פריט \"A-12\" במלאי",
+        "style": "HEBREW"
+      }
     },
     {
       "handle": "CB",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          -1.0,
+          -120.0
+        ],
+        "end": [
+          1.0,
+          -120.0
+        ]
+      }
     },
     {
       "handle": "CC",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          0.0,
+          -121.0
+        ],
+        "end": [
+          0.0,
+          -119.0
+        ]
+      }
     },
     {
       "handle": "CD",
       "type": "MTEXT",
-      "layer": "MTEXT"
+      "layer": "MTEXT",
+      "props": {
+        "insert": [
+          120.0,
+          -120.0
+        ],
+        "char_height": 3.5,
+        "width": 100.0,
+        "attachment_point": 7,
+        "style": "HEBREW",
+        "text": "פריט \"A-12\" במלאי"
+      }
     },
     {
       "handle": "CE",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          119.0,
+          -120.0
+        ],
+        "end": [
+          121.0,
+          -120.0
+        ]
+      }
     },
     {
       "handle": "CF",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          120.0,
+          -121.0
+        ],
+        "end": [
+          120.0,
+          -119.0
+        ]
+      }
     },
     {
       "handle": "D0",
       "type": "TEXT",
-      "layer": "TEXT"
+      "layer": "TEXT",
+      "props": {
+        "insert": [
+          0.0,
+          -132.0
+        ],
+        "align_point": [
+          0.0,
+          -132.0
+        ],
+        "height": 3.5,
+        "text": "1. סעיף ראשון",
+        "style": "HEBREW"
+      }
     },
     {
       "handle": "D1",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          -1.0,
+          -132.0
+        ],
+        "end": [
+          1.0,
+          -132.0
+        ]
+      }
     },
     {
       "handle": "D2",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          0.0,
+          -133.0
+        ],
+        "end": [
+          0.0,
+          -131.0
+        ]
+      }
     },
     {
       "handle": "D3",
       "type": "MTEXT",
-      "layer": "MTEXT"
+      "layer": "MTEXT",
+      "props": {
+        "insert": [
+          120.0,
+          -132.0
+        ],
+        "char_height": 3.5,
+        "width": 100.0,
+        "attachment_point": 7,
+        "style": "HEBREW",
+        "text": "1. סעיף ראשון"
+      }
     },
     {
       "handle": "D4",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          119.0,
+          -132.0
+        ],
+        "end": [
+          121.0,
+          -132.0
+        ]
+      }
     },
     {
       "handle": "D5",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          120.0,
+          -133.0
+        ],
+        "end": [
+          120.0,
+          -131.0
+        ]
+      }
     }
   ],
   "layers": [

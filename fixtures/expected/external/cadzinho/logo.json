@@ -16,17 +16,71 @@
     {
       "handle": "2E",
       "type": "TEXT",
-      "layer": "cz_logo"
+      "layer": "cz_logo",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": 25,
+        "insert": [
+          -39.999997,
+          -11.8018
+        ],
+        "align_point": [
+          -39.999997,
+          -11.8018
+        ],
+        "height": 5.0,
+        "rotation": 0.0,
+        "text": "CadZinho",
+        "style": "Standard",
+        "halign": 1,
+        "valign": 3
+      }
     },
     {
       "handle": "35",
       "type": "TEXT",
-      "layer": "cz_logo"
+      "layer": "cz_logo",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": 25,
+        "insert": [
+          0.0,
+          -11.8018
+        ],
+        "align_point": [
+          0.0,
+          -11.8018
+        ],
+        "height": 5.0,
+        "rotation": 0.0,
+        "text": "CadZinho",
+        "style": "Standard",
+        "halign": 1,
+        "valign": 3
+      }
     },
     {
       "handle": "39",
       "type": "TEXT",
-      "layer": "cz_logo"
+      "layer": "cz_logo",
+      "props": {
+        "linetype": "ByLayer",
+        "lineweight": 25,
+        "insert": [
+          39.999997,
+          -11.8018
+        ],
+        "align_point": [
+          39.999997,
+          -11.8018
+        ],
+        "height": 5.0,
+        "rotation": 0.0,
+        "text": "CadZinho",
+        "style": "Standard",
+        "halign": 1,
+        "valign": 3
+      }
     }
   ]
 }

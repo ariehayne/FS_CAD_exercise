@@ -21,397 +21,1173 @@
     {
       "handle": "524F",
       "type": "LINE",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "start": [
+          0.0,
+          0.0
+        ],
+        "end": [
+          54.0,
+          0.0
+        ]
+      }
     },
     {
       "handle": "5250",
       "type": "LINE",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "start": [
+          54.0,
+          0.0
+        ],
+        "end": [
+          54.0,
+          6.0
+        ]
+      }
     },
     {
       "handle": "5251",
       "type": "LINE",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "start": [
+          54.0,
+          6.0
+        ],
+        "end": [
+          0.0,
+          6.0
+        ]
+      }
     },
     {
       "handle": "5252",
       "type": "LINE",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "start": [
+          0.0,
+          6.0
+        ],
+        "end": [
+          0.0,
+          0.0
+        ]
+      }
     },
     {
       "handle": "5259",
       "type": "LINE",
-      "layer": "Center"
+      "layer": "Center",
+      "props": {
+        "start": [
+          8.0,
+          7.999999999999998
+        ],
+        "end": [
+          8.0,
+          -2.000000000000002
+        ]
+      }
     },
     {
       "handle": "525A",
       "type": "LINE",
-      "layer": "Center"
+      "layer": "Center",
+      "props": {
+        "start": [
+          46.0,
+          -1.999999999999999
+        ],
+        "end": [
+          46.0,
+          7.999999999999999
+        ]
+      }
     },
     {
       "handle": "53AC",
       "type": "LINE",
-      "layer": "Center"
+      "layer": "Center",
+      "props": {
+        "start": [
+          -64.0,
+          -1.999999999999999
+        ],
+        "end": [
+          -64.0,
+          7.999999999999999
+        ]
+      }
     },
     {
       "handle": "5656",
       "type": "LINE",
-      "layer": "Center"
+      "layer": "Center",
+      "props": {
+        "start": [
+          51.49999999999999,
+          -64.0
+        ],
+        "end": [
+          40.49999999999999,
+          -64.0
+        ]
+      }
     },
     {
       "handle": "5657",
       "type": "LINE",
-      "layer": "Center"
+      "layer": "Center",
+      "props": {
+        "start": [
+          13.5,
+          -64.0
+        ],
+        "end": [
+          2.5,
+          -64.0
+        ]
+      }
     },
     {
       "handle": "5658",
       "type": "LINE",
-      "layer": "Center"
+      "layer": "Center",
+      "props": {
+        "start": [
+          7.999999999999995,
+          -58.49999999999999
+        ],
+        "end": [
+          8.000000000000005,
+          -69.50000000000001
+        ]
+      }
     },
     {
       "handle": "5659",
       "type": "LINE",
-      "layer": "Center"
+      "layer": "Center",
+      "props": {
+        "start": [
+          45.99999999999999,
+          -58.49999999999999
+        ],
+        "end": [
+          46.0,
+          -69.50000000000001
+        ]
+      }
     },
     {
       "handle": "565A",
       "type": "LINE",
-      "layer": "Center"
+      "layer": "Center",
+      "props": {
+        "start": [
+          51.5,
+          -44.0
+        ],
+        "end": [
+          40.5,
+          -44.0
+        ]
+      }
     },
     {
       "handle": "565B",
       "type": "LINE",
-      "layer": "Center"
+      "layer": "Center",
+      "props": {
+        "start": [
+          45.99999999999999,
+          -38.49999999999999
+        ],
+        "end": [
+          46.00000000000001,
+          -49.50000000000001
+        ]
+      }
     },
     {
       "handle": "527A",
       "type": "LINE",
-      "layer": "Invisible"
+      "layer": "Invisible",
+      "props": {
+        "start": [
+          6.000000000000001,
+          3.0
+        ],
+        "end": [
+          6.000000000000001,
+          0.0
+        ]
+      }
     },
     {
       "handle": "527B",
       "type": "LINE",
-      "layer": "Invisible"
+      "layer": "Invisible",
+      "props": {
+        "start": [
+          10.0,
+          3.0
+        ],
+        "end": [
+          10.0,
+          0.0
+        ]
+      }
     },
     {
       "handle": "5279",
       "type": "LINE",
-      "layer": "Invisible"
+      "layer": "Invisible",
+      "props": {
+        "start": [
+          44.0,
+          0.0
+        ],
+        "end": [
+          44.0,
+          3.0
+        ]
+      }
     },
     {
       "handle": "53AE",
       "type": "LINE",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "start": [
+          -66.0,
+          0.0
+        ],
+        "end": [
+          -66.0,
+          3.0
+        ]
+      }
     },
     {
       "handle": "5278",
       "type": "LINE",
-      "layer": "Invisible"
+      "layer": "Invisible",
+      "props": {
+        "start": [
+          48.0,
+          0.0
+        ],
+        "end": [
+          48.0,
+          3.0
+        ]
+      }
     },
     {
       "handle": "53B0",
       "type": "LINE",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "start": [
+          -62.0,
+          0.0
+        ],
+        "end": [
+          -62.0,
+          3.0
+        ]
+      }
     },
     {
       "handle": "53F8",
       "type": "LINE",
-      "layer": "Center"
+      "layer": "Center",
+      "props": {
+        "start": [
+          16.0,
+          24.0
+        ],
+        "end": [
+          16.0,
+          45.99999999999999
+        ]
+      }
     },
     {
       "handle": "5263",
       "type": "CIRCLE",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "center": [
+          16.0,
+          35.0
+        ],
+        "radius": 5.0
+      }
     },
     {
       "handle": "53CF",
       "type": "ARC",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "center": [
+          16.0,
+          35.0
+        ],
+        "radius": 16.0,
+        "start_angle": 300.0,
+        "end_angle": 180.0
+      }
     },
     {
       "handle": "5266",
       "type": "LINE",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "start": [
+          0.0,
+          35.0
+        ],
+        "end": [
+          0.0,
+          6.0
+        ]
+      }
     },
     {
       "handle": "526F",
       "type": "LINE",
-      "layer": "Invisible"
+      "layer": "Invisible",
+      "props": {
+        "start": [
+          4.500000000000001,
+          5.999999999999999
+        ],
+        "end": [
+          4.500000000000001,
+          3.0
+        ]
+      }
     },
     {
       "handle": "5271",
       "type": "LINE",
-      "layer": "Invisible"
+      "layer": "Invisible",
+      "props": {
+        "start": [
+          11.5,
+          5.999999999999999
+        ],
+        "end": [
+          11.5,
+          3.0
+        ]
+      }
     },
     {
       "handle": "5275",
       "type": "LINE",
-      "layer": "Invisible"
+      "layer": "Invisible",
+      "props": {
+        "start": [
+          42.5,
+          3.0
+        ],
+        "end": [
+          42.5,
+          6.0
+        ]
+      }
     },
     {
       "handle": "53B2",
       "type": "LINE",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "start": [
+          -67.5,
+          3.0
+        ],
+        "end": [
+          -67.5,
+          6.0
+        ]
+      }
     },
     {
       "handle": "5276",
       "type": "LINE",
-      "layer": "Invisible"
+      "layer": "Invisible",
+      "props": {
+        "start": [
+          49.5,
+          3.0
+        ],
+        "end": [
+          49.5,
+          6.0
+        ]
+      }
     },
     {
       "handle": "53B4",
       "type": "LINE",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "start": [
+          -60.5,
+          3.0
+        ],
+        "end": [
+          -60.5,
+          6.0
+        ]
+      }
     },
     {
       "handle": "5273",
       "type": "LINE",
-      "layer": "Invisible"
+      "layer": "Invisible",
+      "props": {
+        "start": [
+          11.5,
+          3.0
+        ],
+        "end": [
+          4.5,
+          3.0
+        ]
+      }
     },
     {
       "handle": "5277",
       "type": "LINE",
-      "layer": "Invisible"
+      "layer": "Invisible",
+      "props": {
+        "start": [
+          49.5,
+          3.0
+        ],
+        "end": [
+          42.5,
+          3.0
+        ]
+      }
     },
     {
       "handle": "53B6",
       "type": "LINE",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "start": [
+          -60.5,
+          3.0
+        ],
+        "end": [
+          -67.5,
+          3.0
+        ]
+      }
     },
     {
       "handle": "527C",
       "type": "LINE",
-      "layer": "Center"
+      "layer": "Center",
+      "props": {
+        "start": [
+          5.0,
+          35.0
+        ],
+        "end": [
+          27.0,
+          35.0
+        ]
+      }
     },
     {
       "handle": "5281",
       "type": "LINE",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "start": [
+          22.0,
+          17.67949192431123
+        ],
+        "end": [
+          22.0,
+          10.0
+        ]
+      }
     },
     {
       "handle": "5282",
       "type": "CIRCLE",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "center": [
+          16.0,
+          35.0
+        ],
+        "radius": 9.0
+      }
     },
     {
       "handle": "53F3",
       "type": "LINE",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "start": [
+          -72.0,
+          6.0
+        ],
+        "end": [
+          -36.0,
+          6.0
+        ]
+      }
     },
     {
       "handle": "53B9",
       "type": "LINE",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "start": [
+          -30.0,
+          51.0
+        ],
+        "end": [
+          -30.0,
+          0.0
+        ]
+      }
     },
     {
       "handle": "53BA",
       "type": "LINE",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "start": [
+          -30.0,
+          0.0
+        ],
+        "end": [
+          -72.0,
+          0.0
+        ]
+      }
     },
     {
       "handle": "565C",
       "type": "LINE",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "start": [
+          0.0,
+          -30.0
+        ],
+        "end": [
+          -2.6e-15,
+          -72.0
+        ]
+      }
     },
     {
       "handle": "565D",
       "type": "LINE",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "start": [
+          54.0,
+          -30.0
+        ],
+        "end": [
+          54.0,
+          -72.0
+        ]
+      }
     },
     {
       "handle": "53BB",
       "type": "LINE",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "start": [
+          -72.0,
+          0.0
+        ],
+        "end": [
+          -72.0,
+          6.0
+        ]
+      }
     },
     {
       "handle": "53BC",
       "type": "LINE",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "start": [
+          -30.0,
+          51.0
+        ],
+        "end": [
+          -36.0,
+          51.0
+        ]
+      }
     },
     {
       "handle": "53BD",
       "type": "LINE",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "start": [
+          -36.0,
+          51.0
+        ],
+        "end": [
+          -36.0,
+          43.99999999999999
+        ]
+      }
     },
     {
       "handle": "53BE",
       "type": "LINE",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "start": [
+          -36.0,
+          26.0
+        ],
+        "end": [
+          -36.0,
+          6.0
+        ]
+      }
     },
     {
       "handle": "53BF",
       "type": "LINE",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "start": [
+          -48.0,
+          43.99999999999999
+        ],
+        "end": [
+          -30.0,
+          43.99999999999999
+        ]
+      }
     },
     {
       "handle": "53C0",
       "type": "LINE",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "start": [
+          -48.0,
+          26.0
+        ],
+        "end": [
+          -30.0,
+          26.0
+        ]
+      }
     },
     {
       "handle": "53C1",
       "type": "LINE",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "start": [
+          -48.0,
+          30.0
+        ],
+        "end": [
+          -30.0,
+          30.0
+        ]
+      }
     },
     {
       "handle": "53C2",
       "type": "LINE",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "start": [
+          -48.0,
+          39.99999999999999
+        ],
+        "end": [
+          -30.0,
+          39.99999999999999
+        ]
+      }
     },
     {
       "handle": "53C3",
       "type": "LINE",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "start": [
+          -48.0,
+          43.99999999999999
+        ],
+        "end": [
+          -48.0,
+          26.0
+        ]
+      }
     },
     {
       "handle": "53C7",
       "type": "LINE",
-      "layer": "Center"
+      "layer": "Center",
+      "props": {
+        "start": [
+          -50.0,
+          35.0
+        ],
+        "end": [
+          -28.0,
+          35.0
+        ]
+      }
     },
     {
       "handle": "565E",
       "type": "LINE",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "start": [
+          0.0,
+          -30.0
+        ],
+        "end": [
+          54.0,
+          -30.0
+        ]
+      }
     },
     {
       "handle": "565F",
       "type": "LINE",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "start": [
+          -2.6e-15,
+          -72.0
+        ],
+        "end": [
+          54.0,
+          -72.0
+        ]
+      }
     },
     {
       "handle": "53CC",
       "type": "ARC",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "center": [
+          26.0,
+          17.67949192431123
+        ],
+        "radius": 4.0,
+        "start_angle": 120.0,
+        "end_angle": 180.0
+      }
     },
     {
       "handle": "53CD",
       "type": "ARC",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "center": [
+          26.0,
+          10.0
+        ],
+        "radius": 4.0,
+        "start_angle": 180.0,
+        "end_angle": 270.0
+      }
     },
     {
       "handle": "5660",
       "type": "LINE",
-      "layer": "Center"
+      "layer": "Center",
+      "props": {
+        "start": [
+          16.0,
+          -28.0
+        ],
+        "end": [
+          16.0,
+          -50.0
+        ]
+      }
     },
     {
       "handle": "5661",
       "type": "LINE",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "start": [
+          4e-16,
+          -36.0
+        ],
+        "end": [
+          54.0,
+          -36.0
+        ]
+      }
     },
     {
       "handle": "5662",
       "type": "LINE",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "start": [
+          7.0,
+          -48.0
+        ],
+        "end": [
+          25.0,
+          -48.0
+        ]
+      }
     },
     {
       "handle": "5663",
       "type": "LINE",
-      "layer": "Invisible"
+      "layer": "Invisible",
+      "props": {
+        "start": [
+          21.0,
+          -30.0
+        ],
+        "end": [
+          21.0,
+          -48.0
+        ]
+      }
     },
     {
       "handle": "5664",
       "type": "LINE",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "start": [
+          25.0,
+          -36.0
+        ],
+        "end": [
+          25.0,
+          -48.0
+        ]
+      }
     },
     {
       "handle": "5665",
       "type": "LINE",
-      "layer": "Invisible"
+      "layer": "Invisible",
+      "props": {
+        "start": [
+          11.0,
+          -30.0
+        ],
+        "end": [
+          11.0,
+          -48.0
+        ]
+      }
     },
     {
       "handle": "5666",
       "type": "LINE",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "start": [
+          7.0,
+          -36.0
+        ],
+        "end": [
+          7.0,
+          -48.0
+        ]
+      }
     },
     {
       "handle": "5667",
       "type": "CIRCLE",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "center": [
+          45.99999999999999,
+          -64.0
+        ],
+        "radius": 3.5
+      }
     },
     {
       "handle": "5668",
       "type": "CIRCLE",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "center": [
+          8.0,
+          -64.0
+        ],
+        "radius": 3.5
+      }
     },
     {
       "handle": "5669",
       "type": "CIRCLE",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "center": [
+          46.0,
+          -44.0
+        ],
+        "radius": 3.5
+      }
     },
     {
       "handle": "566A",
       "type": "CIRCLE",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "center": [
+          8.0,
+          -64.0
+        ],
+        "radius": 2.0
+      }
     },
     {
       "handle": "566B",
       "type": "CIRCLE",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "center": [
+          45.99999999999999,
+          -64.0
+        ],
+        "radius": 2.0
+      }
     },
     {
       "handle": "566C",
       "type": "CIRCLE",
-      "layer": "Visible"
+      "layer": "Visible",
+      "props": {
+        "center": [
+          46.0,
+          -44.0
+        ],
+        "radius": 2.0
+      }
     },
     {
       "handle": "566D",
       "type": "LINE",
-      "layer": "Invisible"
+      "layer": "Invisible",
+      "props": {
+        "start": [
+          22.0,
+          -30.0
+        ],
+        "end": [
+          22.0,
+          -36.0
+        ]
+      }
     },
     {
       "handle": "566E",
       "type": "LINE",
-      "layer": "Invisible"
+      "layer": "Invisible",
+      "props": {
+        "start": [
+          25.0,
+          -36.0
+        ],
+        "end": [
+          25.0,
+          -30.0
+        ]
+      }
     },
     {
       "handle": "566F",
       "type": "LINE",
-      "layer": "Invisible"
+      "layer": "Invisible",
+      "props": {
+        "start": [
+          7.0,
+          -36.0
+        ],
+        "end": [
+          7.0,
+          -30.0
+        ]
+      }
     },
     {
       "handle": "53FB",
       "type": "LINE",
-      "layer": "Cut"
+      "layer": "Cut",
+      "props": {
+        "start": [
+          16.0,
+          60.0
+        ],
+        "end": [
+          16.0,
+          53.0
+        ]
+      }
     },
     {
       "handle": "5400",
       "type": "LINE",
-      "layer": "Cut"
+      "layer": "Cut",
+      "props": {
+        "start": [
+          7.999999999999999,
+          -9.000000000000002
+        ],
+        "end": [
+          8.0,
+          -2.000000000000002
+        ]
+      }
     },
     {
       "handle": "5401",
       "type": "LINE",
-      "layer": "Cut"
+      "layer": "Cut",
+      "props": {
+        "start": [
+          16.0,
+          19.0
+        ],
+        "end": [
+          16.0,
+          17.0
+        ]
+      }
     },
     {
       "handle": "5402",
       "type": "LINE",
-      "layer": "Cut"
+      "layer": "Cut",
+      "props": {
+        "start": [
+          16.0,
+          17.0
+        ],
+        "end": [
+          14.0,
+          17.0
+        ]
+      }
     },
     {
       "handle": "5403",
       "type": "LINE",
-      "layer": "Cut"
+      "layer": "Cut",
+      "props": {
+        "start": [
+          10.0,
+          17.0
+        ],
+        "end": [
+          8.0,
+          17.0
+        ]
+      }
     },
     {
       "handle": "5404",
       "type": "LINE",
-      "layer": "Cut"
+      "layer": "Cut",
+      "props": {
+        "start": [
+          8.0,
+          17.0
+        ],
+        "end": [
+          8.0,
+          15.0
+        ]
+      }
     },
     {
       "handle": "5508",
       "type": "TEXT",
-      "layer": "Dimensions"
+      "layer": "Dimensions",
+      "props": {
+        "insert": [
+          14.28571428571428,
+          62.0
+        ],
+        "align_point": [
+          16.0,
+          62.0
+        ],
+        "height": 4.0,
+        "text": "A",
+        "style": "textstyle4",
+        "halign": 1
+      }
     },
     {
       "handle": "5509",
       "type": "TEXT",
-      "layer": "Dimensions"
+      "layer": "Dimensions",
+      "props": {
+        "insert": [
+          6.285714285714286,
+          -15.0
+        ],
+        "align_point": [
+          8.0,
+          -11.0
+        ],
+        "height": 4.0,
+        "text": "A",
+        "style": "textstyle4",
+        "halign": 1,
+        "valign": 3
+      }
     },
     {
       "handle": "550B",
       "type": "TEXT",
-      "layer": "Dimensions"
+      "layer": "Dimensions",
+      "props": {
+        "insert": [
+          -45.90476190476191,
+          55.0
+        ],
+        "align_point": [
+          -40.0,
+          55.0
+        ],
+        "height": 4.0,
+        "text": "A-A",
+        "style": "textstyle4",
+        "halign": 1
+      }
     }
   ],
   "layers": [

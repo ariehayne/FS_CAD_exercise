@@ -18,317 +18,988 @@
     {
       "handle": "1C",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          15.0,
+          135.0
+        ],
+        "end": [
+          135.0,
+          135.0
+        ]
+      }
     },
     {
       "handle": "1D",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          20.0,
+          150.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle0",
+        "text": "BYLAYER"
+      }
     },
     {
       "handle": "1E",
       "type": "LINE",
-      "layer": "entities"
+      "layer": "entities",
+      "props": {
+        "start": [
+          35.0,
+          35.0
+        ],
+        "end": [
+          115.0,
+          115.0
+        ]
+      }
     },
     {
       "handle": "20",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          165.0,
+          135.0
+        ],
+        "end": [
+          285.0,
+          135.0
+        ]
+      }
     },
     {
       "handle": "21",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          170.0,
+          150.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle1",
+        "text": "BYBLOCK"
+      }
     },
     {
       "handle": "22",
       "type": "LINE",
-      "layer": "entities"
+      "layer": "entities",
+      "props": {
+        "linetype": "ByBlock",
+        "start": [
+          185.0,
+          35.0
+        ],
+        "end": [
+          265.0,
+          115.0
+        ]
+      }
     },
     {
       "handle": "24",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          315.0,
+          135.0
+        ],
+        "end": [
+          435.0,
+          135.0
+        ]
+      }
     },
     {
       "handle": "25",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          320.0,
+          150.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle2",
+        "text": "CONTINUOUS"
+      }
     },
     {
       "handle": "26",
       "type": "LINE",
-      "layer": "entities"
+      "layer": "entities",
+      "props": {
+        "linetype": "Continuous",
+        "start": [
+          335.0,
+          35.0
+        ],
+        "end": [
+          415.0,
+          115.0
+        ]
+      }
     },
     {
       "handle": "28",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          465.0,
+          135.0
+        ],
+        "end": [
+          585.0,
+          135.0
+        ]
+      }
     },
     {
       "handle": "29",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          470.0,
+          150.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle3",
+        "text": "DOT"
+      }
     },
     {
       "handle": "2A",
       "type": "LINE",
-      "layer": "entities"
+      "layer": "entities",
+      "props": {
+        "linetype": "DOT",
+        "start": [
+          485.0,
+          35.0
+        ],
+        "end": [
+          565.0,
+          115.0
+        ]
+      }
     },
     {
       "handle": "2C",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          615.0,
+          135.0
+        ],
+        "end": [
+          735.0,
+          135.0
+        ]
+      }
     },
     {
       "handle": "2D",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          620.0,
+          150.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle4",
+        "text": "DOT2"
+      }
     },
     {
       "handle": "2E",
       "type": "LINE",
-      "layer": "entities"
+      "layer": "entities",
+      "props": {
+        "linetype": "DOT2",
+        "start": [
+          635.0,
+          35.0
+        ],
+        "end": [
+          715.0,
+          115.0
+        ]
+      }
     },
     {
       "handle": "30",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          15.0,
+          305.0
+        ],
+        "end": [
+          135.0,
+          305.0
+        ]
+      }
     },
     {
       "handle": "31",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          20.0,
+          320.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle5",
+        "text": "DOTX2"
+      }
     },
     {
       "handle": "32",
       "type": "LINE",
-      "layer": "entities"
+      "layer": "entities",
+      "props": {
+        "linetype": "DOTX2",
+        "start": [
+          35.0,
+          205.0
+        ],
+        "end": [
+          115.0,
+          285.0
+        ]
+      }
     },
     {
       "handle": "34",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          165.0,
+          305.0
+        ],
+        "end": [
+          285.0,
+          305.0
+        ]
+      }
     },
     {
       "handle": "35",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          170.0,
+          320.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle6",
+        "text": "DASHED"
+      }
     },
     {
       "handle": "36",
       "type": "LINE",
-      "layer": "entities"
+      "layer": "entities",
+      "props": {
+        "linetype": "DASHED",
+        "start": [
+          185.0,
+          205.0
+        ],
+        "end": [
+          265.0,
+          285.0
+        ]
+      }
     },
     {
       "handle": "38",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          315.0,
+          305.0
+        ],
+        "end": [
+          435.0,
+          305.0
+        ]
+      }
     },
     {
       "handle": "39",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          320.0,
+          320.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle7",
+        "text": "DASHED2"
+      }
     },
     {
       "handle": "3A",
       "type": "LINE",
-      "layer": "entities"
+      "layer": "entities",
+      "props": {
+        "linetype": "DASHED2",
+        "start": [
+          335.0,
+          205.0
+        ],
+        "end": [
+          415.0,
+          285.0
+        ]
+      }
     },
     {
       "handle": "3C",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          465.0,
+          305.0
+        ],
+        "end": [
+          585.0,
+          305.0
+        ]
+      }
     },
     {
       "handle": "3D",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          470.0,
+          320.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle8",
+        "text": "DASHEDX2"
+      }
     },
     {
       "handle": "3E",
       "type": "LINE",
-      "layer": "entities"
+      "layer": "entities",
+      "props": {
+        "linetype": "DASHEDX2",
+        "start": [
+          485.0,
+          205.0
+        ],
+        "end": [
+          565.0,
+          285.0
+        ]
+      }
     },
     {
       "handle": "40",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          615.0,
+          305.0
+        ],
+        "end": [
+          735.0,
+          305.0
+        ]
+      }
     },
     {
       "handle": "41",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          620.0,
+          320.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle9",
+        "text": "DASHDOT"
+      }
     },
     {
       "handle": "42",
       "type": "LINE",
-      "layer": "entities"
+      "layer": "entities",
+      "props": {
+        "linetype": "DASHDOT",
+        "start": [
+          635.0,
+          205.0
+        ],
+        "end": [
+          715.0,
+          285.0
+        ]
+      }
     },
     {
       "handle": "44",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          15.0,
+          475.0
+        ],
+        "end": [
+          135.0,
+          475.0
+        ]
+      }
     },
     {
       "handle": "45",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          20.0,
+          490.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle10",
+        "text": "DASHDOT2"
+      }
     },
     {
       "handle": "46",
       "type": "LINE",
-      "layer": "entities"
+      "layer": "entities",
+      "props": {
+        "linetype": "DASHDOT2",
+        "start": [
+          35.0,
+          375.0
+        ],
+        "end": [
+          115.0,
+          455.0
+        ]
+      }
     },
     {
       "handle": "48",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          165.0,
+          475.0
+        ],
+        "end": [
+          285.0,
+          475.0
+        ]
+      }
     },
     {
       "handle": "49",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          170.0,
+          490.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle11",
+        "text": "DASHDOTX2"
+      }
     },
     {
       "handle": "4A",
       "type": "LINE",
-      "layer": "entities"
+      "layer": "entities",
+      "props": {
+        "linetype": "DASHDOTX2",
+        "start": [
+          185.0,
+          375.0
+        ],
+        "end": [
+          265.0,
+          455.0
+        ]
+      }
     },
     {
       "handle": "4C",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          315.0,
+          475.0
+        ],
+        "end": [
+          435.0,
+          475.0
+        ]
+      }
     },
     {
       "handle": "4D",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          320.0,
+          490.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle12",
+        "text": "DIVIDE"
+      }
     },
     {
       "handle": "4E",
       "type": "LINE",
-      "layer": "entities"
+      "layer": "entities",
+      "props": {
+        "linetype": "DIVIDE",
+        "start": [
+          335.0,
+          375.0
+        ],
+        "end": [
+          415.0,
+          455.0
+        ]
+      }
     },
     {
       "handle": "50",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          465.0,
+          475.0
+        ],
+        "end": [
+          585.0,
+          475.0
+        ]
+      }
     },
     {
       "handle": "51",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          470.0,
+          490.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle13",
+        "text": "DIVIDE2"
+      }
     },
     {
       "handle": "52",
       "type": "LINE",
-      "layer": "entities"
+      "layer": "entities",
+      "props": {
+        "linetype": "DIVIDE2",
+        "start": [
+          485.0,
+          375.0
+        ],
+        "end": [
+          565.0,
+          455.0
+        ]
+      }
     },
     {
       "handle": "54",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          615.0,
+          475.0
+        ],
+        "end": [
+          735.0,
+          475.0
+        ]
+      }
     },
     {
       "handle": "55",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          620.0,
+          490.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle14",
+        "text": "DIVIDEX2"
+      }
     },
     {
       "handle": "56",
       "type": "LINE",
-      "layer": "entities"
+      "layer": "entities",
+      "props": {
+        "linetype": "DIVIDEX2",
+        "start": [
+          635.0,
+          375.0
+        ],
+        "end": [
+          715.0,
+          455.0
+        ]
+      }
     },
     {
       "handle": "58",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          15.0,
+          645.0
+        ],
+        "end": [
+          135.0,
+          645.0
+        ]
+      }
     },
     {
       "handle": "59",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          20.0,
+          660.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle15",
+        "text": "CENTER"
+      }
     },
     {
       "handle": "5A",
       "type": "LINE",
-      "layer": "entities"
+      "layer": "entities",
+      "props": {
+        "linetype": "CENTER",
+        "start": [
+          35.0,
+          545.0
+        ],
+        "end": [
+          115.0,
+          625.0
+        ]
+      }
     },
     {
       "handle": "5C",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          165.0,
+          645.0
+        ],
+        "end": [
+          285.0,
+          645.0
+        ]
+      }
     },
     {
       "handle": "5D",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          170.0,
+          660.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle16",
+        "text": "CENTER2"
+      }
     },
     {
       "handle": "5E",
       "type": "LINE",
-      "layer": "entities"
+      "layer": "entities",
+      "props": {
+        "linetype": "CENTER2",
+        "start": [
+          185.0,
+          545.0
+        ],
+        "end": [
+          265.0,
+          625.0
+        ]
+      }
     },
     {
       "handle": "60",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          315.0,
+          645.0
+        ],
+        "end": [
+          435.0,
+          645.0
+        ]
+      }
     },
     {
       "handle": "61",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          320.0,
+          660.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle17",
+        "text": "CENTERX2"
+      }
     },
     {
       "handle": "62",
       "type": "LINE",
-      "layer": "entities"
+      "layer": "entities",
+      "props": {
+        "linetype": "CENTERX2",
+        "start": [
+          335.0,
+          545.0
+        ],
+        "end": [
+          415.0,
+          625.0
+        ]
+      }
     },
     {
       "handle": "64",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          465.0,
+          645.0
+        ],
+        "end": [
+          585.0,
+          645.0
+        ]
+      }
     },
     {
       "handle": "65",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          470.0,
+          660.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle18",
+        "text": "BORDER"
+      }
     },
     {
       "handle": "66",
       "type": "LINE",
-      "layer": "entities"
+      "layer": "entities",
+      "props": {
+        "linetype": "BORDER",
+        "start": [
+          485.0,
+          545.0
+        ],
+        "end": [
+          565.0,
+          625.0
+        ]
+      }
     },
     {
       "handle": "68",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          615.0,
+          645.0
+        ],
+        "end": [
+          735.0,
+          645.0
+        ]
+      }
     },
     {
       "handle": "69",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          620.0,
+          660.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle19",
+        "text": "BORDER2"
+      }
     },
     {
       "handle": "6A",
       "type": "LINE",
-      "layer": "entities"
+      "layer": "entities",
+      "props": {
+        "linetype": "BORDER2",
+        "start": [
+          635.0,
+          545.0
+        ],
+        "end": [
+          715.0,
+          625.0
+        ]
+      }
     },
     {
       "handle": "6C",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          15.0,
+          815.0
+        ],
+        "end": [
+          135.0,
+          815.0
+        ]
+      }
     },
     {
       "handle": "6D",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          20.0,
+          830.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle20",
+        "text": "BORDERX2"
+      }
     },
     {
       "handle": "6E",
       "type": "LINE",
-      "layer": "entities"
+      "layer": "entities",
+      "props": {
+        "linetype": "BORDERX2",
+        "start": [
+          35.0,
+          715.0
+        ],
+        "end": [
+          115.0,
+          795.0
+        ]
+      }
     }
   ],
   "layers": [

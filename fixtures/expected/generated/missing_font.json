@@ -18,122 +18,378 @@
     {
       "handle": "92",
       "type": "TEXT",
-      "layer": "TEXT"
+      "layer": "TEXT",
+      "props": {
+        "insert": [
+          0.0,
+          0.0
+        ],
+        "align_point": [
+          0.0,
+          0.0
+        ],
+        "height": 3.5,
+        "text": "Missing TTF font – fallback",
+        "style": "GONE_TTF"
+      }
     },
     {
       "handle": "93",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          -1.0,
+          0.0
+        ],
+        "end": [
+          1.0,
+          0.0
+        ]
+      }
     },
     {
       "handle": "94",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          0.0,
+          -1.0
+        ],
+        "end": [
+          0.0,
+          1.0
+        ]
+      }
     },
     {
       "handle": "95",
       "type": "MTEXT",
-      "layer": "MTEXT"
+      "layer": "MTEXT",
+      "props": {
+        "insert": [
+          120.0,
+          0.0
+        ],
+        "char_height": 3.5,
+        "width": 100.0,
+        "attachment_point": 7,
+        "style": "GONE_TTF",
+        "text": "Missing TTF font – fallback"
+      }
     },
     {
       "handle": "96",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          119.0,
+          0.0
+        ],
+        "end": [
+          121.0,
+          0.0
+        ]
+      }
     },
     {
       "handle": "97",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          120.0,
+          -1.0
+        ],
+        "end": [
+          120.0,
+          1.0
+        ]
+      }
     },
     {
       "handle": "98",
       "type": "TEXT",
-      "layer": "TEXT"
+      "layer": "TEXT",
+      "props": {
+        "insert": [
+          0.0,
+          -12.0
+        ],
+        "align_point": [
+          0.0,
+          -12.0
+        ],
+        "height": 3.5,
+        "text": "Missing SHX font – fallback",
+        "style": "GONE_SHX"
+      }
     },
     {
       "handle": "99",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          -1.0,
+          -12.0
+        ],
+        "end": [
+          1.0,
+          -12.0
+        ]
+      }
     },
     {
       "handle": "9A",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          0.0,
+          -13.0
+        ],
+        "end": [
+          0.0,
+          -11.0
+        ]
+      }
     },
     {
       "handle": "9B",
       "type": "MTEXT",
-      "layer": "MTEXT"
+      "layer": "MTEXT",
+      "props": {
+        "insert": [
+          120.0,
+          -12.0
+        ],
+        "char_height": 3.5,
+        "width": 100.0,
+        "attachment_point": 7,
+        "style": "GONE_SHX",
+        "text": "Missing SHX font – fallback"
+      }
     },
     {
       "handle": "9C",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          119.0,
+          -12.0
+        ],
+        "end": [
+          121.0,
+          -12.0
+        ]
+      }
     },
     {
       "handle": "9D",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          120.0,
+          -13.0
+        ],
+        "end": [
+          120.0,
+          -11.0
+        ]
+      }
     },
     {
       "handle": "9E",
       "type": "TEXT",
-      "layer": "TEXT"
+      "layer": "TEXT",
+      "props": {
+        "insert": [
+          0.0,
+          -24.0
+        ],
+        "align_point": [
+          0.0,
+          -24.0
+        ],
+        "height": 3.5,
+        "text": "גופן חסר – עברית בגופן חלופי 123",
+        "style": "GONE_HEB"
+      }
     },
     {
       "handle": "9F",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          -1.0,
+          -24.0
+        ],
+        "end": [
+          1.0,
+          -24.0
+        ]
+      }
     },
     {
       "handle": "A0",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          0.0,
+          -25.0
+        ],
+        "end": [
+          0.0,
+          -23.0
+        ]
+      }
     },
     {
       "handle": "A1",
       "type": "MTEXT",
-      "layer": "MTEXT"
+      "layer": "MTEXT",
+      "props": {
+        "insert": [
+          120.0,
+          -24.0
+        ],
+        "char_height": 3.5,
+        "width": 100.0,
+        "attachment_point": 7,
+        "style": "GONE_HEB",
+        "text": "גופן חסר – עברית בגופן חלופי 123"
+      }
     },
     {
       "handle": "A2",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          119.0,
+          -24.0
+        ],
+        "end": [
+          121.0,
+          -24.0
+        ]
+      }
     },
     {
       "handle": "A3",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          120.0,
+          -25.0
+        ],
+        "end": [
+          120.0,
+          -23.0
+        ]
+      }
     },
     {
       "handle": "A4",
       "type": "TEXT",
-      "layer": "TEXT"
+      "layer": "TEXT",
+      "props": {
+        "insert": [
+          0.0,
+          -36.0
+        ],
+        "align_point": [
+          0.0,
+          -36.0
+        ],
+        "height": 3.5,
+        "text": "Arial is present / ארייל קיים",
+        "style": "OK_ARIAL"
+      }
     },
     {
       "handle": "A5",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          -1.0,
+          -36.0
+        ],
+        "end": [
+          1.0,
+          -36.0
+        ]
+      }
     },
     {
       "handle": "A6",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          0.0,
+          -37.0
+        ],
+        "end": [
+          0.0,
+          -35.0
+        ]
+      }
     },
     {
       "handle": "A7",
       "type": "MTEXT",
-      "layer": "MTEXT"
+      "layer": "MTEXT",
+      "props": {
+        "insert": [
+          120.0,
+          -36.0
+        ],
+        "char_height": 3.5,
+        "width": 100.0,
+        "attachment_point": 7,
+        "style": "OK_ARIAL",
+        "text": "Arial is present / ארייל קיים"
+      }
     },
     {
       "handle": "A8",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          119.0,
+          -36.0
+        ],
+        "end": [
+          121.0,
+          -36.0
+        ]
+      }
     },
     {
       "handle": "A9",
       "type": "LINE",
-      "layer": "MARKERS"
+      "layer": "MARKERS",
+      "props": {
+        "start": [
+          120.0,
+          -37.0
+        ],
+        "end": [
+          120.0,
+          -35.0
+        ]
+      }
     }
   ],
   "layers": [

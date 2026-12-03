@@ -19,292 +19,901 @@
     {
       "handle": "1B8",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          465.0,
+          475.0
+        ],
+        "end": [
+          585.0,
+          475.0
+        ]
+      }
     },
     {
       "handle": "1B9",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          470.0,
+          490.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle3",
+        "text": "dim rotated"
+      }
     },
     {
       "handle": "1BC",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          615.0,
+          475.0
+        ],
+        "end": [
+          735.0,
+          475.0
+        ]
+      }
     },
     {
       "handle": "1BD",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          620.0,
+          490.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle4",
+        "text": "dim vertical"
+      }
     },
     {
       "handle": "1C0",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          15.0,
+          645.0
+        ],
+        "end": [
+          135.0,
+          645.0
+        ]
+      }
     },
     {
       "handle": "1C1",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          20.0,
+          660.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle5",
+        "text": "ellipse"
+      }
     },
     {
       "handle": "1C4",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          165.0,
+          645.0
+        ],
+        "end": [
+          285.0,
+          645.0
+        ]
+      }
     },
     {
       "handle": "1C5",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          170.0,
+          660.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle6",
+        "text": "ellispe arc"
+      }
     },
     {
       "handle": "1C8",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          315.0,
+          645.0
+        ],
+        "end": [
+          435.0,
+          645.0
+        ]
+      }
     },
     {
       "handle": "1C9",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          320.0,
+          660.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle7",
+        "text": "hatch pattern"
+      }
     },
     {
       "handle": "1CC",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          465.0,
+          645.0
+        ],
+        "end": [
+          585.0,
+          645.0
+        ]
+      }
     },
     {
       "handle": "1CD",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          470.0,
+          660.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle8",
+        "text": "hatch solid"
+      }
     },
     {
       "handle": "1D0",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          615.0,
+          645.0
+        ],
+        "end": [
+          735.0,
+          645.0
+        ]
+      }
     },
     {
       "handle": "1D1",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          620.0,
+          660.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle9",
+        "text": "line"
+      }
     },
     {
       "handle": "1D4",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          15.0,
+          815.0
+        ],
+        "end": [
+          135.0,
+          815.0
+        ]
+      }
     },
     {
       "handle": "1D5",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          20.0,
+          830.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle10",
+        "text": "points"
+      }
     },
     {
       "handle": "1D8",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          165.0,
+          815.0
+        ],
+        "end": [
+          285.0,
+          815.0
+        ]
+      }
     },
     {
       "handle": "1D9",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          170.0,
+          830.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle11",
+        "text": "polyline"
+      }
     },
     {
       "handle": "1DC",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          315.0,
+          815.0
+        ],
+        "end": [
+          435.0,
+          815.0
+        ]
+      }
     },
     {
       "handle": "1DD",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          320.0,
+          830.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle12",
+        "text": "spline cp 2deg"
+      }
     },
     {
       "handle": "1E0",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          465.0,
+          815.0
+        ],
+        "end": [
+          585.0,
+          815.0
+        ]
+      }
     },
     {
       "handle": "1E1",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          470.0,
+          830.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle13",
+        "text": "spline cp 2deg closed"
+      }
     },
     {
       "handle": "1E4",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          615.0,
+          815.0
+        ],
+        "end": [
+          735.0,
+          815.0
+        ]
+      }
     },
     {
       "handle": "1E5",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          620.0,
+          830.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle14",
+        "text": "spline cp 3deg"
+      }
     },
     {
       "handle": "1E8",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          15.0,
+          985.0
+        ],
+        "end": [
+          135.0,
+          985.0
+        ]
+      }
     },
     {
       "handle": "1E9",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          20.0,
+          1000.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle15",
+        "text": "spline cp 3deg closed"
+      }
     },
     {
       "handle": "1EC",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          165.0,
+          985.0
+        ],
+        "end": [
+          285.0,
+          985.0
+        ]
+      }
     },
     {
       "handle": "1ED",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          170.0,
+          1000.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle16",
+        "text": "spline fp"
+      }
     },
     {
       "handle": "1F1",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          315.0,
+          985.0
+        ],
+        "end": [
+          435.0,
+          985.0
+        ]
+      }
     },
     {
       "handle": "1F2",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          15.0,
+          135.0
+        ],
+        "end": [
+          135.0,
+          135.0
+        ]
+      }
     },
     {
       "handle": "1F3",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          320.0,
+          1000.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle17",
+        "text": "spline fp closed"
+      }
     },
     {
       "handle": "1F4",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          20.0,
+          150.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle18",
+        "text": "arc"
+      }
     },
     {
       "handle": "1F9",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          465.0,
+          985.0
+        ],
+        "end": [
+          585.0,
+          985.0
+        ]
+      }
     },
     {
       "handle": "1FA",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          165.0,
+          135.0
+        ],
+        "end": [
+          285.0,
+          135.0
+        ]
+      }
     },
     {
       "handle": "1FB",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          470.0,
+          1000.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle19",
+        "text": "text"
+      }
     },
     {
       "handle": "1FC",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          170.0,
+          150.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle20",
+        "text": "block insert"
+      }
     },
     {
       "handle": "200",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          315.0,
+          135.0
+        ],
+        "end": [
+          435.0,
+          135.0
+        ]
+      }
     },
     {
       "handle": "201",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          320.0,
+          150.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle21",
+        "text": "circle"
+      }
     },
     {
       "handle": "204",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          465.0,
+          135.0
+        ],
+        "end": [
+          585.0,
+          135.0
+        ]
+      }
     },
     {
       "handle": "205",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          470.0,
+          150.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle22",
+        "text": "dim aligned"
+      }
     },
     {
       "handle": "208",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          615.0,
+          135.0
+        ],
+        "end": [
+          735.0,
+          135.0
+        ]
+      }
     },
     {
       "handle": "209",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          620.0,
+          150.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle23",
+        "text": "dim angular arc"
+      }
     },
     {
       "handle": "20C",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          15.0,
+          305.0
+        ],
+        "end": [
+          135.0,
+          305.0
+        ]
+      }
     },
     {
       "handle": "20D",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          20.0,
+          320.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle24",
+        "text": "dim angular line"
+      }
     },
     {
       "handle": "210",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          165.0,
+          305.0
+        ],
+        "end": [
+          285.0,
+          305.0
+        ]
+      }
     },
     {
       "handle": "211",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          170.0,
+          320.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle25",
+        "text": "dim diametric arc"
+      }
     },
     {
       "handle": "214",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          315.0,
+          305.0
+        ],
+        "end": [
+          435.0,
+          305.0
+        ]
+      }
     },
     {
       "handle": "215",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          320.0,
+          320.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle26",
+        "text": "dim diametric circle"
+      }
     },
     {
       "handle": "218",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          465.0,
+          305.0
+        ],
+        "end": [
+          585.0,
+          305.0
+        ]
+      }
     },
     {
       "handle": "219",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          470.0,
+          320.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle27",
+        "text": "dim horizontal"
+      }
     },
     {
       "handle": "21C",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          615.0,
+          305.0
+        ],
+        "end": [
+          735.0,
+          305.0
+        ]
+      }
     },
     {
       "handle": "21D",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          620.0,
+          320.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle28",
+        "text": "dim leader"
+      }
     },
     {
       "handle": "220",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          15.0,
+          475.0
+        ],
+        "end": [
+          135.0,
+          475.0
+        ]
+      }
     },
     {
       "handle": "221",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          20.0,
+          490.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle29",
+        "text": "dim ordinate"
+      }
     },
     {
       "handle": "224",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          165.0,
+          475.0
+        ],
+        "end": [
+          285.0,
+          475.0
+        ]
+      }
     },
     {
       "handle": "225",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          170.0,
+          490.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle30",
+        "text": "dim radial arc"
+      }
     },
     {
       "handle": "228",
       "type": "LINE",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "start": [
+          315.0,
+          475.0
+        ],
+        "end": [
+          435.0,
+          475.0
+        ]
+      }
     },
     {
       "handle": "229",
       "type": "MTEXT",
-      "layer": "boxes"
+      "layer": "boxes",
+      "props": {
+        "insert": [
+          320.0,
+          490.0
+        ],
+        "char_height": 8.0,
+        "width": 0.0,
+        "attachment_point": 1,
+        "style": "textstyle31",
+        "text": "dim radial circle"
+      }
     }
   ],
   "layers": [

@@ -18,12 +18,42 @@
     {
       "handle": "9C",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          0.0,
+          0.0
+        ],
+        "end": [
+          10.0,
+          0.0
+        ]
+      }
     },
     {
       "handle": "9D",
       "type": "DIMENSION",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "dimtype": 33,
+        "defpoint": [
+          10.0,
+          3.948330050147
+        ],
+        "text_midpoint": [
+          5.0,
+          5.849580050147
+        ],
+        "defpoint2": [
+          0.0,
+          0.0
+        ],
+        "defpoint3": [
+          10.0,
+          0.0
+        ],
+        "geometry": "*D1"
+      }
     }
   ],
   "layers": [

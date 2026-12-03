@@ -15,32 +15,120 @@
     {
       "handle": "162",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "Continuous",
+        "lineweight": -1,
+        "insert": [
+          250.829377,
+          230.391801
+        ],
+        "align_point": [
+          250.829377,
+          230.391801
+        ],
+        "height": 10.0,
+        "rotation": 0.0,
+        "text": "%%uPressure angle = 20%%d",
+        "style": "Standard",
+        "halign": 1,
+        "valign": 1
+      }
     },
     {
       "handle": "163",
       "type": "TEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "Continuous",
+        "lineweight": -1,
+        "insert": [
+          250.829377,
+          249.863957
+        ],
+        "align_point": [
+          250.829377,
+          249.863957
+        ],
+        "height": 10.0,
+        "rotation": 0.0,
+        "text": "%%uGear modulus = 2.5mm",
+        "style": "Standard",
+        "halign": 1,
+        "valign": 1
+      }
     },
     {
       "handle": "164",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "Continuous",
+        "lineweight": -1,
+        "insert": [
+          124.579031,
+          302.783021
+        ],
+        "char_height": 2.0,
+        "width": 0.0,
+        "attachment_point": 5,
+        "style": "Standard",
+        "text": "N = 12\\PD = 30mm"
+      }
     },
     {
       "handle": "165",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "Continuous",
+        "lineweight": -1,
+        "insert": [
+          81.682234,
+          272.583861
+        ],
+        "char_height": 2.0,
+        "width": 0.0,
+        "attachment_point": 5,
+        "style": "Standard",
+        "text": "N = 30\\PD = 75mm"
+      }
     },
     {
       "handle": "166",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "Continuous",
+        "lineweight": -1,
+        "insert": [
+          191.637487,
+          355.010514
+        ],
+        "char_height": 2.0,
+        "width": 0.0,
+        "attachment_point": 5,
+        "style": "Standard",
+        "text": "N = 56\\PD = 140mm"
+      }
     },
     {
       "handle": "167",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "linetype": "Continuous",
+        "lineweight": -1,
+        "insert": [
+          316.577357,
+          356.869468
+        ],
+        "char_height": 2.0,
+        "width": 0.0,
+        "attachment_point": 5,
+        "style": "Standard",
+        "text": "N = 44\\PD = 110mm"
+      }
     }
   ]
 }

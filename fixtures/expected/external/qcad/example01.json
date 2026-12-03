@@ -22,332 +22,1136 @@
     {
       "handle": "6C",
       "type": "LINE",
-      "layer": "contour"
+      "layer": "contour",
+      "props": {
+        "start": [
+          0.0,
+          35.0
+        ],
+        "end": [
+          0.0,
+          -35.0
+        ]
+      }
     },
     {
       "handle": "6D",
       "type": "LINE",
-      "layer": "construction"
+      "layer": "construction",
+      "props": {
+        "start": [
+          75.0,
+          34.99999999999998
+        ],
+        "end": [
+          75.0,
+          -35.00000000000002
+        ]
+      }
     },
     {
       "handle": "6E",
       "type": "LINE",
-      "layer": "construction"
+      "layer": "construction",
+      "props": {
+        "start": [
+          75.0,
+          0.0
+        ],
+        "end": [
+          8.762835133515168,
+          74.91754127339009
+        ]
+      }
     },
     {
       "handle": "6F",
       "type": "LINE",
-      "layer": "construction"
+      "layer": "construction",
+      "props": {
+        "start": [
+          3e-15,
+          48.83
+        ],
+        "end": [
+          120.0,
+          48.83
+        ]
+      }
     },
     {
       "handle": "70",
       "type": "LINE",
-      "layer": "construction"
+      "layer": "construction",
+      "props": {
+        "start": [
+          2.3e-15,
+          36.82
+        ],
+        "end": [
+          120.0,
+          36.82
+        ]
+      }
     },
     {
       "handle": "71",
       "type": "LINE",
-      "layer": "construction"
+      "layer": "construction",
+      "props": {
+        "start": [
+          0.0,
+          0.0
+        ],
+        "end": [
+          6.1e-15,
+          100.0
+        ]
+      }
     },
     {
       "handle": "72",
       "type": "LINE",
-      "layer": "construction"
+      "layer": "construction",
+      "props": {
+        "start": [
+          31.83,
+          -7.8e-15
+        ],
+        "end": [
+          31.83000000000001,
+          100.0
+        ]
+      }
     },
     {
       "handle": "73",
       "type": "LINE",
-      "layer": "construction"
+      "layer": "construction",
+      "props": {
+        "start": [
+          42.43,
+          -1.04e-14
+        ],
+        "end": [
+          42.43000000000001,
+          100.0
+        ]
+      }
     },
     {
       "handle": "74",
       "type": "LINE",
-      "layer": "contour"
+      "layer": "contour",
+      "props": {
+        "start": [
+          31.82772411567029,
+          48.83
+        ],
+        "end": [
+          42.43,
+          36.83829650910914
+        ]
+      }
     },
     {
       "handle": "75",
       "type": "LINE",
-      "layer": "contour"
+      "layer": "contour",
+      "props": {
+        "start": [
+          31.82772411567029,
+          48.83
+        ],
+        "end": [
+          17.99772411567029,
+          35.0
+        ]
+      }
     },
     {
       "handle": "76",
       "type": "LINE",
-      "layer": "contour"
+      "layer": "contour",
+      "props": {
+        "start": [
+          42.43,
+          36.83829650910914
+        ],
+        "end": [
+          37.0,
+          31.40829650910915
+        ]
+      }
     },
     {
       "handle": "77",
       "type": "LINE",
-      "layer": "contour"
+      "layer": "contour",
+      "props": {
+        "start": [
+          2.1e-15,
+          35.0
+        ],
+        "end": [
+          17.99772411567029,
+          35.0
+        ]
+      }
     },
     {
       "handle": "78",
       "type": "LINE",
-      "layer": "contour"
+      "layer": "contour",
+      "props": {
+        "start": [
+          0.0,
+          20.8
+        ],
+        "end": [
+          37.0,
+          20.8
+        ]
+      }
     },
     {
       "handle": "79",
       "type": "LINE",
-      "layer": "contour"
+      "layer": "contour",
+      "props": {
+        "start": [
+          37.0,
+          16.77050983124844
+        ],
+        "end": [
+          1.5,
+          16.77050983124845
+        ]
+      }
     },
     {
       "handle": "7A",
       "type": "LINE",
-      "layer": "contour"
+      "layer": "contour",
+      "props": {
+        "start": [
+          -3e-16,
+          -19.0
+        ],
+        "end": [
+          1.5,
+          -17.5
+        ]
+      }
     },
     {
       "handle": "7B",
       "type": "LINE",
-      "layer": "contour"
+      "layer": "contour",
+      "props": {
+        "start": [
+          3e-16,
+          18.27050983124845
+        ],
+        "end": [
+          1.5,
+          16.77050983124845
+        ]
+      }
     },
     {
       "handle": "7C",
       "type": "LINE",
-      "layer": "contour"
+      "layer": "contour",
+      "props": {
+        "start": [
+          1.5,
+          16.77050983124845
+        ],
+        "end": [
+          1.5,
+          -17.5
+        ]
+      }
     },
     {
       "handle": "7D",
       "type": "LINE",
-      "layer": "contour"
+      "layer": "contour",
+      "props": {
+        "start": [
+          1.5,
+          -17.5
+        ],
+        "end": [
+          37.0,
+          -17.5
+        ]
+      }
     },
     {
       "handle": "7E",
       "type": "LINE",
-      "layer": "contour"
+      "layer": "contour",
+      "props": {
+        "start": [
+          37.89112734495482,
+          32.29942385406397
+        ],
+        "end": [
+          25.81134516364541,
+          42.81362104797512
+        ]
+      }
     },
     {
       "handle": "7F",
       "type": "LINE",
-      "layer": "contour"
+      "layer": "contour",
+      "props": {
+        "start": [
+          31.82772411567029,
+          -48.82999999999999
+        ],
+        "end": [
+          42.43,
+          -36.83829650910914
+        ]
+      }
     },
     {
       "handle": "80",
       "type": "LINE",
-      "layer": "contour"
+      "layer": "contour",
+      "props": {
+        "start": [
+          31.82772411567029,
+          -48.82999999999999
+        ],
+        "end": [
+          17.99772411567029,
+          -35.0
+        ]
+      }
     },
     {
       "handle": "81",
       "type": "LINE",
-      "layer": "contour"
+      "layer": "contour",
+      "props": {
+        "start": [
+          42.43,
+          -36.83829650910914
+        ],
+        "end": [
+          37.0,
+          -31.40829650910914
+        ]
+      }
     },
     {
       "handle": "82",
       "type": "LINE",
-      "layer": "contour"
+      "layer": "contour",
+      "props": {
+        "start": [
+          2.1e-15,
+          -35.0
+        ],
+        "end": [
+          17.99772411567029,
+          -35.0
+        ]
+      }
     },
     {
       "handle": "83",
       "type": "LINE",
-      "layer": "contour"
+      "layer": "contour",
+      "props": {
+        "start": [
+          37.89112734495482,
+          -32.29942385406398
+        ],
+        "end": [
+          25.81134516364541,
+          -42.81362104797512
+        ]
+      }
     },
     {
       "handle": "84",
       "type": "LINE",
-      "layer": "contour"
+      "layer": "contour",
+      "props": {
+        "start": [
+          37.0,
+          31.40829650910915
+        ],
+        "end": [
+          37.0,
+          -31.40829650910914
+        ]
+      }
     },
     {
       "handle": "85",
       "type": "LINE",
-      "layer": "contour"
+      "layer": "contour",
+      "props": {
+        "start": [
+          42.43,
+          36.83829650910914
+        ],
+        "end": [
+          42.43,
+          -36.83829650910914
+        ]
+      }
     },
     {
       "handle": "86",
       "type": "LINE",
-      "layer": "hatch_border"
+      "layer": "hatch_border",
+      "props": {
+        "start": [
+          0.0,
+          20.8
+        ],
+        "end": [
+          0.0,
+          35.0
+        ]
+      }
     },
     {
       "handle": "87",
       "type": "LINE",
-      "layer": "hatch_border"
+      "layer": "hatch_border",
+      "props": {
+        "start": [
+          0.0,
+          35.0
+        ],
+        "end": [
+          17.99772411567029,
+          35.0
+        ]
+      }
     },
     {
       "handle": "88",
       "type": "LINE",
-      "layer": "hatch_border"
+      "layer": "hatch_border",
+      "props": {
+        "start": [
+          17.99772411567029,
+          35.0
+        ],
+        "end": [
+          25.81134516364541,
+          42.81362104797512
+        ]
+      }
     },
     {
       "handle": "89",
       "type": "LINE",
-      "layer": "hatch_border"
+      "layer": "hatch_border",
+      "props": {
+        "start": [
+          25.81134516364541,
+          42.81362104797512
+        ],
+        "end": [
+          37.89112734495482,
+          32.29942385406397
+        ]
+      }
     },
     {
       "handle": "8A",
       "type": "LINE",
-      "layer": "hatch_border"
+      "layer": "hatch_border",
+      "props": {
+        "start": [
+          37.89112734495482,
+          32.29942385406397
+        ],
+        "end": [
+          37.0,
+          31.40829650910915
+        ]
+      }
     },
     {
       "handle": "8B",
       "type": "LINE",
-      "layer": "hatch_border"
+      "layer": "hatch_border",
+      "props": {
+        "start": [
+          37.0,
+          31.40829650910915
+        ],
+        "end": [
+          37.0,
+          20.8
+        ]
+      }
     },
     {
       "handle": "8C",
       "type": "LINE",
-      "layer": "hatch_border"
+      "layer": "hatch_border",
+      "props": {
+        "start": [
+          37.0,
+          20.8
+        ],
+        "end": [
+          0.0,
+          20.8
+        ]
+      }
     },
     {
       "handle": "8D",
       "type": "LINE",
-      "layer": "hatch_border"
+      "layer": "hatch_border",
+      "props": {
+        "start": [
+          0.0,
+          -19.0
+        ],
+        "end": [
+          1.5,
+          -17.5
+        ]
+      }
     },
     {
       "handle": "8E",
       "type": "LINE",
-      "layer": "hatch_border"
+      "layer": "hatch_border",
+      "props": {
+        "start": [
+          1.5,
+          -17.5
+        ],
+        "end": [
+          37.0,
+          -17.5
+        ]
+      }
     },
     {
       "handle": "8F",
       "type": "LINE",
-      "layer": "hatch_border"
+      "layer": "hatch_border",
+      "props": {
+        "start": [
+          37.0,
+          -17.5
+        ],
+        "end": [
+          37.0,
+          -31.40829650910914
+        ]
+      }
     },
     {
       "handle": "90",
       "type": "LINE",
-      "layer": "hatch_border"
+      "layer": "hatch_border",
+      "props": {
+        "start": [
+          37.0,
+          -31.40829650910914
+        ],
+        "end": [
+          37.89112734495483,
+          -32.29942385406397
+        ]
+      }
     },
     {
       "handle": "91",
       "type": "LINE",
-      "layer": "hatch_border"
+      "layer": "hatch_border",
+      "props": {
+        "start": [
+          37.89112734495483,
+          -32.29942385406397
+        ],
+        "end": [
+          25.81134516364541,
+          -42.81362104797512
+        ]
+      }
     },
     {
       "handle": "92",
       "type": "LINE",
-      "layer": "hatch_border"
+      "layer": "hatch_border",
+      "props": {
+        "start": [
+          25.81134516364541,
+          -42.81362104797512
+        ],
+        "end": [
+          17.99772411567029,
+          -35.0
+        ]
+      }
     },
     {
       "handle": "93",
       "type": "LINE",
-      "layer": "hatch_border"
+      "layer": "hatch_border",
+      "props": {
+        "start": [
+          17.99772411567029,
+          -35.0
+        ],
+        "end": [
+          0.0,
+          -35.0
+        ]
+      }
     },
     {
       "handle": "94",
       "type": "LINE",
-      "layer": "hatch_border"
+      "layer": "hatch_border",
+      "props": {
+        "start": [
+          0.0,
+          -35.0
+        ],
+        "end": [
+          0.0,
+          -19.0
+        ]
+      }
     },
     {
       "handle": "95",
       "type": "DIMENSION",
-      "layer": "dim"
+      "layer": "dim",
+      "props": {
+        "dimtype": 160,
+        "defpoint": [
+          -30.0,
+          35.0
+        ],
+        "text_midpoint": [
+          -32.25,
+          3.8e-15
+        ],
+        "defpoint2": [
+          0.0,
+          -35.0
+        ],
+        "defpoint3": [
+          0.0,
+          35.0
+        ],
+        "text": "%%c<>",
+        "geometry": "*D4"
+      }
     },
     {
       "handle": "96",
       "type": "LINE",
-      "layer": "dim"
+      "layer": "dim",
+      "props": {
+        "start": [
+          1.5,
+          -17.5
+        ],
+        "end": [
+          -20.0,
+          -17.5
+        ]
+      }
     },
     {
       "handle": "98",
       "type": "DIMENSION",
-      "layer": "dim"
+      "layer": "dim",
+      "props": {
+        "dimtype": 160,
+        "defpoint": [
+          17.99772411567029,
+          -60.0
+        ],
+        "text_midpoint": [
+          8.998862057835144,
+          -57.75
+        ],
+        "defpoint2": [
+          0.0,
+          -35.0
+        ],
+        "defpoint3": [
+          17.99772411567029,
+          -35.0
+        ],
+        "text": "(18)",
+        "geometry": "*D5"
+      }
     },
     {
       "handle": "99",
       "type": "DIMENSION",
-      "layer": "dim"
+      "layer": "dim",
+      "props": {
+        "dimtype": 34,
+        "defpoint": [
+          31.82772411567029,
+          -48.82999999999999
+        ],
+        "text_midpoint": [
+          26.68099342624007,
+          -55.96326653531563
+        ],
+        "defpoint2": [
+          17.99772411567029,
+          -35.625
+        ],
+        "defpoint3": [
+          17.99772411567029,
+          -61.25
+        ],
+        "defpoint4": [
+          17.99772411567029,
+          -35.0
+        ],
+        "geometry": "*D6"
+      }
     },
     {
       "handle": "9A",
       "type": "LINE",
-      "layer": "axes"
+      "layer": "axes",
+      "props": {
+        "start": [
+          74.99999999999989,
+          -1.357e-13
+        ],
+        "end": [
+          26.73045647514193,
+          -47.89625421577199
+        ]
+      }
     },
     {
       "handle": "9B",
       "type": "DIMENSION",
-      "layer": "dim"
+      "layer": "dim",
+      "props": {
+        "dimtype": 161,
+        "defpoint": [
+          58.82745452353691,
+          -53.38123079641954
+        ],
+        "text_midpoint": [
+          51.57223123937624,
+          -57.41064571537735
+        ],
+        "defpoint2": [
+          28.82029822949861,
+          -45.82257411382831
+        ],
+        "defpoint3": [
+          40.16113973942325,
+          -34.56943624853239
+        ],
+        "text": "16",
+        "geometry": "*D7"
+      }
     },
     {
       "handle": "9C",
       "type": "DIMENSION",
-      "layer": "dim"
+      "layer": "dim",
+      "props": {
+        "dimtype": 160,
+        "defpoint": [
+          37.0,
+          -70.0
+        ],
+        "text_midpoint": [
+          18.5,
+          -67.75
+        ],
+        "defpoint2": [
+          0.0,
+          -35.0
+        ],
+        "defpoint3": [
+          37.0,
+          -31.40829650910914
+        ],
+        "geometry": "*D8"
+      }
     },
     {
       "handle": "9D",
       "type": "DIMENSION",
-      "layer": "dim"
+      "layer": "dim",
+      "props": {
+        "dimtype": 160,
+        "defpoint": [
+          90.0,
+          -48.83
+        ],
+        "text_midpoint": [
+          87.75,
+          3.8e-15
+        ],
+        "defpoint2": [
+          31.82772411567029,
+          48.83
+        ],
+        "defpoint3": [
+          31.82772411567029,
+          -48.82999999999999
+        ],
+        "text": "%%c<>\\~h11",
+        "geometry": "*D9"
+      }
     },
     {
       "handle": "9E",
       "type": "DIMENSION",
-      "layer": "dim"
+      "layer": "dim",
+      "props": {
+        "dimtype": 160,
+        "defpoint": [
+          1.5,
+          7.607446445497631
+        ],
+        "text_midpoint": [
+          0.75,
+          9.857446445497631
+        ],
+        "defpoint2": [
+          0.0,
+          5.616712796208532
+        ],
+        "defpoint3": [
+          1.5,
+          5.545615165876779
+        ],
+        "text": "1.5x45%%d",
+        "geometry": "*D10"
+      }
     },
     {
       "handle": "9F",
       "type": "DIMENSION",
-      "layer": "dim"
+      "layer": "dim",
+      "props": {
+        "dimtype": 160,
+        "defpoint": [
+          79.99999999999999,
+          -36.83829650910914
+        ],
+        "text_midpoint": [
+          77.74999999999999,
+          3.8e-15
+        ],
+        "defpoint2": [
+          42.43,
+          36.83829650910914
+        ],
+        "defpoint3": [
+          42.43,
+          -36.83829650910914
+        ],
+        "text": "%%c73.64",
+        "geometry": "*D11"
+      }
     },
     {
       "handle": "A0",
       "type": "MTEXT",
-      "layer": "dim"
+      "layer": "dim",
+      "props": {
+        "insert": [
+          -21.09004739336493,
+          -10.66350710900474
+        ],
+        "char_height": 2.5,
+        "width": 100.0,
+        "attachment_point": 1,
+        "style": "textstyle4",
+        "text": "ø35\\~H6"
+      }
     },
     {
       "handle": "A1",
       "type": "DIMENSION",
-      "layer": "dim"
+      "layer": "dim",
+      "props": {
+        "dimtype": 160,
+        "defpoint": [
+          42.43,
+          80.0
+        ],
+        "text_midpoint": [
+          21.215,
+          82.25
+        ],
+        "defpoint2": [
+          0.0,
+          35.0
+        ],
+        "defpoint3": [
+          42.43,
+          36.83829650910914
+        ],
+        "geometry": "*D12"
+      }
     },
     {
       "handle": "A3",
       "type": "LINE",
-      "layer": "contour"
+      "layer": "contour",
+      "props": {
+        "start": [
+          135.0,
+          20.8
+        ],
+        "end": [
+          135.0,
+          16.77050983124843
+        ]
+      }
     },
     {
       "handle": "A4",
       "type": "LINE",
-      "layer": "contour"
+      "layer": "contour",
+      "props": {
+        "start": [
+          145.0,
+          20.8
+        ],
+        "end": [
+          145.0,
+          16.77050983124843
+        ]
+      }
     },
     {
       "handle": "A5",
       "type": "LINE",
-      "layer": "contour"
+      "layer": "contour",
+      "props": {
+        "start": [
+          135.0,
+          20.8
+        ],
+        "end": [
+          145.0,
+          20.8
+        ]
+      }
     },
     {
       "handle": "A6",
       "type": "LINE",
-      "layer": "axes"
+      "layer": "axes",
+      "props": {
+        "start": [
+          -10.0,
+          0.0
+        ],
+        "end": [
+          170.0,
+          0.0
+        ]
+      }
     },
     {
       "handle": "A7",
       "type": "LINE",
-      "layer": "axes"
+      "layer": "axes",
+      "props": {
+        "start": [
+          140.0,
+          30.0
+        ],
+        "end": [
+          140.0,
+          -30.0
+        ]
+      }
     },
     {
       "handle": "A8",
       "type": "LINE",
-      "layer": "dim"
+      "layer": "dim",
+      "props": {
+        "start": [
+          145.0,
+          40.0
+        ],
+        "end": [
+          150.0,
+          40.0
+        ]
+      }
     },
     {
       "handle": "AC",
       "type": "LINE",
-      "layer": "axes"
+      "layer": "axes",
+      "props": {
+        "start": [
+          74.99999999999989,
+          1.35e-14
+        ],
+        "end": [
+          24.61031471542177,
+          50.0
+        ]
+      }
     },
     {
       "handle": "AE",
       "type": "LINE",
-      "layer": "axes"
+      "layer": "axes",
+      "props": {
+        "start": [
+          24.61031471542177,
+          50.0
+        ],
+        "end": [
+          18.0,
+          50.0
+        ]
+      }
     },
     {
       "handle": "AF",
       "type": "DIMENSION",
-      "layer": "dim"
+      "layer": "dim",
+      "props": {
+        "dimtype": 160,
+        "defpoint": [
+          110.0,
+          -17.5
+        ],
+        "text_midpoint": [
+          107.75,
+          1.650000000000001
+        ],
+        "defpoint2": [
+          135.0,
+          20.8
+        ],
+        "defpoint3": [
+          140.0,
+          -17.5
+        ],
+        "text": "\\A1;<>\\S+0.2^ 0;",
+        "geometry": "*D13"
+      }
     },
     {
       "handle": "B0",
       "type": "DIMENSION",
-      "layer": "dim"
+      "layer": "dim",
+      "props": {
+        "dimtype": 160,
+        "defpoint": [
+          31.82772411567029,
+          70.0
+        ],
+        "text_midpoint": [
+          15.91386205783515,
+          72.25
+        ],
+        "defpoint2": [
+          2.1e-15,
+          35.0
+        ],
+        "defpoint3": [
+          31.82772411567029,
+          48.83
+        ],
+        "text": "31.83%%p0.1",
+        "geometry": "*D14"
+      }
     },
     {
       "handle": "B1",
       "type": "ARC",
-      "layer": "contour"
+      "layer": "contour",
+      "props": {
+        "center": [
+          140.0,
+          0.0
+        ],
+        "radius": 17.5,
+        "start_angle": 106.6015495990202,
+        "end_angle": 73.39845040097977
+      }
     },
     {
       "handle": "B2",
       "type": "DIMENSION",
-      "layer": "dim"
+      "layer": "dim",
+      "props": {
+        "dimtype": 160,
+        "defpoint": [
+          145.0,
+          40.0
+        ],
+        "text_midpoint": [
+          140.0,
+          42.25
+        ],
+        "defpoint2": [
+          135.0,
+          20.8
+        ],
+        "defpoint3": [
+          145.0,
+          20.8
+        ],
+        "text": "<>\\~P9",
+        "geometry": "*D15"
+      }
     },
     {
       "handle": "B3",
       "type": "DIMENSION",
-      "layer": "dim"
+      "layer": "dim",
+      "props": {
+        "dimtype": 160,
+        "defpoint": [
+          74.99999999999989,
+          90.0
+        ],
+        "text_midpoint": [
+          37.49999999999994,
+          92.25
+        ],
+        "defpoint2": [
+          2.1e-15,
+          35.0
+        ],
+        "defpoint3": [
+          74.99999999999989,
+          1.35e-14
+        ],
+        "text": "\\A1;<>\\S0^ -0.05;",
+        "geometry": "*D16"
+      }
     }
   ],
   "layers": [

@@ -19,367 +19,1088 @@
     {
       "handle": "A4",
       "type": "LINE",
-      "layer": "aux"
+      "layer": "aux",
+      "props": {
+        "start": [
+          12.99050274466096,
+          -12.49992974346142
+        ],
+        "end": [
+          4.330005331027808,
+          -17.50007025653858
+        ]
+      }
     },
     {
       "handle": "A5",
       "type": "LINE",
-      "layer": "aux"
+      "layer": "aux",
+      "props": {
+        "start": [
+          12.12445300329765,
+          2.000477744462348
+        ],
+        "end": [
+          5.196055072391123,
+          -1.999634665999382
+        ]
+      }
     },
     {
       "handle": "A7",
       "type": "LINE",
-      "layer": "aux"
+      "layer": "aux",
+      "props": {
+        "start": [
+          4.330005331027808,
+          -10.49987353823056
+        ],
+        "end": [
+          12.99050274466096,
+          -5.499733025153395
+        ]
+      }
     },
     {
       "handle": "A8",
       "type": "LINE",
-      "layer": "aux"
+      "layer": "aux",
+      "props": {
+        "start": [
+          2.597905848301176,
+          -13.49995784607685
+        ],
+        "end": [
+          14.7226022273876,
+          -6.499761127768828
+        ]
+      }
     },
     {
       "handle": "A9",
       "type": "LINE",
-      "layer": "aux"
+      "layer": "aux",
+      "props": {
+        "start": [
+          4.330005331027808,
+          -14.49998594869228
+        ],
+        "end": [
+          12.99050274466096,
+          -9.499845435615123
+        ]
+      }
     },
     {
       "handle": "AA",
       "type": "LINE",
-      "layer": "aux"
+      "layer": "aux",
+      "props": {
+        "start": [
+          10.39235352057102,
+          -1.499620614691665
+        ],
+        "end": [
+          6.928154555117754,
+          -3.499676819922531
+        ]
+      }
     },
     {
       "handle": "EE",
       "type": "LINE",
-      "layer": "aux"
+      "layer": "aux",
+      "props": {
+        "start": [
+          11.25840326193434,
+          1.500463693154631
+        ],
+        "end": [
+          11.25840326193434,
+          -3.499676819922514
+        ]
+      }
     },
     {
       "handle": "F0",
       "type": "LINE",
-      "layer": "aux"
+      "layer": "aux",
+      "props": {
+        "start": [
+          14.7226022273876,
+          -2.999662768614804
+        ],
+        "end": [
+          7.794204296481074,
+          1.000449641846914
+        ]
+      }
     },
     {
       "handle": "160",
       "type": "LINE",
-      "layer": "aux"
+      "layer": "aux",
+      "props": {
+        "start": [
+          -15.0,
+          -8e-16
+        ],
+        "end": [
+          -12.87867965644036,
+          -2.121320343559642
+        ]
+      }
     },
     {
       "handle": "161",
       "type": "LINE",
-      "layer": "aux"
+      "layer": "aux",
+      "props": {
+        "start": [
+          -12.87867965644036,
+          -2.121320343559643
+        ],
+        "end": [
+          -12.87867965644034,
+          237.8786796564404
+        ]
+      }
     },
     {
       "handle": "162",
       "type": "LINE",
-      "layer": "aux"
+      "layer": "aux",
+      "props": {
+        "start": [
+          -17.1213203435596,
+          -2.121320343559645
+        ],
+        "end": [
+          -17.12132034356005,
+          237.8786796564404
+        ]
+      }
     },
     {
       "handle": "192",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          45.83762777743775,
+          28.0
+        ],
+        "end": [
+          45.83762777743775,
+          19.99977517907655
+        ]
+      }
     },
     {
       "handle": "193",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          51.09547448570301,
+          31.50009835915401
+        ],
+        "end": [
+          51.09547448570301,
+          26.49995784607685
+        ]
+      }
     },
     {
       "handle": "194",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          58.02387241660953,
+          27.4999859486923
+        ],
+        "end": [
+          58.02387241660953,
+          22.49984543561514
+        ]
+      }
     },
     {
       "handle": "195",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          52.82757396842963,
+          24.49990164084599
+        ],
+        "end": [
+          52.82757396842963,
+          19.49976112776883
+        ]
+      }
     },
     {
       "handle": "196",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          58.02387241660953,
+          22.49984543561514
+        ],
+        "end": [
+          51.095474485703,
+          26.49995784607687
+        ]
+      }
     },
     {
       "handle": "198",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          58.08542067669488,
+          28.0
+        ],
+        "end": [
+          58.08542067669487,
+          19.99977517907654
+        ]
+      }
     },
     {
       "handle": "19C",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          55.63586209684345,
+          17.17126856813059
+        ],
+        "end": [
+          55.63586209684345,
+          9.999494152922221
+        ]
+      }
     },
     {
       "handle": "19D",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          48.28718635728918,
+          17.17126856813059
+        ],
+        "end": [
+          48.28718635728918,
+          9.999494152922221
+        ]
+      }
     },
     {
       "handle": "19E",
       "type": "LINE",
-      "layer": "center"
+      "layer": "center",
+      "props": {
+        "start": [
+          51.96152422706631,
+          10.0
+        ],
+        "end": [
+          51.96152422706631,
+          28.0
+        ]
+      }
     },
     {
       "handle": "1A4",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          58.02387241660953,
+          27.49998594869229
+        ],
+        "end": [
+          51.095474485703,
+          31.50009835915402
+        ]
+      }
     },
     {
       "handle": "1A6",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          52.82757396842963,
+          24.49990164084599
+        ],
+        "end": [
+          45.89917603752311,
+          28.50001405130772
+        ]
+      }
     },
     {
       "handle": "21B",
       "type": "LINE",
-      "layer": "hidden"
+      "layer": "hidden",
+      "props": {
+        "start": [
+          -7.87867965644036,
+          16.99810338553125
+        ],
+        "end": [
+          -12.12132034355964,
+          17.0
+        ]
+      }
     },
     {
       "handle": "21D",
       "type": "LINE",
-      "layer": "hidden"
+      "layer": "hidden",
+      "props": {
+        "start": [
+          -7.87867965644036,
+          13.0
+        ],
+        "end": [
+          -12.12132034355963,
+          13.0
+        ]
+      }
     },
     {
       "handle": "21F",
       "type": "CIRCLE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "center": [
+          -10.0,
+          -2.0
+        ],
+        "radius": 5.0
+      }
     },
     {
       "handle": "220",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          -13.0,
+          2.000000000000001
+        ],
+        "end": [
+          -13.0,
+          -6.0
+        ]
+      }
     },
     {
       "handle": "221",
       "type": "LINE",
-      "layer": "center"
+      "layer": "center",
+      "props": {
+        "start": [
+          -10.0,
+          -9.0
+        ],
+        "end": [
+          -10.0,
+          5.0
+        ]
+      }
     },
     {
       "handle": "223",
       "type": "LINE",
-      "layer": "center"
+      "layer": "center",
+      "props": {
+        "start": [
+          -3.0,
+          -2.000000000000002
+        ],
+        "end": [
+          -17.0,
+          -2.0
+        ]
+      }
     },
     {
       "handle": "225",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          -7.0,
+          2.0
+        ],
+        "end": [
+          -7.0,
+          -6.0
+        ]
+      }
     },
     {
       "handle": "228",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          -13.0,
+          10.0
+        ],
+        "end": [
+          -13.0,
+          20.0
+        ]
+      }
     },
     {
       "handle": "22A",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          -5.0,
+          20.0
+        ],
+        "end": [
+          -15.0,
+          20.0
+        ]
+      }
     },
     {
       "handle": "22B",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          -7.0,
+          20.0
+        ],
+        "end": [
+          -7.0,
+          10.0
+        ]
+      }
     },
     {
       "handle": "22C",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          -7.0,
+          10.0
+        ],
+        "end": [
+          -13.0,
+          10.0
+        ]
+      }
     },
     {
       "handle": "22D",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          15.0,
+          20.0
+        ],
+        "end": [
+          5.0,
+          20.0
+        ]
+      }
     },
     {
       "handle": "22E",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          13.0,
+          10.0
+        ],
+        "end": [
+          7.0,
+          10.0
+        ]
+      }
     },
     {
       "handle": "22F",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          5.0,
+          20.0
+        ],
+        "end": [
+          5.0,
+          23.0
+        ]
+      }
     },
     {
       "handle": "230",
       "type": "LINE",
-      "layer": "hidden"
+      "layer": "hidden",
+      "props": {
+        "start": [
+          7.914229995531343,
+          17.0
+        ],
+        "end": [
+          12.15507021240315,
+          17.0
+        ]
+      }
     },
     {
       "handle": "231",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          15.0,
+          23.0
+        ],
+        "end": [
+          15.0,
+          20.0
+        ]
+      }
     },
     {
       "handle": "232",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          7.0,
+          10.0
+        ],
+        "end": [
+          7.0,
+          20.0
+        ]
+      }
     },
     {
       "handle": "233",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          13.0,
+          20.0
+        ],
+        "end": [
+          13.0,
+          10.0
+        ]
+      }
     },
     {
       "handle": "234",
       "type": "CIRCLE",
-      "layer": "hidden"
+      "layer": "hidden",
+      "props": {
+        "center": [
+          -10.0,
+          -2.0
+        ],
+        "radius": 3.0
+      }
     },
     {
       "handle": "235",
       "type": "LINE",
-      "layer": "hidden"
+      "layer": "hidden",
+      "props": {
+        "start": [
+          -9.83307473228891,
+          0.9953523924572849
+        ],
+        "end": [
+          -12.99535239245728,
+          -2.166925267711095
+        ]
+      }
     },
     {
       "handle": "236",
       "type": "LINE",
-      "layer": "hidden"
+      "layer": "hidden",
+      "props": {
+        "start": [
+          -7.00464760754272,
+          -1.833074732288907
+        ],
+        "end": [
+          -10.16692526771109,
+          -4.995352392457285
+        ]
+      }
     },
     {
       "handle": "237",
       "type": "LINE",
-      "layer": "center"
+      "layer": "center",
+      "props": {
+        "start": [
+          -17.0,
+          25.5
+        ],
+        "end": [
+          -3.0,
+          25.5
+        ]
+      }
     },
     {
       "handle": "238",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          -15.0,
+          28.0
+        ],
+        "end": [
+          -13.0,
+          28.0
+        ]
+      }
     },
     {
       "handle": "239",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          -7.0,
+          28.0
+        ],
+        "end": [
+          -7.0,
+          23.0
+        ]
+      }
     },
     {
       "handle": "23A",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          -13.0,
+          23.0
+        ],
+        "end": [
+          -7.0,
+          23.0
+        ]
+      }
     },
     {
       "handle": "23B",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          -13.0,
+          23.0
+        ],
+        "end": [
+          -13.0,
+          28.0
+        ]
+      }
     },
     {
       "handle": "23C",
       "type": "LINE",
-      "layer": "hidden"
+      "layer": "hidden",
+      "props": {
+        "start": [
+          7.914229995531343,
+          13.0
+        ],
+        "end": [
+          12.15507021240315,
+          13.0
+        ]
+      }
     },
     {
       "handle": "23D",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          -7.0,
+          28.0
+        ],
+        "end": [
+          -5.0,
+          28.0
+        ]
+      }
     },
     {
       "handle": "23E",
       "type": "CIRCLE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "center": [
+          10.0,
+          25.5
+        ],
+        "radius": 1.5
+      }
     },
     {
       "handle": "23F",
       "type": "LINE",
-      "layer": "center"
+      "layer": "center",
+      "props": {
+        "start": [
+          -10.0,
+          30.0
+        ],
+        "end": [
+          -10.0,
+          8.0
+        ]
+      }
     },
     {
       "handle": "240",
       "type": "LINE",
-      "layer": "hidden"
+      "layer": "hidden",
+      "props": {
+        "start": [
+          -13.0,
+          27.0
+        ],
+        "end": [
+          -15.0,
+          27.0
+        ]
+      }
     },
     {
       "handle": "241",
       "type": "LINE",
-      "layer": "center"
+      "layer": "center",
+      "props": {
+        "start": [
+          -15.0,
+          15.0
+        ],
+        "end": [
+          -5.0,
+          15.0
+        ]
+      }
     },
     {
       "handle": "242",
       "type": "LINE",
-      "layer": "hidden"
+      "layer": "hidden",
+      "props": {
+        "start": [
+          -13.0,
+          24.0
+        ],
+        "end": [
+          -15.0,
+          24.0
+        ]
+      }
     },
     {
       "handle": "243",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          14.0,
+          28.0
+        ],
+        "end": [
+          6.0,
+          28.0
+        ]
+      }
     },
     {
       "handle": "244",
       "type": "LINE",
-      "layer": "hidden"
+      "layer": "hidden",
+      "props": {
+        "start": [
+          -5.0,
+          27.0
+        ],
+        "end": [
+          -7.0,
+          27.0
+        ]
+      }
     },
     {
       "handle": "245",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          6.0,
+          23.0
+        ],
+        "end": [
+          6.0,
+          28.0
+        ]
+      }
     },
     {
       "handle": "246",
       "type": "LINE",
-      "layer": "hidden"
+      "layer": "hidden",
+      "props": {
+        "start": [
+          -5.0,
+          24.0
+        ],
+        "end": [
+          -7.0,
+          24.0
+        ]
+      }
     },
     {
       "handle": "247",
       "type": "LINE",
-      "layer": "center"
+      "layer": "center",
+      "props": {
+        "start": [
+          10.0,
+          8.0
+        ],
+        "end": [
+          10.0,
+          30.0
+        ]
+      }
     },
     {
       "handle": "248",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          -5.0,
+          28.0
+        ],
+        "end": [
+          -5.0,
+          27.0
+        ]
+      }
     },
     {
       "handle": "249",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          14.0,
+          23.0
+        ],
+        "end": [
+          14.0,
+          28.0
+        ]
+      }
     },
     {
       "handle": "24A",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          -5.0,
+          24.0
+        ],
+        "end": [
+          -5.0,
+          20.0
+        ]
+      }
     },
     {
       "handle": "24B",
       "type": "LINE",
-      "layer": "center"
+      "layer": "center",
+      "props": {
+        "start": [
+          5.0,
+          15.0
+        ],
+        "end": [
+          15.0,
+          15.0
+        ]
+      }
     },
     {
       "handle": "24C",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          -15.0,
+          20.0
+        ],
+        "end": [
+          -15.0,
+          24.0
+        ]
+      }
     },
     {
       "handle": "24D",
       "type": "LINE",
-      "layer": "center"
+      "layer": "center",
+      "props": {
+        "start": [
+          12.0,
+          25.5
+        ],
+        "end": [
+          8.0,
+          25.5
+        ]
+      }
     },
     {
       "handle": "24E",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          -15.0,
+          27.0
+        ],
+        "end": [
+          -15.0,
+          28.0
+        ]
+      }
     },
     {
       "handle": "24F",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          5.0,
+          23.0
+        ],
+        "end": [
+          6.0,
+          23.0
+        ]
+      }
     },
     {
       "handle": "251",
       "type": "LINE",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "start": [
+          14.0,
+          23.0
+        ],
+        "end": [
+          15.0,
+          23.0
+        ]
+      }
     },
     {
       "handle": "254",
       "type": "LINE",
-      "layer": "hidden"
+      "layer": "hidden",
+      "props": {
+        "start": [
+          -7.0,
+          -0.5000000000000012
+        ],
+        "end": [
+          -5.23030399291527,
+          -0.5000000000000014
+        ]
+      }
     },
     {
       "handle": "255",
       "type": "LINE",
-      "layer": "hidden"
+      "layer": "hidden",
+      "props": {
+        "start": [
+          -7.0,
+          -3.500000000000001
+        ],
+        "end": [
+          -5.230303992915272,
+          -3.500000000000001
+        ]
+      }
     },
     {
       "handle": "256",
       "type": "LINE",
-      "layer": "hidden"
+      "layer": "hidden",
+      "props": {
+        "start": [
+          -13.0,
+          -0.4999999999999996
+        ],
+        "end": [
+          -14.76969600708473,
+          -0.5000000000000004
+        ]
+      }
     },
     {
       "handle": "257",
       "type": "LINE",
-      "layer": "hidden"
+      "layer": "hidden",
+      "props": {
+        "start": [
+          -13.0,
+          -3.500000000000004
+        ],
+        "end": [
+          -14.76969600708473,
+          -3.500000000000001
+        ]
+      }
     }
   ],
   "layers": [

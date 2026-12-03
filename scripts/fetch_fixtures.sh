@@ -34,7 +34,7 @@ fetch ezdxf "$EZDXF" \
   insert_bricscad_level_1.dxf multi_insert_with_attribs.dxf \
   uncommon.dxf circle_radius_le_0.dxf \
   Minimal_DXF_AC1009.dxf Minimal_DXF_AC1021.dxf text.dxf caret_encoding.dxf \
-  mtext_columns_R2000.dxf dimension_in_nested_blocks.dxf
+  mtext_columns_R2000.dxf dimension_in_nested_blocks.dxf text_negative_extrusion.dxf
 
 echo "QCAD (GPLv3)"
 fetch qcad "$QCAD" \

@@ -16,307 +16,856 @@
     {
       "handle": "2D",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          0.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "a: abc^adef"
+      }
     },
     {
       "handle": "2E",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          -4.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "b: abc^bdef"
+      }
     },
     {
       "handle": "2F",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          -8.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "c: abc^cdef"
+      }
     },
     {
       "handle": "30",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          -12.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "d: abc^ddef"
+      }
     },
     {
       "handle": "31",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          -16.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "e: abc^edef"
+      }
     },
     {
       "handle": "32",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          -20.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "f: abc^fdef"
+      }
     },
     {
       "handle": "33",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          -24.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "g: abc^gdef"
+      }
     },
     {
       "handle": "34",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          -28.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "h: abc^hdef"
+      }
     },
     {
       "handle": "35",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          -32.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "i: abc^idef"
+      }
     },
     {
       "handle": "36",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          -36.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "j: abc^jdef"
+      }
     },
     {
       "handle": "37",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          -40.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "k: abc^kdef"
+      }
     },
     {
       "handle": "38",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          -44.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "l: abc^ldef"
+      }
     },
     {
       "handle": "39",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          -48.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "m: abc^mdef"
+      }
     },
     {
       "handle": "3A",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          -52.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "n: abc^ndef"
+      }
     },
     {
       "handle": "3B",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          -56.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "o: abc^odef"
+      }
     },
     {
       "handle": "3C",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          -60.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "p: abc^pdef"
+      }
     },
     {
       "handle": "3D",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          -64.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "q: abc^qdef"
+      }
     },
     {
       "handle": "3E",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          -68.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "r: abc^rdef"
+      }
     },
     {
       "handle": "3F",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          -72.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "s: abc^sdef"
+      }
     },
     {
       "handle": "40",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          -76.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "t: abc^tdef"
+      }
     },
     {
       "handle": "41",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          -80.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "u: abc^udef"
+      }
     },
     {
       "handle": "42",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          -84.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "v: abc^vdef"
+      }
     },
     {
       "handle": "43",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          -88.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "w: abc^wdef"
+      }
     },
     {
       "handle": "44",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          -92.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "x: abc^xdef"
+      }
     },
     {
       "handle": "45",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          -96.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "y: abc^ydef"
+      }
     },
     {
       "handle": "46",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          0.0,
+          -100.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "z: abc^zdef"
+      }
     },
     {
       "handle": "47",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          40.0,
+          0.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "A: abc^Adef"
+      }
     },
     {
       "handle": "48",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          40.0,
+          -4.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "B: abc^Bdef"
+      }
     },
     {
       "handle": "49",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          40.0,
+          -8.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "C: abc^Cdef"
+      }
     },
     {
       "handle": "4A",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          40.0,
+          -12.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "D: abc^Ddef"
+      }
     },
     {
       "handle": "4B",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          40.0,
+          -16.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "E: abc^Edef"
+      }
     },
     {
       "handle": "4C",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          40.0,
+          -20.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "F: abc^Fdef"
+      }
     },
     {
       "handle": "4D",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          40.0,
+          -24.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "G: abc^Gdef"
+      }
     },
     {
       "handle": "4E",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          40.0,
+          -28.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "H: abc^Hdef"
+      }
     },
     {
       "handle": "4F",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          40.0,
+          -32.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "I: abc^Idef"
+      }
     },
     {
       "handle": "50",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          40.0,
+          -36.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "J: abc^Jdef"
+      }
     },
     {
       "handle": "51",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          40.0,
+          -40.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "K: abc^Kdef"
+      }
     },
     {
       "handle": "52",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          40.0,
+          -44.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "L: abc^Ldef"
+      }
     },
     {
       "handle": "53",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          40.0,
+          -48.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "M: abc^Mdef"
+      }
     },
     {
       "handle": "54",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          40.0,
+          -52.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "N: abc^Ndef"
+      }
     },
     {
       "handle": "55",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          40.0,
+          -56.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "O: abc^Odef"
+      }
     },
     {
       "handle": "56",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          40.0,
+          -60.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "P: abc^Pdef"
+      }
     },
     {
       "handle": "57",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          40.0,
+          -64.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "Q: abc^Qdef"
+      }
     },
     {
       "handle": "58",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          40.0,
+          -68.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "R: abc^Rdef"
+      }
     },
     {
       "handle": "59",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          40.0,
+          -72.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "S: abc^Sdef"
+      }
     },
     {
       "handle": "5A",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          40.0,
+          -76.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "T: abc^Tdef"
+      }
     },
     {
       "handle": "5B",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          40.0,
+          -80.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "U: abc^Udef"
+      }
     },
     {
       "handle": "5C",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          40.0,
+          -84.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "V: abc^Vdef"
+      }
     },
     {
       "handle": "5D",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          40.0,
+          -88.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "W: abc^Wdef"
+      }
     },
     {
       "handle": "5E",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          40.0,
+          -92.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "X: abc^Xdef"
+      }
     },
     {
       "handle": "5F",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          40.0,
+          -96.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "Y: abc^Ydef"
+      }
     },
     {
       "handle": "60",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          40.0,
+          -100.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "Z: abc^Zdef"
+      }
     },
     {
       "handle": "61",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          80.0,
+          0.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "?: abc^?def"
+      }
     },
     {
       "handle": "62",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          80.0,
+          -4.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "@: abc^@def"
+      }
     },
     {
       "handle": "63",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          80.0,
+          -8.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "[: abc^[def"
+      }
     },
     {
       "handle": "64",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          80.0,
+          -12.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "]: abc^]def"
+      }
     },
     {
       "handle": "65",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          80.0,
+          -16.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "\\: abc^\\def"
+      }
     },
     {
       "handle": "66",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          80.0,
+          -20.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "_: abc^_def"
+      }
     },
     {
       "handle": "67",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          80.0,
+          -24.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": " : abc^ def"
+      }
     },
     {
       "handle": "68",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          80.0,
+          -28.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "^ : abc^^def"
+      }
     },
     {
       "handle": "69",
       "type": "MTEXT",
-      "layer": "0"
+      "layer": "0",
+      "props": {
+        "insert": [
+          80.0,
+          -32.0
+        ],
+        "char_height": 2.5,
+        "attachment_point": 1,
+        "text": "^"
+      }
     }
   ],
   "layers": [

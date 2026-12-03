@@ -6,7 +6,9 @@ Writes fixtures/expected/<source>/<name>.json. Our own TypeScript parser is
 tested against these files, so ezdxf acts as an independent second opinion:
   - sha256 and size: the test file's bytes have not been changed (for example
     by a git line-ending conversion), which the round-trip tests rely on;
-  - the handle, type and layer of every supported model-space entity;
+  - the handle, type and layer of every supported model-space entity, and
+    its main properties (points, radius, angles, text, alignment, ...), as
+    ezdxf reads them from the file (DXF attribute names, raw values);
   - the LAYER table (lineweight, linetype) and STYLE table (font).
 If ezdxf cannot load a whole document (it crashes on 8 of the 9 CadZinho
 files because they have no "Normal" plot style), the ENTITIES section is read
@@ -30,6 +32,31 @@ ROOT = Path(__file__).resolve().parent.parent
 FIXTURES = ROOT / "fixtures"
 EXPECTED = FIXTURES / "expected"
 SUPPORTED = ("LINE", "CIRCLE", "ARC", "TEXT", "MTEXT", "DIMENSION")
+
+# DXF attributes recorded per type, when the file sets them.
+COMMON = ("linetype", "lineweight")
+PROPS = {
+    "LINE": ("start", "end"),
+    "CIRCLE": ("center", "radius"),
+    "ARC": ("center", "radius", "start_angle", "end_angle"),
+    "TEXT": ("insert", "align_point", "height", "rotation", "text", "style", "halign", "valign", "width"),
+    "MTEXT": ("insert", "char_height", "width", "attachment_point", "style", "rotation"),
+    "DIMENSION": ("dimtype", "defpoint", "text_midpoint", "defpoint2", "defpoint3", "defpoint4", "text", "geometry"),
+}
+
+
+def entity_info(e) -> dict:
+    info = {"handle": e.dxf.handle, "type": e.dxftype(), "layer": e.dxf.layer}
+    props = {}
+    for name in COMMON + PROPS[e.dxftype()]:
+        if not e.dxf.hasattr(name):
+            continue
+        v = e.dxf.get(name)
+        props[name] = [v[0], v[1]] if hasattr(v, "x") else v
+    if e.dxftype() == "MTEXT":
+        props["text"] = e.text  # all 3-code chunks plus the 1 code, joined
+    info["props"] = props
+    return info
 
 
 def line_ending(raw: bytes) -> str:
@@ -65,11 +92,7 @@ def describe(path: Path) -> dict:
         dwgCodepage=doc.header.get("$DWGCODEPAGE", ""),
         auditErrors=len(auditor.errors),
         modelspaceCounts=dict(sorted(counts.items())),
-        entities=[
-            {"handle": e.dxf.handle, "type": e.dxftype(), "layer": e.dxf.layer}
-            for e in msp
-            if e.dxftype() in SUPPORTED
-        ],
+        entities=[entity_info(e) for e in msp if e.dxftype() in SUPPORTED],
         layers=[
             {"name": l.dxf.name, "lineweight": l.dxf.get("lineweight", -3), "linetype": l.dxf.get("linetype", "")}
             for l in doc.layers
@@ -97,11 +120,7 @@ def describe_streaming(path: Path, info: dict, doc_error: str) -> dict:
         reader="iterdxf",
         documentError=doc_error,
         modelspaceCounts=dict(sorted(counts.items())),
-        entities=[
-            {"handle": e.dxf.handle, "type": e.dxftype(), "layer": e.dxf.layer}
-            for e in ents
-            if e.dxftype() in SUPPORTED
-        ],
+        entities=[entity_info(e) for e in ents if e.dxftype() in SUPPORTED],
     )
     return info
 

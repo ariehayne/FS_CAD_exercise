@@ -1,0 +1,38 @@
+// Entry point for reading: bytes in, JSON model plus source map out.
+
+import { parseEntities, parseLayers, parseStyles, type EntitySource } from "./entities";
+import type { DxfDocumentJson } from "./model";
+import { readStructure, type DxfStructure } from "./structure";
+
+export interface ParsedDxf {
+  /** What the API returns. */
+  document: DxfDocumentJson;
+  /** The file's tokens and records; the writer works on these. */
+  structure: DxfStructure;
+  /** Handle -> where the entity's values are in the file. */
+  sources: Map<string, EntitySource>;
+}
+
+export function parseDxf(bytes: Uint8Array): ParsedDxf {
+  const structure = readStructure(bytes);
+  // Structure warnings first, then table and entity warnings, in file order.
+  const warnings = [...structure.warnings];
+  const layers = parseLayers(structure, warnings);
+  const styles = parseStyles(structure, warnings);
+  const { entities, sources, skipped } = parseEntities(structure, warnings);
+
+  const header = (name: string) => structure.header.get(name)?.[0]?.value.trim();
+  const units = Number(header("$INSUNITS"));
+  const document: DxfDocumentJson = {
+    encoding: structure.encoding,
+    layers,
+    styles,
+    entities,
+    skipped,
+    warnings,
+  };
+  const version = header("$ACADVER");
+  if (version) document.version = version;
+  if (Number.isInteger(units)) document.units = units;
+  return { document, structure, sources };
+}
