@@ -4,12 +4,17 @@
 `scripts/fetch_fixtures.sh` at pinned commits. `generated/` holds files we make
 ourselves with `scripts/make_fixtures.py` (Hebrew, mixed languages, edge cases).
 Files are stored byte-for-byte as downloaded (`.gitattributes` disables line-ending changes).
+Each `external/<source>/` folder also holds that project's license file(s) from the same commit.
 
 | Source | Commit | License |
 |---|---|---|
 | [mozman/ezdxf](https://github.com/mozman/ezdxf/tree/05e31ac97b297ed9295625bf67dea70e40b7e68f/examples_dxf) `examples_dxf/` | `05e31ac` | MIT |
-| [qcad/qcad](https://github.com/qcad/qcad/tree/af1d1fa6c70fc41cf981da0f2114814c2d2c1310/examples) `examples/` | `af1d1fa` | QCAD Community Edition (GPLv3); see upstream |
+| [qcad/qcad](https://github.com/qcad/qcad/tree/af1d1fa6c70fc41cf981da0f2114814c2d2c1310/examples) `examples/` | `af1d1fa` | GPLv3 (see note) |
 | [zecruel/CadZinho](https://github.com/zecruel/CadZinho/tree/7d95da3826963f38028943208e04764f4d476468/samples) `samples/` | `7d95da3` | MIT |
+
+QCAD note: its `LICENSE.txt` puts the QCAD sources under GPLv3 and lists separate licenses for
+fonts, icons and libraries, but does not name `examples/`. We treat the examples as covered by the
+repository's GPLv3 and ship `LICENSE.txt` and `gpl-3.0.txt` with them. They are used only as test data.
 
 ## What each file is for
 
